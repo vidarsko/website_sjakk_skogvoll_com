@@ -78,6 +78,8 @@ python3 -m http.server 8000
 
 Åpne <http://localhost:8000>. Alt som pushes til `main`, legges ut automatisk.
 
+Har du endret noe i `css/`, `js/` eller `ikoner.svg`, kjører du `python3 verktoy/ny_versjon.py` først. Den gir filene ny adresse, så ingen får en ny side med et gammelt skript.
+
 ## Lisenser
 
 - [chess.js](https://github.com/jhlywa/chess.js): BSD-2-Clause

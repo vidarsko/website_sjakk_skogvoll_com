@@ -2,10 +2,10 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import * as framgang from './framgang.js';
-import { hentValg, velgOppgaver, kortId, dato, omOppgaven, lichessLenke } from './oppgaver.js';
-import { $, vent, norsk, hentBrett, heia, prikker, merkTrekk } from './brett.js';
-import { åpneLære, lukkLære } from './taktikklaer.js';
+import * as framgang from './framgang.js?v=20261229-155933';
+import { hentValg, velgOppgaver, kortId, dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20261229-155933';
+import { $, vent, norsk, hentBrett, heia, prikker, merkTrekk } from './brett.js?v=20261229-155933';
+import { åpneLære, lukkLære } from './taktikklaer.js?v=20261229-155933';
 
 const farge = (side) => (side === 'w' ? COLOR.white : COLOR.black);
 
@@ -30,7 +30,7 @@ function visFramdrift(tekst) {
 function visNeste(tekst, ikon) {
   const knapp = $('neste');
   knapp.querySelector('span').textContent = tekst;
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg#${ikon}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-155933#${ikon}`);
   knapp.hidden = false;
   knapp.focus();
 }

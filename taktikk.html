@@ -12,26 +12,26 @@
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/statistikk.js"></script>
-<script type="module" src="js/taktikk.js"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229-155933">
+<script src="js/statistikk.js?v=20261229-155933"></script>
+<script type="module" src="js/taktikk.js?v=20261229-155933"></script>
 </head>
 <body>
 <header class="bånd plomme">
   <div class="inni topplinje">
     <a class="logo" href="./"><img src="logo.svg" alt="" width="40" height="40">3 svake bønder</a>
-    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tema"/></svg></button>
+    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#tema"/></svg></button>
   </div>
 </header>
 
 <main id="øving" hidden>
   <div class="inni">
-    <a class="tilbake" href="./#midtspill"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg>Midtspill</a>
+    <a class="tilbake" href="./#midtspill"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#tilbake"/></svg>Midtspill</a>
     <div class="topp"><div><h1 id="tittel"></h1><p id="taktikkide" hidden></p></div><nav id="veier" class="veier" aria-label="Modus"><a id="tilannen" class="knapp" href="#"></a></nav></div>
     <div class="spill">
       <div class="brettside"><div id="brett"></div></div>
-      <div class="handling" id="spillknapper"><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#neste"/></svg></button></div>
-      <div class="handling" id="lærknapper" hidden><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til utgangsstillingen" data-tips="Til utgangsstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg></button><button id="ettfram" class="knapp" aria-label="Ett trekk fram i løsningen" data-tips="Ett trekk fram i løsningen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#neste"/></svg></button></span><button id="løsning" class="knapp" aria-pressed="false"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#vis"/></svg>Løsning</button></div>
+      <div class="handling" id="spillknapper"><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#neste"/></svg></button></div>
+      <div class="handling" id="lærknapper" hidden><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til utgangsstillingen" data-tips="Til utgangsstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#tilbake"/></svg></button><button id="ettfram" class="knapp" aria-label="Ett trekk fram i løsningen" data-tips="Ett trekk fram i løsningen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#neste"/></svg></button></span><button id="løsning" class="knapp" aria-pressed="false"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#vis"/></svg>Løsning</button></div>
       <section id="spillside" class="side">
         <div class="framdrift"><span id="teller"></span><progress id="framdrift" value="0" aria-label="Ferdig"></progress><div id="trinn" class="trinn" aria-hidden="true"></div></div>
         <div class="beskjed" aria-live="polite"><p id="melding"></p><p id="forklaring"></p></div>

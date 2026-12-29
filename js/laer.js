@@ -1,7 +1,7 @@
 // Læremodus: repertoaret som et tre å bla i, på brettet eller i menyen. Laget for å snakkes over når vi møtes.
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
-import { $, vent, norsk, hentBrett, prikker, piltaster, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js';
+import { $, vent, norsk, hentBrett, prikker, piltaster, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js?v=20261229-155933';
 
 let brett = null;
 let rep = null;

@@ -1,11 +1,11 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel } from './pgn.js';
-import * as framgang from './framgang.js';
-import { $, vent, START, norsk, hentBrett, heia, prikker, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js';
-import { minibrett } from './minibrett.js';
-import { åpneLære, lukkLære } from './laer.js';
+import { lesPgn, linjer, nøkkel } from './pgn.js?v=20261229-155933';
+import * as framgang from './framgang.js?v=20261229-155933';
+import { $, vent, START, norsk, hentBrett, heia, prikker, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js?v=20261229-155933';
+import { minibrett } from './minibrett.js?v=20261229-155933';
+import { åpneLære, lukkLære } from './laer.js?v=20261229-155933';
 
 const PER_ØKT = 10;
 
@@ -251,7 +251,7 @@ function linjeFerdig() {
   const knapp = $('neste');
   const sett = (tekst, ikon) => {
     knapp.querySelector('span').textContent = tekst;
-    knapp.querySelector('use').setAttribute('href', `ikoner.svg#${ikon}`);
+    knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-155933#${ikon}`);
   };
   if (økt.lær) {
     $('melding').textContent = 'Nå uten piler.';

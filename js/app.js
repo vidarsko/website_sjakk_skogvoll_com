@@ -37,6 +37,9 @@ async function hent(oppføring) {
   return rep;
 }
 
+// Bare hvilken åpning som øves på, og at økta ble fullført. Aldri trekk eller framgang.
+const tell = (hva, rep) => window.tellHendelse?.(`${hva}/${rep.fil.replace(/\.pgn$/, '')}`);
+
 const kortId = (rep, t) => `${rep.fil}|${nøkkel(t.forelder.fen)}`;
 const egne = (rep, linje) => linje.filter((t) => t.tur === rep.side);
 const klar = (rep, linje) => egne(rep, linje).some((t) => framgang.skalØves(kortId(rep, t)));
@@ -70,11 +73,12 @@ function tegnForside() {
     }
     const antall = rep.linjer.length;
     const klare = rep.linjer.filter((l) => klar(rep, l)).length;
-    status.textContent = `Du spiller ${rep.farge} · ${antall} ${antall === 1 ? 'linje' : 'linjer'} · ${klare ? `${klare} å øve på nå` : 'ferdig for i dag'}`;
+    status.textContent = klare ? `${klare} av ${antall} ${antall === 1 ? 'linje' : 'linjer'} å øve på` : 'Ferdig for i dag';
     const knapp = document.createElement('button');
-    knapp.className = klare ? 'knapp primær' : 'knapp';
-    knapp.append(klare ? 'Øv' : 'Øv likevel', svg('ikoner.svg#ov', 'ikon'));
-    knapp.setAttribute('aria-label', `${klare ? 'Øv' : 'Øv likevel'} på ${rep.navn}`);
+    knapp.className = klare ? 'knapp primær bareikon' : 'knapp bareikon';
+    knapp.append(svg('ikoner.svg#ov', 'ikon'));
+    knapp.title = `${klare ? 'Øv' : 'Øv likevel'} på ${rep.navn} som ${rep.farge}`;
+    knapp.setAttribute('aria-label', knapp.title);
     knapp.onclick = () => { location.hash = encodeURIComponent(rep.fil); };
     li.append(knapp);
     return li;
@@ -101,6 +105,7 @@ function start(rep) {
   const klare = rep.linjer.filter((l) => klar(rep, l));
   const kø = klare.length ? klare : [...rep.linjer];
   økt = { rep, kø, ferdige: 0, antall: kø.length };
+  tell('ov', rep);
   $('forside').hidden = true;
   $('øving').hidden = false;
   $('tittel').textContent = rep.navn;
@@ -209,7 +214,8 @@ function linjeFerdig() {
   const { linje } = økt;
   const knapp = $('neste');
   const sett = (tekst, ikon) => {
-    knapp.querySelector('span').textContent = tekst;
+    knapp.title = tekst;
+    knapp.setAttribute('aria-label', tekst);
     knapp.querySelector('use').setAttribute('href', `ikoner.svg#${ikon}`);
   };
   if (økt.lær) {
@@ -227,7 +233,10 @@ function linjeFerdig() {
   knapp.focus();
 }
 
-function ferdig() { location.hash = ''; }
+function ferdig() {
+  tell('fullfort', økt.rep);
+  location.hash = '';
+}
 
 function visPil(t) {
   brett.removeArrows();

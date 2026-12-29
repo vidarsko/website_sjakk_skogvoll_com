@@ -3,6 +3,9 @@
   <defs>
     <style>symbol { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .hode { fill: currentColor; stroke: none; }</style>
   </defs>
+  <symbol id="apning" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="5" r="2.5"/><path d="M12 11v9.500M12 11c-2.500-1.500-5.500-1.800-9-1.500v9.500c3.500-.3 6.500 0 9 1.500 2.500-1.500 5.500-1.800 9-1.500V9.500c-3.500-.3-6.500 0-9 1.500z"/></symbol>
+  <symbol id="midtspill" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="18.5" r="2.5"/><path d="M9.500 13L4 5.500M4 11V5.500h5.500M14.500 13L20 5.500M20 11V5.500h-5.500"/></symbol>
+  <symbol id="sluttspill" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="18.5" r="2.5"/><path d="M6 12.500L4 5l4.500 3L12 3l3.500 5L20 5l-2 7.500z"/></symbol>
   <symbol id="ov" viewBox="0 0 24 24"><circle class="hode" cx="8" cy="6.5" r="2.5"/><path d="M4 20h8M5.5 20c1.5-2.5 2-5 2.5-8 .5 3 1 5.5 2.5 8M14 12h6M17 8.500l3.5 3.5-3.5 3.5"/></symbol>
   <symbol id="tilbake" viewBox="0 0 24 24"><circle class="hode" cx="18.5" cy="12" r="2.5"/><path d="M13 12H4M9 6.500L3.5 12 9 17.5"/></symbol>
   <symbol id="neste" viewBox="0 0 24 24"><circle class="hode" cx="5.5" cy="12" r="2.5"/><path d="M11 12h9M15 6.500l5.5 5.5-5.5 5.5"/></symbol>

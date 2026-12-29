@@ -39,9 +39,16 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
 .primær { background: var(--smør); color: var(--på-smør); border-color: var(--smør); }
 .primær:hover { background: #FFC02E; border-color: #FFC02E; }
 
-#forside .inni h2 { padding-top: 40px; }
+.bareikon { min-width: 48px; width: 48px; padding: 0; }
+
+/* De tre fasene i et parti. Hver har sin ferdighet og sin egen liste. */
+#rating h2 { padding-top: 40px; }
+.faser { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; padding-top: 40px; padding-bottom: 16px; }
+.faseikon { display: block; width: 56px; height: 56px; margin: 0 0 12px -4px; color: var(--lenke); }
+.fase > p { color: var(--dempet); }
+.kommer .faseikon, .kommer .rad h3 { color: var(--dempet); }
 .liste { list-style: none; margin: 16px 0 24px; padding: 0; border-top: 2px solid var(--tekst); }
-.rad { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--linje); }
+.rad { display: flex; align-items: center; gap: 14px; min-height: 85px; padding: 16px 0; border-bottom: 1px solid var(--linje); }
 .rad > div { flex: 1; min-width: 0; }
 .rad p { color: var(--dempet); }
 .rad p.feil { color: var(--feil); }
@@ -50,8 +57,8 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
 html[data-theme="dark"] .brikke.b { stroke: var(--dempet); }
 
 #øving .inni { padding-bottom: 32px; }
-.tilbake { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; color: var(--lenke); font-weight: 600; text-decoration: none; }
-.tilbake:hover { text-decoration: underline; }
+.tilbake { display: grid; place-items: center; width: 48px; height: 52px; margin-left: -12px; color: var(--lenke); border-radius: 4px; }
+.tilbake:hover { background: var(--linje); }
 .topp { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 #teller { color: var(--dempet); white-space: nowrap; }
 progress { appearance: none; display: block; width: 100%; height: 6px; margin: 12px 0 20px; border: 0; background: var(--linje); }
@@ -123,9 +130,12 @@ progress::-moz-progress-bar { background: var(--lenke); }
   .filtre { flex-direction: column; }
   .valg button { flex: 1; padding: 0 8px; }
   .graf { height: 280px; }
-  .rad { flex-wrap: wrap; }
-  .rad .knapp { width: 100%; }
-  .tilbake { min-height: 44px; }
+  .faser { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; }
+  .fase { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; }
+  .fase > .faseikon { grid-row: 1 / 3; margin: 0; }
+  .fase > .liste { grid-column: 1 / -1; margin-bottom: 0; }
+  .rad { min-height: 0; padding: 12px 0; }
+  .tilbake { height: 44px; }
   progress { margin: 8px 0 12px; }
   .spill { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .side { gap: 8px; }

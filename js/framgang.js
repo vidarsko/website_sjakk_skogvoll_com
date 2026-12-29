@@ -1,4 +1,4 @@
-// Framgangen ligger i nettleseren til den som øver. Ingenting sendes noe sted.
+// Framgangen ligger i nettleseren til den som øver. Framgangen sendes ikke noe sted.
 // Hver stilling der du skal trekke, er et kort. Riktig svar flytter det til neste nivå
 // og lengre pause, feil svar flytter det tilbake til start.
 const DAGER = [0, 1, 3, 7, 16, 35, 90];

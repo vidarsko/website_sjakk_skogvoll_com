@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3 svake bønder</title>
 <meta name="description" content="Sjakklubben 3 svake bønder øver på åpninger.">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/statistikk.js"></script>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/rating.js"></script>
 </head>
@@ -25,7 +28,7 @@
 <main id="forside">
   <section class="bånd plomme">
     <div class="inni helt">
-      <h1>Sjakklubben der bøndene er svake og åpningene sitter</h1>
+      <h1>Sjakklubben der bøndene er svake, men stemningen er sterk</h1>
       <svg class="bønder" viewBox="0 0 300 170" aria-hidden="true">
         <defs><g id="bonde"><circle cy="-106" r="23"/><path d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7z"/></g></defs>
         <use href="#bonde" transform="translate(62 164) rotate(-8)"/>
@@ -35,9 +38,31 @@
     </div>
   </section>
   <section class="bånd">
-    <div class="inni">
-      <h2>Øv på en åpning</h2>
-      <ul id="liste" class="liste"></ul>
+    <div class="inni faser">
+      <section class="fase" aria-labelledby="fase-apning">
+        <svg class="faseikon" aria-hidden="true"><use href="ikoner.svg#apning"/></svg>
+        <h2 id="fase-apning">Åpning</h2>
+        <p>Husk trekkene</p>
+        <ul id="liste" class="liste"></ul>
+      </section>
+      <section class="fase kommer" aria-labelledby="fase-midtspill">
+        <svg class="faseikon" aria-hidden="true"><use href="ikoner.svg#midtspill"/></svg>
+        <h2 id="fase-midtspill">Midtspill</h2>
+        <p>Se taktikken og legg en plan</p>
+        <ul class="liste">
+          <li class="rad"><div><h3>Taktikk</h3><p>Kommer</p></div></li>
+          <li class="rad"><div><h3>Strategi</h3><p>Kommer</p></div></li>
+        </ul>
+      </section>
+      <section class="fase kommer" aria-labelledby="fase-sluttspill">
+        <svg class="faseikon" aria-hidden="true"><use href="ikoner.svg#sluttspill"/></svg>
+        <h2 id="fase-sluttspill">Sluttspill</h2>
+        <p>Forstå prinsippene og kunne teorien</p>
+        <ul class="liste">
+          <li class="rad"><div><h3>Prinsipper</h3><p>Kommer</p></div></li>
+          <li class="rad"><div><h3>Teori</h3><p>Kommer</p></div></li>
+        </ul>
+      </section>
     </div>
   </section>
   <section class="bånd" id="rating" hidden>
@@ -60,14 +85,14 @@
 
 <main id="øving" hidden>
   <div class="inni">
-    <a class="tilbake" href="#"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg>Alle åpninger</a>
+    <a class="tilbake" href="#" aria-label="Til forsida" title="Til forsida"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg></a>
     <div class="topp"><h1 id="tittel"></h1><span id="teller"></span></div>
     <progress id="framdrift" aria-label="Linjer ferdig"></progress>
     <div class="spill">
       <div id="brett"></div>
       <section class="side">
         <div class="beskjed" aria-live="polite"><p id="melding"></p><p id="forklaring"></p></div>
-        <div class="handling"><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#neste"/></svg></button></div>
+        <div class="handling"><button id="neste" class="knapp primær" hidden><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#neste"/></svg></button></div>
         <ol id="trekkliste" aria-label="Trekk"></ol>
       </section>
     </div>

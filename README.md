@@ -24,6 +24,10 @@ Grafen viser rating per dag fra chess.com. En jobb på GitHub henter nye partier
 
 Spillerne står i `spillere.json`. Skriv inn brukernavnet på chess.com i `bruker`, så hentes hele historikken neste gang jobben kjører. En spiller uten brukernavn vises ikke. Ikke bytt rekkefølge, for den bestemmer fargen.
 
+## Besøkstall
+
+Sida teller besøk med [GoatCounter](https://www.goatcounter.com), uten informasjonskapsler. I tillegg telles det når noen starter (`ov/italiensk`) og fullfører (`fullfort/italiensk`) en økt. Trekk og framgang sendes aldri. Oppsettet ligger i `js/statistikk.js`.
+
 ## Kjøre sida lokalt
 
 ```bash

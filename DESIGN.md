@@ -4,11 +4,13 @@ Nettstedet har sitt eget utseende. Det følger ikke designsystemene på Vidars a
 
 ## Form
 
-- **Motivet** er tre bønder, der de ytterste heller. Det brukes i logoen og på forsida, ikke som pynt ellers.
+- **Motivet** er tre bønder, der de ytterste heller. Det brukes i logoen, i favikonet og på forsida, ikke som pynt ellers. Favikonet er tegnet i `favikon.svg`; `favicon.ico` og `apple-touch-icon.png` er laget av den og må lages på nytt når den endres.
 - **Fargene** ligger som variabler øverst i `css/style.css`, i lys og mørk utgave. Bruk dem, og legg ikke til fargekoder andre steder. Hver farge har én betydning: plomme er klubben, smørgult er det viktigste du kan gjøre på sida, grønt er riktig og rødt er feil.
 - **Hver spiller har sin faste farge** i grafer (`--spiller-1` til `--spiller-3`), etter rekkefølgen i `spillere.json`. De er valgt så fargeblinde kan skille dem. Skriv alltid navnet ved siden av fargen.
 - **Skrifta** er Bricolage Grotesque, som ligger i `font/`.
 - **Formene** er rette: 4 px hjørner på knapper, linjer i stedet for bokser, ingen skygger.
+- **Knapper har ikon, ikke tekst.** Navnet på handlingen står i `aria-label` og `title`. Unntaket er valgene over ratinggrafen.
+- **Forsida har tre faser**: åpning, midtspill og sluttspill, side om side, hver med sitt ikon, sin ferdighet og sin liste.
 - **Ingenting hopper.** Felt der teksten skifter, har fast høyde.
 
 ## Ikoner
@@ -32,7 +34,7 @@ Mal for et nytt ikon:
 Slik brukes det:
 
 ```html
-<button class="knapp">Øv<svg class="ikon" aria-hidden="true"><use href="ikoner.svg#ov"/></svg></button>
+<button class="knapp bareikon" aria-label="Øv" title="Øv"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#ov"/></svg></button>
 ```
 
-En knapp med bare ikon må ha `aria-label` og `title`.
+En knapp må ha `aria-label` og `title`, siden den bare har ikon.

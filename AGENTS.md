@@ -1,6 +1,6 @@
 # 3 svake bønder
 
-Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver på åpninger her. Tekst på sida er på norsk (bokmål).
+Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver på åpninger og taktikk her, og ser på sine egne partier. Tekst på sida er på norsk (bokmål).
 
 - **Repoet er offentlig, og alt på `main` er på nett etter et minutt eller to.** Ikke legg inn noe som ikke kan stå åpent.
 - **Rene filer, ingen byggesteg.** HTML, CSS og JavaScript-moduler. Biblioteker ligger i `vendor/` og endres ikke.
@@ -8,5 +8,25 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 - **Nye åpninger** legges til slik [README.md](README.md) viser. Ikke finn på trekk eller forklaringer uten å si fra om at de må sjekkes.
 - **Alt øvingsstoff skal ha en læremodus og en treningsmodus.** Læremodus brukes når klubben møtes og snakker sammen, treningsmodus er drill alene. Se [README.md](README.md).
 - **Taktikkoppgavene** skrives ikke for hånd. Kjør `verktoy/lag_oppgaver.py`, og sjekk nye eksempler i `taktikk/temaer.json` med Stockfish.
+- **Spør spilleren før partiene brukes.** `"taktikk": true` i `spillere.json` gjør at det en spiller overså, vises åpent på nett. Sett det bare når spilleren selv har sagt ja. Navn på motstandere og lenker til partier skal aldri lagres.
+- **Ikke endre `taktikk/egne.json` eller `data/ratinger.json` for hånd.** Nattlige jobber på GitHub skriver dem og committer til `main`, så hent ned før du pusher.
 - **Framgangen** ligger i `localStorage` hos den enkelte, under nøkkelen `sjakk-framgang-v1`. Endres formatet, må gammel framgang tas vare på.
 - Endringer pushes rett til `main`, uten pull request.
+- Skriv en linje øverst i [CHANGELOG.md](CHANGELOG.md) når noe endres for dem som bruker sida.
+
+## Hva som ligger hvor
+
+| Fil | Hva den gjør |
+|---|---|
+| `index.html`, `js/app.js` | Forsida, listene for hver fase, og treningsmodus for åpningene |
+| `js/laer.js` | Læremodus for åpningene |
+| `js/pgn.js`, `repertoar/` | Leser åpningene, som er PGN-filer |
+| `taktikk.html`, `js/taktikk.js` | Taktikksida og treningsmodus for taktikk |
+| `js/taktikklaer.js` | Læremodus for taktikk |
+| `js/oppgaver.js`, `js/taktikkliste.js` | Henter og velger oppgaver, og viser taktikklista under Midtspill |
+| `taktikk/` | Veiledningen til temaene, oppgavene fra Lichess og oppgavene fra egne partier |
+| `js/brett.js` | Brettet og det modusene deler |
+| `js/framgang.js` | Hva du kan, og når det kommer igjen |
+| `js/rating.js`, `data/` | Ratinggrafen |
+| `js/statistikk.js` | Besøkstall med GoatCounter |
+| `verktoy/`, `.github/workflows/` | Skriptene som henter ratinger og lager oppgaver, og jobbene som kjører dem |

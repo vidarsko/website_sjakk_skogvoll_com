@@ -1,4 +1,4 @@
-// Felles for læremodus og treningsmodus: brettet, hjelpen og trekklista.
+// Felles for læremodus og treningsmodus: brettet og det spillere venter av det.
 import { Chess } from '../vendor/chess.js';
 import { Chessboard } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { Markers, MARKER_TYPE } from '../vendor/cm-chessboard/src/extensions/markers/Markers.js';
@@ -8,12 +8,6 @@ import { Accessibility } from '../vendor/cm-chessboard/src/extensions/accessibil
 export const $ = (id) => document.getElementById(id);
 export const vent = (ms) => new Promise((r) => setTimeout(r, ms));
 export const START = new Chess().fen();
-
-// Norske brikkebokstaver: konge, dronning, tårn, løper, springer.
-export const norsk = (san) => san.replace(/[KQRBN]/g, (b) => ({ K: 'K', Q: 'D', R: 'T', B: 'L', N: 'S' })[b]);
-
-const PIL = { trussel: { class: 'arrow-trussel' }, idé: { class: 'arrow-idé' } };
-const RING = { trussel: { class: 'marker-trussel', slice: 'markerCircle' }, idé: { class: 'marker-idé', slice: 'markerCircle' } };
 
 let brett = null;
 export function hentBrett() {
@@ -30,6 +24,13 @@ export function hentBrett() {
   return brett;
 }
 
+// Brettet tåler bare én snuing om gangen.
+let snudd = Promise.resolve();
+export function snu(farge) {
+  snudd = snudd.then(() => (brett.getOrientation() === farge ? undefined : brett.setOrientation(farge)));
+  return snudd;
+}
+
 export function merkTrekk(t) {
   brett.removeMarkers();
   if (!t) return;
@@ -37,34 +38,16 @@ export function merkTrekk(t) {
   brett.addMarker(MARKER_TYPE.square, t.til);
 }
 
-// ---------- Trusler og ideer ----------
-
-export function fjernTegninger() {
-  for (const slag of ['trussel', 'idé']) { brett.removeArrows(PIL[slag]); brett.removeMarkers(RING[slag]); }
-}
-
-export function tegnHjelp(hjelp, liste) {
-  liste.replaceChildren(...hjelp.deler.flatMap(({ navn, tekst }) => {
-    const dt = document.createElement('dt');
-    dt.textContent = navn;
-    dt.className = navn === 'Trussel' ? 'trussel' : 'idé';
-    const dd = document.createElement('dd');
-    dd.textContent = tekst;
-    return [dt, dd];
-  }));
-  for (const p of hjelp.piler) brett.addArrow(PIL[p.trussel ? 'trussel' : 'idé'], p.fra, p.til);
-  for (const f of hjelp.felt) brett.addMarker(RING[f.trussel ? 'trussel' : 'idé'], f.felt);
-}
-
 // ---------- Det spillere venter av et brett på nett ----------
 
 // Prikker der den valgte brikka kan gå, og ringer rundt det den kan slå.
 export function prikker(spill, felt) {
   brett.removeLegalMovesMarkers();
-  if (!spill) return false;
-  const trekk = spill.moves({ square: felt, verbose: true });
+  const trekk = spill ? spill.moves({ square: felt, verbose: true }) : [];
+  $('lapper')?.classList.toggle('flytter', trekk.length > 0); // så lappene ikke er i veien for trekket
+  if (!trekk.length) return false;
   brett.addLegalMovesMarkers(trekk);
-  return trekk.length > 0;
+  return true;
 }
 
 // Den som styrer brettet med tastatur, trenger pilene til å velge rute. Etter et klikk skal de bla.

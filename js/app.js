@@ -1,17 +1,26 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel } from './pgn.js?v=20261229-162352';
-import * as framgang from './framgang.js?v=20261229-162352';
-import { $, vent, START, norsk, hentBrett, heia, prikker, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js?v=20261229-162352';
-import { minibrett } from './minibrett.js?v=20261229-162352';
-import { åpneLære, lukkLære } from './laer.js?v=20261229-162352';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261229-200350';
+import * as framgang from './framgang.js?v=20261229-200350';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261229-200350';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261229-200350';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261229-200350';
+import { minibrett } from './minibrett.js?v=20261229-200350';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp } from './prinsipper.js?v=20261229-200350';
+import { åpneLære, lukkLære } from './laer.js?v=20261229-200350';
 
 const PER_ØKT = 10;
+const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
 
 let repertoarer = [];
+let alle = null; // alle åpningene samlet
 let brett = null;
-let økt = null; // { rep, modus, kø, linje, i, lær, feil, ferdige, antall }
+let økt = null; // { rep, modus, adresse, kø, linje, i, bommet, hjulpet, gjort, talt, ferdige, antall, visFasit, visIdeer }
+let pauset = null; // økta du forlot for å se på stillingen i læremodus
+let auto = true;
+let ideerPå = false;
+let feiltekster = {};
 
 // ---------- Forsida ----------
 
@@ -21,7 +30,8 @@ async function hent(oppføring) {
     const svar = await fetch(`repertoar/${encodeURIComponent(rep.fil)}`, { cache: 'no-cache' });
     if (!svar.ok) throw new Error('Fant ikke fila');
     // En linje slutter med ditt eget trekk. Et siste trekk fra motstanderen har ikke noe svar å øve på.
-    rep.rot = lesPgn(await svar.text());
+    rep.pgn = await svar.text();
+    rep.rot = lesPgn(rep.pgn);
     const alle = linjer(rep.rot)
       .map((l) => (l.at(-1).tur === rep.side ? l : l.slice(0, -1)))
       .filter((l) => l.length);
@@ -33,8 +43,16 @@ async function hent(oppføring) {
     // Trekkene som er riktige i hver stilling, på tvers av linjer.
     rep.svar = {};
     for (const l of rep.linjer) for (const t of l) if (t.tur === rep.side) (rep.svar[nøkkel(t.forelder.fen)] ??= new Set()).add(t.san);
+    for (const l of rep.linjer) l.rep = rep;
   } catch (e) { rep.feil = e.message; }
   return rep;
+}
+
+// Alle åpningene som én. I læremodus slås de sammen til ett tre for hver farge.
+function samle() {
+  const hele = repertoarer.filter((r) => !r.feil);
+  const tre = (side, navn) => ({ id: 'alle', navn, side, rot: lesPgn(hele.filter((r) => r.side === side).map((r) => r.pgn).join('\n\n')) });
+  return { id: 'alle', navn: 'Alle åpninger', side: 'w', linjer: hele.flatMap((r) => r.linjer), hvit: tre('w', 'Som hvit'), svart: tre('b', 'Som svart') };
 }
 
 // Bare hvilken åpning som øves på, og at økta ble fullført. Aldri trekk eller framgang.
@@ -42,7 +60,8 @@ const tell = (hva, rep) => window.tellHendelse?.(`${hva}/${rep.id}`);
 
 const kortId = (rep, t) => `${rep.fil}|${nøkkel(t.forelder.fen)}`;
 const egne = (rep, linje) => linje.filter((t) => t.tur === rep.side);
-const klar = (rep, linje) => egne(rep, linje).some((t) => framgang.skalØves(kortId(rep, t)));
+const klar = (linje) => egne(linje.rep, linje).some((t) => framgang.skalØves(kortId(linje.rep, t)));
+const kortene = (rep) => [...new Set(rep.linjer.flatMap((l) => egne(l.rep, l).map((t) => kortId(l.rep, t))))];
 
 // Stillingen der motstanderen først har flere svar: åpningen slik den kjennes igjen.
 function kjennetegn(rep) {
@@ -53,53 +72,81 @@ function kjennetegn(rep) {
 
 // Åpningen med ord spillere kjenner: trekkene fram til stillingen på brettet, eller førstetrekkene når det er flere.
 function notasjon(rep) {
-  if (rep.rot.barn.length > 1) return `1. ${rep.rot.barn.map((t) => norsk(t.san)).join(', ')}`;
+  if (rep.rot.barn.length > 1) return `1. ${rep.rot.barn.map((t) => t.san).join(', ')}`;
   const ut = [];
-  for (let n = rep.rot.barn[0]; n && ut.length < (rep.kjennetegn ?? 6); n = n.barn[0]) ut.push((n.tur === 'w' ? `${ut.length / 2 + 1}.\u00a0` : '') + norsk(n.san));
+  for (let n = rep.rot.barn[0]; n && ut.length < (rep.kjennetegn ?? 6); n = n.barn[0]) ut.push((n.tur === 'w' ? `${ut.length / 2 + 1}.\u00a0` : '') + n.san);
   // Litt større luft mellom trekkparene enn inni dem.
   return ut.map((t, i) => (i ? (i % 2 ? '\u00a0' : '\u2002') : '') + t).join('');
 }
 
+// Hvor mye av åpningen du har lært og mestret. Tallene vises når du peker på eller trykker på baren.
+function bar(rep) {
+  const kort = kortene(rep);
+  const lært = kort.filter(framgang.lært).length;
+  const mestret = kort.filter(framgang.mestret).length;
+  const el = document.createElement('div');
+  el.className = 'bar';
+  el.tabIndex = 0;
+  el.setAttribute('role', 'img');
+  el.dataset.tips = `Lært ${lært}, mestret ${mestret} av ${kort.length} trekk`;
+  el.setAttribute('aria-label', el.dataset.tips);
+  for (const [slag, antall] of [['lært', lært], ['mestret', mestret]]) {
+    const del = document.createElement('i');
+    del.className = slag;
+    del.style.width = `${(100 * antall) / kort.length}%`;
+    el.append(del);
+  }
+  return el;
+}
+
+function rad(rep) {
+  const li = document.createElement('li');
+  li.className = 'rad';
+  const tekst = document.createElement('div');
+  const navn = document.createElement('h3');
+  navn.textContent = rep.navn;
+  tekst.append(navn);
+  if (rep.feil) {
+    const feil = document.createElement('p');
+    feil.className = 'feil';
+    feil.textContent = `${rep.fil} kan ikke leses. ${rep.feil}.`;
+    tekst.append(feil);
+    li.append(tekst);
+    return li;
+  }
+  if (rep.rot) {
+    const trekk = document.createElement('p');
+    trekk.className = 'notasjon';
+    trekk.textContent = notasjon(rep);
+    tekst.append(trekk);
+  }
+  tekst.append(bar(rep));
+  const valg = document.createElement('span');
+  valg.className = 'radvalg';
+  for (const [ord, vei] of [['Lær', 'laer'], ['Øv', 'ov']]) {
+    const a = document.createElement('a');
+    a.className = 'knapp';
+    a.href = `#${rep.id}/${vei}`;
+    a.textContent = ord;
+    a.setAttribute('aria-label', `${ord}: ${rep.navn}`);
+    valg.append(a);
+  }
+  li.append(minibrett(rep.rot ? kjennetegn(rep) : START, rep.side), tekst, valg);
+  return li;
+}
+
 function tegnListe() {
-  $('liste').replaceChildren(...[['w', 'Som hvit'], ['b', 'Som svart']].map(([side, tittel]) => {
+  $('liste').replaceChildren(...[[null, [alle]], ['Som hvit', repertoarer.filter((r) => r.side === 'w')], ['Som svart', repertoarer.filter((r) => r.side === 'b')]].map(([tittel, reps]) => {
     const gruppe = document.createElement('section');
-    const h = document.createElement('h2');
-    h.textContent = tittel;
     const ul = document.createElement('ul');
     ul.className = 'liste';
-    ul.append(...repertoarer.filter((r) => r.side === side).map((rep) => {
-      const li = document.createElement('li');
-      li.className = 'rad';
-      const tekst = document.createElement('div');
-      const navn = document.createElement('h3');
-      navn.textContent = rep.navn;
-      const status = document.createElement('p');
-      const trekk = document.createElement('p');
-      trekk.className = 'notasjon';
-      if (!rep.feil) trekk.textContent = notasjon(rep);
-      tekst.append(navn, trekk, status);
-      if (rep.feil) {
-        status.className = 'feil';
-        status.textContent = `${rep.fil} kan ikke leses. ${rep.feil}.`;
-        li.append(tekst);
-        return li;
-      }
-      const klare = rep.linjer.filter((l) => klar(rep, l)).length;
-      status.textContent = klare ? `${klare} av ${rep.linjer.length} linjer å øve på` : 'Ferdig for i dag';
-      const valg = document.createElement('span');
-      valg.className = 'radvalg';
-      for (const [ord, vei] of [['Lær', 'laer'], ['Øv', 'ov/start']]) {
-        const a = document.createElement('a');
-        a.className = 'knapp';
-        a.href = `#${rep.id}/${vei}`;
-        a.textContent = ord;
-        a.setAttribute('aria-label', `${ord}: ${rep.navn}`);
-        valg.append(a);
-      }
-      li.append(minibrett(kjennetegn(rep), rep.side), tekst, valg);
-      return li;
-    }));
-    gruppe.append(h, ul);
+    ul.append(...reps.map(rad));
+    if (tittel) {
+      const h = document.createElement('h2');
+      h.textContent = tittel;
+      gruppe.append(h);
+    }
+    gruppe.append(ul);
     return gruppe;
   }));
 }
@@ -113,86 +160,122 @@ function stokk(liste) {
 }
 
 // Hver stilling der vi skal trekke, som en linje fra start til og med svaret vårt.
-// Økta begynner med motstanderens siste trekk.
+// Den begynner med motstanderens siste trekk.
 function stillinger(rep) {
   const ut = new Map();
   for (const linje of rep.linjer) {
     linje.forEach((t, i) => {
-      if (t.tur !== rep.side || i === 0 || ut.has(kortId(rep, t))) return;
+      const id = kortId(linje.rep, t);
+      if (t.tur !== linje.rep.side || ut.has(id)) return;
       const bit = linje.slice(0, i + 1);
-      bit.fra = i - 1;
-      ut.set(kortId(rep, t), bit);
+      bit.rep = linje.rep;
+      bit.fra = Math.max(i - 1, 0);
+      bit.id = id;
+      ut.set(id, bit);
     });
   }
   return [...ut.values()];
 }
 
-function start(rep, modus) {
-  brett = hentBrett();
-  for (const l of rep.linjer) { delete l.vist; delete l.bom; }
-  let kø;
-  if (modus === 'tilfeldig') {
-    const alle = stokk(stillinger(rep));
-    const øves = (l) => framgang.skalØves(kortId(rep, l.at(-1)));
-    kø = [...alle.filter(øves), ...alle.filter((l) => !øves(l))];
-  } else {
-    const klare = rep.linjer.filter((l) => klar(rep, l));
-    kø = klare.length ? klare : [...rep.linjer];
+// Først trekkene du er i ferd med å glemme, så nye fra de første trekkene og innover, og til slutt resten.
+function velg(rep, modus) {
+  if (modus === 'start') {
+    const linjer = rep.linjer.filter(klar);
+    const fra = linjer.length ? linjer : rep.linjer;
+    return (rep.rot ? [...fra] : stokk(fra)).slice(0, PER_ØKT);
   }
-  kø = kø.slice(0, PER_ØKT);
-  økt = { rep, modus, kø, ferdige: 0, antall: kø.length };
+  const s = stokk(stillinger(rep));
+  const glemt = s.filter((l) => framgang.sett(l.id) && framgang.skalØves(l.id)).sort((a, b) => framgang.neste(a.id) - framgang.neste(b.id));
+  const nye = s.filter((l) => !framgang.sett(l.id)).sort((a, b) => a.length - b.length);
+  const resten = s.filter((l) => !framgang.skalØves(l.id));
+  return stokk([...glemt, ...nye, ...resten].slice(0, PER_ØKT));
+}
+
+function start(rep, modus, adresse) {
+  brett = hentBrett();
+  const kø = velg(rep, modus);
+  økt = { rep, modus, adresse, kø, ferdige: 0, antall: kø.length };
   tell('ov', rep);
-  brett.setOrientation(rep.side === 'w' ? COLOR.white : COLOR.black);
   nyLinje();
 }
+
+// Bom og hjelp følger ett trekk, også når du er innom læremodus imens.
+const nyttTrekk = () => { økt.bommet = økt.hjulpet = økt.gittOpp = false; };
 
 function nyLinje() {
   const linje = økt.kø.shift();
   if (!linje) return ferdig();
-  økt.linje = linje;
-  // En linje med nye stillinger vises først med piler, og kommer så igjen uten.
-  økt.lær = økt.modus === 'start' && egne(økt.rep, linje).some((t) => !framgang.sett(kortId(økt.rep, t))) && !linje.vist;
-  if (økt.lær) { linje.vist = true; økt.kø.unshift(linje); }
-  økt.i = linje.fra ?? 0;
-  økt.feil = 0;
-  $('teller').textContent = `${økt.modus === 'start' ? 'Linje' : 'Stilling'} ${økt.ferdige + 1} av ${økt.antall}`;
+  Object.assign(økt, { linje, i: linje.fra ?? 0, gjort: null, talt: false, bomILinja: false });
+  nyttTrekk();
+  hentFeil(linje.rep);
+  tegnStilling();
+}
+
+// Setter opp brettet og partiskjemaet slik økta står nå. Brukes også når du kommer tilbake til en økt.
+async function tegnStilling() {
+  const denne = økt;
+  const { linje, i } = økt;
+  const { side } = linje.rep;
+  visFramdrift();
+  økt.klar = false;
+  økt.ser = null;
+  $('trekkliste').replaceChildren();
+  $('neste').hidden = true;
+  ryddBrettet();
+  brett.disableMoveInput();
+  brett.removeMarkers();
+  await snu(side === 'w' ? COLOR.white : COLOR.black);
+  if (økt !== denne || økt.linje !== linje) return;
+  brett.setPosition(i ? linje[i - 1].fen : START, false);
+  linje.slice(0, i).forEach(noter);
+  if (i) merkTrekk(linje[i - 1]);
+  if (økt.gjort) return etterTrekket(true);
+  spør();
+  videre();
+  if (økt.gittOpp) giOpp();
+}
+
+function visFramdrift() {
   $('framdrift').max = økt.antall;
   $('framdrift').value = økt.ferdige;
-  $('neste').hidden = true;
-  $('trekkliste').replaceChildren();
+}
+
+const spør = () => si('Hva er riktig trekk?', økt.linje.slice(0, økt.i).findLast((t) => t.navn)?.navn ?? '');
+
+function ryddBrettet() {
   brett.removeArrows();
-  brett.removeMarkers();
-  brett.setPosition(linje[økt.i]?.forelder.fen ?? START, økt.modus === 'start');
-  linje.slice(0, økt.i).forEach(noter);
-  si(økt.lær ? 'Ny linje. Følg pilene.' : økt.modus === 'start' ? 'Spill linja fra hukommelsen.' : 'Hva spiller vi her?', '');
-  videre();
+  fjernLapper($('hjelp'));
 }
 
 async function videre() {
-  klargjørHjelp();
+  tegnKnapper();
   const denne = økt;
-  const linje = økt.linje;
-  const gyldig = () => økt === denne && økt.linje === linje;
-  const t = linje[økt.i];
-  if (!t) return linjeFerdig();
-  if (t.tur !== økt.rep.side) {
-    const i = økt.i;
-    await vent(500);
-    if (!gyldig() || økt.i !== i) return;
-    brett.removeArrows();
-    await spill(t);
+  const { linje, i } = økt;
+  const gyldig = () => økt === denne && økt.linje === linje && økt.i === i;
+  if (linje[i].tur !== linje.rep.side) {
+    økt.klar = false;
+    tegnBla();
+    await vent(400);
     if (!gyldig()) return;
-    if (t.kommentar) si(null, t.kommentar);
+    await spill(linje[i]);
+    if (økt !== denne || økt.linje !== linje) return;
+    spør();
     return videre();
   }
-  økt.feil = 0;
-  if (økt.lær) visPil(t);
+  taImotTrekk();
+  økt.klar = true;
+  tegnBla();
+}
+
+function taImotTrekk() {
   brett.disableMoveInput();
-  brett.enableMoveInput(inndata, økt.rep.side === 'w' ? COLOR.white : COLOR.black);
+  brett.enableMoveInput(inndata, økt.linje.rep.side === 'w' ? COLOR.white : COLOR.black);
 }
 
 function inndata(h) {
+  if (!økt || økt.gjort || økt.ser !== null) return false;
   const t = økt.linje[økt.i];
+  const { rep } = økt.linje;
   const spillet = new Chess(t.forelder.fen);
   if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return prikker(spillet, h.squareFrom);
   if (h.type === INPUT_EVENT_TYPE.movingOverSquare) return true;
@@ -205,38 +288,32 @@ function inndata(h) {
   try { trekk = spillet.move({ from: h.squareFrom, to: h.squareTo, promotion }); } catch { return false; }
 
   if (trekk.san === t.san) {
-    if (!økt.lær) framgang.svar(kortId(økt.rep, t), økt.feil === 0);
+    // Bare det du husker selv, teller. Ellers kommer trekket igjen senere i økta.
+    if (økt.bommet || økt.hjulpet) økt.bomILinja = true;
+    else framgang.svar(kortId(rep, t), true);
     riktig(t);
     return true;
   }
-  if (økt.rep.svar[nøkkel(t.forelder.fen)].has(trekk.san)) {
-    si('Også i repertoaret. Finn det andre trekket.', '');
+  if (rep.svar[nøkkel(t.forelder.fen)].has(trekk.san)) {
+    si('Også riktig. Finn det andre trekket.', '');
     return false;
   }
-  økt.feil += 1;
-  if (økt.lær) si(`${norsk(trekk.san)} er ikke trekket. Følg pila.`, '', 'feil');
-  else if (økt.feil === 1) si(`${norsk(trekk.san)} er ikke i repertoaret. Prøv igjen.`, '', 'feil');
-  else { si(`Riktig trekk er ${norsk(t.san)}. Spill det.`, t.kommentar, 'feil'); visPil(t); }
+  if (!økt.bommet) { økt.bommet = true; framgang.svar(kortId(rep, t), false); }
+  bom(trekk, t, rep);
   return false;
 }
 
 async function riktig(t) {
   const denne = økt;
-  const linje = økt.linje;
-  const feil = økt.feil;
+  const { linje } = økt;
+  økt.gjort = t;
+  økt.klar = false;
   await vent(0); // la brettet bli ferdig med trekket først
   if (økt !== denne || økt.linje !== linje) return;
   brett.disableMoveInput();
-  lukkHjelp();
-  $('vis').disabled = true;
-  brett.removeArrows();
-  // En linje med feil i kommer igjen til slutt i samme økt.
-  if (feil && !økt.lær) linje.bom = true;
+  ryddBrettet();
   await spill(t);
-  if (økt !== denne || økt.linje !== linje) return;
-  si(økt.lær ? norsk(t.san) : `${norsk(t.san)} er riktig.`, t.kommentar, økt.lær ? '' : 'riktig');
-  heia('riktig');
-  videre();
+  if (økt === denne && økt.linje === linje) etterTrekket();
 }
 
 async function spill(t) {
@@ -246,29 +323,52 @@ async function spill(t) {
   await brett.setPosition(t.fen, true);
 }
 
-function linjeFerdig() {
-  brett.disableMoveInput();
-  const { linje } = økt;
-  const knapp = $('neste');
-  const sett = (tekst, ikon) => {
-    knapp.querySelector('span').textContent = tekst;
-    knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-162352#${ikon}`);
-  };
-  if (økt.lær) {
-    $('melding').textContent = 'Nå uten piler.';
-    sett('Spill den selv', 'ov');
-  } else {
-    if (linje.bom) { linje.bom = false; økt.kø.push(linje); økt.antall += 1; }
+// Trekket er gjort. Nå kan du se på fasiten og ideene, eller gå videre.
+function etterTrekket(tilbake = false) {
+  const { gjort, linje } = økt;
+  const slutt = !linje[økt.i];
+  økt.klar = true;
+  si(`${gjort.san} er riktig.`, gjort.kommentar, 'riktig', gjort.prinsipp);
+  if (slutt && !økt.talt) {
+    økt.talt = true;
+    if (økt.bomILinja) { økt.kø.push(linje); økt.antall += 1; }
     økt.ferdige += 1;
-    $('veier').style.visibility = 'hidden'; // å bytte nå ville kastet økta
-    if (!økt.kø.length) heia('ferdig');
-    $('framdrift').max = økt.antall;
-    $('framdrift').value = økt.ferdige;
-    if (økt.kø.length) sett('Neste linje', 'neste');
-    else sett('Fullfør', 'fullfor');
+    visFramdrift();
   }
+  if (!tilbake) {
+    økt.visFasit = false;
+    økt.visIdeer = !auto && ideerPå && Boolean(gjort.hjelp);
+  }
+  tegnSvar();
+  const siste = slutt && !økt.kø.length;
+  if (siste) heia('ferdig');
+  if (siste || !auto || tilbake) return visNeste();
+  const denne = økt;
+  const nr = økt.klokke = (økt.klokke ?? 0) + 1;
+  setTimeout(() => { if (økt === denne && økt.klokke === nr) fortsett(); }, slutt ? PAUSE.ferdig : PAUSE.underveis);
+}
+
+function visNeste() {
+  økt.klokke = (økt.klokke ?? 0) + 1; // stopper den automatiske
+  const siste = !økt.linje[økt.i] && !økt.kø.length;
+  const knapp = $('neste');
+  knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-200350#${siste ? 'fullfor' : 'neste'}`);
+  if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
+}
+
+function fortsett() {
+  tilNå();
+  økt.klokke += 1;
+  økt.gjort = null;
+  nyttTrekk();
+  $('neste').hidden = true;
+  ryddBrettet();
+  if (!økt.linje[økt.i]) return nyLinje();
+  spør();
+  videre();
 }
 
 function ferdig() {
@@ -276,45 +376,140 @@ function ferdig() {
   tilLista();
 }
 
-// ---------- Trusler og ideer ----------
+// ---------- Knappene over brettet ----------
 
-// Hjelpen hører til stillingen på brettet, altså det siste trekket som er spilt.
-const hjelpNå = () => {
+const vårTur = () => økt.linje[økt.i]?.tur === økt.linje.rep.side;
+
+function tegnKnapper() {
+  const { gjort } = økt;
+  const låst = gjort ? '' : 'gjør trekket først';
+  tegnBla();
+  // Knappene gjelder stillingen du er i, så brettet går dit først om du har bladd tilbake.
+  const herfra = (handling) => () => { tilNå(); handling(); };
+  settKnapper({
+    fasit: gjort ? { på: Boolean(økt.visFasit) } : { på: Boolean(økt.gittOpp), navn: 'Gi opp og vis trekket', låst: vårTur() ? '' : 'vent på motstanderen' },
+    ideer: { på: Boolean(økt.visIdeer), låst: låst || (gjort.hjelp ? '' : 'ikke skrevet ennå') },
+    auto: { på: auto },
+  }, {
+    fasit: herfra(() => (gjort ? bytt('visFasit') : giOpp())),
+    ideer: herfra(() => { bytt('visIdeer'); ideerPå = økt.visIdeer; }),
+    auto: () => { auto = !auto; tegnKnapper(); if (økt.gjort) { if (auto && !$('neste').hidden && (økt.linje[økt.i] || økt.kø.length)) fortsett(); else visNeste(); } },
+    lær: () => {
+      forlat();
+      pauset = økt;
+      location.hash = `${økt.linje.rep.id}/laer/${økt.linje.slice(0, økt.i).map((t) => encodeURIComponent(t.san)).join(',')}`;
+    },
+    lichess: () => { const nr = økt.ser ?? økt.i; forlat(); åpneLichess(økt.linje.slice(0, økt.i), nr, økt.linje.rep.side); },
+  });
+}
+
+// Gir du opp, viser pila trekket, og du spiller det selv. Det teller ikke som husket, og kommer igjen i økta.
+function giOpp() {
   const t = økt.linje[økt.i];
-  return t && t.tur !== økt.rep.side ? null : økt.linje[økt.i - 1]?.hjelp;
-};
-
-function klargjørHjelp() {
-  lukkHjelp();
-  $('vis').disabled = !hjelpNå();
-}
-
-function lukkHjelp() {
-  $('vis').setAttribute('aria-pressed', 'false');
-  $('hjelp').hidden = true;
-  $('melding').hidden = $('forklaring').hidden = false;
-  fjernTegninger();
-}
-
-function åpneHjelp() {
-  const hjelp = hjelpNå();
-  if (!hjelp) return;
-  tegnHjelp(hjelp, $('hjelp'));
-  $('vis').setAttribute('aria-pressed', 'true');
-  $('melding').hidden = $('forklaring').hidden = true;
-  $('hjelp').hidden = false;
-}
-
-function visPil(t) {
-  brett.removeArrows(ARROW_TYPE.default);
+  økt.hjulpet = økt.gittOpp = true;
+  ryddBrettet();
+  si(`Riktig trekk er ${t.san}.`, t.kommentar, '', t.prinsipp, 'Spill det på brettet.');
   brett.addArrow(ARROW_TYPE.default, t.fra, t.til);
+  tegnKnapper();
 }
 
-// Melding null lar den forrige stå, så svaret på ditt trekk ikke forsvinner når motstanderen trekker.
-function si(melding, forklaring, slag = '') {
-  lukkHjelp();
-  if (melding !== null) { $('melding').textContent = melding; $('melding').className = slag; heia(slag); }
+// ---------- Bla i trekkene så langt ----------
+
+// økt.ser er hvor mange trekk som vises når du har bladd tilbake, og null når brettet står der du er. Å bla
+// er ikke hjelp, for det viser bare trekk som er spilt. økt.klar er sann når ingen brikker er på vei.
+function bla(til) {
+  if (!økt?.klar) return;
+  const { linje, i } = økt;
+  til = Math.max(0, Math.min(til, i));
+  if (til === (økt.ser ?? i)) return;
+  if (til === i) return tilNå();
+  if (økt.gjort) visNeste(); // stopper den automatiske
+  økt.ser = til;
+  ryddBrettet();
+  prikker();
+  brett.disableMoveInput();
+  brett.setPosition(til ? linje[til - 1].fen : START, true);
+  merkTrekk(linje[til - 1]);
+  tegnBla();
+}
+
+function tilNå() {
+  if (!økt || økt.ser === null) return;
+  const { linje, i } = økt;
+  økt.ser = null;
+  brett.setPosition(i ? linje[i - 1].fen : START, true);
+  merkTrekk(linje[i - 1]);
+  if (økt.gjort) return tegnSvar();
+  if (økt.gittOpp) giOpp(); else tegnBla();
+  taImotTrekk();
+}
+
+function tegnBla() {
+  const ser = økt.ser ?? økt.i;
+  const celler = $('trekkliste').querySelectorAll('button');
+  celler.forEach((k, n) => { if (n === ser - 1) k.setAttribute('aria-current', 'step'); else k.removeAttribute('aria-current'); });
+  if (økt.ser !== null) celler[Math.max(ser - 1, 0)]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  $('blaførst').disabled = $('blatilbake').disabled = !økt.klar || !ser;
+  $('blafram').disabled = !økt.klar || ser === økt.i;
+}
+
+$('blaførst').onclick = () => bla(0);
+$('blatilbake').onclick = () => bla((økt.ser ?? økt.i) - 1);
+$('blafram').onclick = () => bla((økt.ser ?? økt.i) + 1);
+piltaster(() => økt, () => bla((økt.ser ?? økt.i) - 1), () => bla((økt.ser ?? økt.i) + 1));
+
+// Ser du på stillingen et annet sted før du har svart, teller ikke svaret som husket.
+function forlat() {
+  if (økt.gjort) visNeste(); else økt.hjulpet = true;
+}
+
+function bytt(hva) {
+  økt[hva] = !økt[hva];
+  tegnSvar();
+  visNeste();
+}
+
+function tegnSvar() {
+  const { gjort } = økt;
+  ryddBrettet();
+  if (økt.visIdeer) visIdeer(gjort.hjelp, gjort.fen, $('hjelp'));
+  if (økt.visFasit) brett.addArrow(ARROW_TYPE.default, gjort.fra, gjort.til);
+  tegnKnapper();
+}
+
+// ---------- Feiltrekk ----------
+
+// Hvert feiltrekk får et prinsipp, en grunn og et hint om planen vår. De vanligste er skrevet for hånd i
+// tekster.json. Resten er laget på forhånd av verktoy/lag_feiltrekk.py. Mangler fila, går øvinga som før.
+const PRINSIPP = { S: PRINSIPPER.sentrum, B: PRINSIPPER.brikkene, K: PRINSIPPER.kongen, G: PRINSIPPER.gratis };
+const DOM = { d: 'Klart svakere enn vårt trekk.', l: 'Litt svakere enn vårt trekk.', s: 'Trekket går an, men følger ikke planen vår.' };
+function hentFeil(rep) {
+  rep.feiltrekk ??= fetch(`repertoar/feiltrekk/${encodeURIComponent(rep.id)}.json`, { cache: 'no-cache' }).then((s) => (s.ok ? s.json() : {})).catch(() => ({}));
+}
+
+async function bom(trekk, t, rep) {
+  const denne = økt;
+  const { i } = økt;
+  const alleFeil = await rep.feiltrekk;
+  if (økt !== denne || økt.i !== i || økt.gjort) return;
+  const sted = feilnøkkel(t.forelder.fen);
+  const laget = alleFeil.stillinger?.[sted]?.[trekk.san] ?? [];
+  const { hint, trekk: egne = {} } = feiltekster[rep.id]?.[sted] ?? {};
+  const egen = egne[trekk.san];
+  const [prinsipp, tekst, svar, lapp] = egen ?? [laget[1], alleFeil.tekster?.[laget[2] ?? 0], laget[3], laget[4]];
+  si(`${trekk.san} er ikke vårt trekk.`, tekst || DOM[laget[0]] || '', 'feil', PRINSIPP[prinsipp], hint);
+  brett.removeArrows();
+  visFeil({ fra: trekk.from, til: trekk.to }, svar && { fra: svar.slice(0, 2), til: svar.slice(2, 4) }, lapp, t.forelder.fen);
+}
+
+function si(melding, forklaring, slag = '', prinsipp = '', hint = '') {
+  $('melding').textContent = melding;
+  $('melding').className = slag;
+  heia(slag);
+  $('prinsipp').textContent = prinsipp;
   $('forklaring').textContent = forklaring ?? '';
+  $('hint').textContent = hint;
+  $('melding').parentElement.scrollTop = 0;
 }
 
 function noter(t) {
@@ -324,19 +519,34 @@ function noter(t) {
     li.append(celle(`${t.forelder.fen.split(' ')[5]}.`));
     $('trekkliste').append(li);
   }
-  $('trekkliste').lastElementChild.append(celle(norsk(t.san)));
-  $('trekkliste').scrollTop = $('trekkliste').scrollHeight;
+  const k = document.createElement('button');
+  const nr = $('trekkliste').querySelectorAll('button').length + 1;
+  k.textContent = t.san;
+  k.onclick = () => bla(nr);
+  $('trekkliste').lastElementChild.append(k);
+  $('trekkliste').scrollLeft = $('trekkliste').scrollWidth;
 }
 
 // ---------- Oppstart ----------
 
-// Adressene: #apning, #midtspill og #sluttspill er fasene. #italiensk/laer er læremodus,
-// og #italiensk/ov/start og #italiensk/ov/tilfeldig treningsmodus.
+// Adressene: #apning, #midtspill og #sluttspill er fasene. #italiensk/laer er læremodus, og
+// #italiensk/laer/e4,e5 åpner den i en bestemt stilling. #italiensk/ov/tilfeldig og #italiensk/ov/start
+// er treningsmodus. #prinsipp/sentrum er en artikkel. #alle er alle åpningene, og der velger læremodus farge: #alle/laer/hvit.
 const FASER = { apning: 'Åpningsspill', midtspill: 'Midtspill', sluttspill: 'Sluttspill' };
 
-const DYBDE = { forside: 0, fase: 1, øving: 2 };
+const DYBDE = { forside: 0, fase: 1, øving: 2, artikkel: 2 };
 let synlig = null; // { side, adresse } for det som vises nå
-let forrige = null;
+
+// Hvor langt inn i historikken vi er, så veien tilbake til lista ikke går innom økter og læremodus igjen.
+let dybde = 0;
+let listedybde = null;
+let erstatter = false;
+function erstatt(adresse) { erstatter = true; location.replace(adresse); }
+function tellDybde() {
+  if (history.state?.dybde === undefined) history.replaceState({ dybde: synlig && !erstatter ? dybde + 1 : dybde }, '');
+  erstatter = false;
+  dybde = history.state.dybde;
+}
 
 // Nedover begynner du øverst. På vei tilbake kommer du til der du var.
 history.scrollRestoration = 'manual';
@@ -365,16 +575,16 @@ function vis(side, tittel) {
   const adresse = location.hash.slice(1);
   const type = performance.getEntriesByType('navigation')[0]?.type;
   const tilbake = synlig ? DYBDE[side] < DYBDE[synlig.side] : type !== 'navigate' || document.referrer.includes('taktikk.html');
-  if (synlig?.side !== side) forrige = synlig;
+  tellDybde();
   synlig = { side, adresse };
-  for (const id of ['forside', 'fase', 'øving']) $(id).hidden = id !== side;
+  for (const id of ['forside', 'fase', 'øving', 'artikkel']) $(id).hidden = id !== side;
   document.title = tittel ? `${tittel} – 3 svake bønder` : '3 svake bønder';
   if (tilbake) rullTil(rull()[adresse] ?? 0); else scrollTo(0, 0);
 }
 
 // Kom du fra lista, går vi tilbake til den. Da fører ikke nettleserens tilbakeknapp inn i økta igjen.
 function tilLista() {
-  if (forrige?.adresse === 'apning') history.back(); else location.replace('#apning');
+  if (listedybde !== null && listedybde < dybde) history.go(listedybde - dybde); else erstatt('#apning');
 }
 
 function rute() {
@@ -383,55 +593,67 @@ function rute() {
   const [id, modus, slag] = adresse.split('/');
   økt = null;
   lukkLære();
+  if (brett) ryddBrettet();
   brett?.disableMoveInput();
 
   if (id in FASER) {
     vis('fase', FASER[id]);
     $('fasetittel').textContent = FASER[id];
     for (const f of document.querySelectorAll('[data-fase]')) f.hidden = f.dataset.fase !== id;
-    if (id === 'apning') tegnListe();
+    pauset = null;
+    if (id === 'apning') { listedybde = dybde; tegnListe(); }
     return;
   }
-  const rep = repertoarer.find((r) => r.id === id && !r.feil);
+  if (id === 'prinsipp' && modus in PRINSIPPER) {
+    vis('artikkel', PRINSIPPER[modus]);
+    return åpnePrinsipp(modus);
+  }
+  const rep = id === 'alle' ? alle : repertoarer.find((r) => r.id === id && !r.feil);
   if (!rep) return vis('forside');
   // Eldre lenker peker på en side der man valgte modus. Nå ligger valget i lista.
-  if (modus !== 'laer' && modus !== 'ov') return location.replace('#apning');
+  if (modus !== 'laer' && modus !== 'ov') return erstatt('#apning');
   const lære = modus === 'laer';
   vis('øving', rep.navn);
   $('tittel').textContent = rep.navn;
   $('tilannen').textContent = lære ? 'Øv' : 'Lær';
-  $('tilannen').href = `#${rep.id}/${lære ? 'ov' : 'laer'}`;
+  $('tilannen').href = `#${lære ? pauset?.adresse ?? `${rep.id}/ov` : `${rep.id}/laer`}`;
   $('øvevalg').hidden = lære;
-  $('veier').style.visibility = '';
   $('lærside').hidden = !lære;
   $('spillside').hidden = $('spillknapper').hidden = lære;
   $('lærknapper').hidden = !lære;
-  const valgt = slag === 'tilfeldig' ? 'tilfeldig' : 'start';
+  const valgt = slag === 'start' ? 'start' : 'tilfeldig';
   for (const [navn, el] of [['start', $('frastart')], ['tilfeldig', $('tilfeldig')]]) {
     el.href = `#${rep.id}/ov/${navn}`;
     if (navn === valgt) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
   }
-  if (lære) { brett = hentBrett(); return åpneLære(rep); }
-  start(rep, valgt);
+  if (lære) { brett = hentBrett(); return åpneLære(rep, slag); }
+  if (pauset?.adresse === adresse) {
+    økt = pauset;
+    pauset = null;
+    return tegnStilling();
+  }
+  start(rep, valgt, adresse);
 }
 
-$('neste').onclick = nyLinje;
+$('neste').onclick = fortsett;
 const vanligKlikk = (h) => !(h.metaKey || h.ctrlKey || h.shiftKey || h.altKey);
-$('opp').onclick = (h) => { if (vanligKlikk(h)) { h.preventDefault(); tilLista(); } };
+for (const id of ['opp', 'oppartikkel']) $(id).onclick = (h) => { if (vanligKlikk(h)) { h.preventDefault(); tilLista(); } };
 // Å bytte treningsform er et valg på sida, ikke et nytt sted å gå tilbake til.
 for (const id of ['frastart', 'tilfeldig']) {
-  $(id).onclick = (h) => { if (vanligKlikk(h)) { h.preventDefault(); location.replace($(id).href); } };
+  $(id).onclick = (h) => { if (vanligKlikk(h)) { h.preventDefault(); erstatt($(id).href); } };
 }
-$('vis').onclick = () => ($('hjelp').hidden ? åpneHjelp() : lukkHjelp());
 $('tema').onclick = () => {
   const mørk = document.documentElement.dataset.theme !== 'dark';
   document.documentElement.dataset.theme = mørk ? 'dark' : 'light';
   try { localStorage.setItem('theme', mørk ? 'dark' : 'light'); } catch { /* sperret lager */ }
 };
 
+tegnPrinsipper();
 try {
   const oversikt = await (await fetch('repertoar/index.json', { cache: 'no-cache' })).json();
   repertoarer = await Promise.all(oversikt.map(hent));
+  alle = samle();
+  fetch('repertoar/feiltrekk/tekster.json', { cache: 'no-cache' }).then((s) => s.json()).then((f) => { feiltekster = f; }).catch(() => { /* standardtekstene holder */ });
   addEventListener('hashchange', rute);
   rute();
 } catch {

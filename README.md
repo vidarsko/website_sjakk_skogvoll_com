@@ -12,40 +12,74 @@ Nettsida til sjakklubben, på [sjakk.skogvoll.com](https://sjakk.skogvoll.com). 
 { "fil": "italiensk.pgn", "navn": "Italiensk", "farge": "hvit" }
 ```
 
-Hver stilling skal ha ett svar fra oss, også når den nås på flere måter. Motstanderen kan ha så mange varianter som helst. Foreløpig går linjene bare tre av våre egne trekk inn: bredde først, dybde senere.
+Hver stilling skal ha ett svar fra oss, også når den nås på flere måter. Motstanderen kan ha så mange varianter som helst. De fleste linjene går bare tre av våre egne trekk inn: bredde først, dybde senere. Linjene artiklene om prinsippene bruker som eksempler, går lenger.
 
 ### Trusler og ideer
 
-Knappen «Trusler og ideer» viser hva som truer og hva vi prøver på, med tegninger på brettet. Det skrives i kommentaren til trekket som nettopp er spilt, altså motstanderens trekk når det er vår tur:
+Lyspæra viser hva som truer og hva vi prøver på. Det skrives i kommentaren til trekket som nettopp er spilt, både våre og motstanderens:
 
 ```
-4. c3 { Trussel: Bonden til d4. Idé: Angrip e4. [%cal Rd2d4][%csl Ge4] }
+2. Nf3 { Utvikler og angriper samtidig. Idé: Truer e5 | Dekker ikke svart bonden, tar vi den. [%cal Gf3e5] Plan: Rokér | Når løperen er ute, er veien fri. [%cal Ge1g1] }
 ```
 
-- `Navn:` er navnet på åpningen, for eksempel `Navn: Spansk.` Det vises i læremodus.
-- `Trussel:`, `Idé:` og `Plan:` er hjelpen. Tekst foran dem er forklaringen som vises med en gang.
-- Pilene (`%cal`) og feltene (`%csl`) tegnes på brettet i Lichess. Rødt er trussel, alle andre farger er vår idé.
-- Ideen skal hjelpe oss å huske, så den røper ikke selve trekket med en pil.
-- Bruk norske brikkenavn i teksten, ikke bokstaver.
+- Det som står før `|`, er lappen på brettet. Hold den på to til fem ord, og la den kunne forstås alene. Resten er utdypingen til høyre. Uten `|` står bare «Trussel», «Idé» eller «Plan» på lappen.
+- `Trussel:`, `Idé:` og `Plan:` kan brukes flere ganger. Skriv de viktigste først, og høyst fire. På mobil er de to første åpne. Ikke fyll på hvis det bare er to gode.
+- Tegningene står rett etter teksten de hører til. Pilene (`%cal`) og feltene (`%csl`) kan tegnes på brettet i Lichess. Rødt er trussel, alle andre farger er vår idé. Lappen legges ved den første.
+- Tekst foran delene er generell, og vises til høyre.
+- `Prinsipp:` står på våre egne trekk og sier hvilket av prinsippene våre trekket følger: `Hold sentrum`, `Få ut brikkene` eller `Kongen i sikkerhet`. Teksten foran sier hvorfor.
+- `Navn:` er navnet på åpningen, for eksempel `Navn: Spansk.`
+- Bruk norske brikkenavn i teksten, ikke bokstaver. Trekk skrives med engelsk notasjon, som `Nf3`.
+
+Alle åpningene er skrevet slik.
+
+### Feiltrekk
+
+Når du bommer i treningsmodus, står det hvilket prinsipp trekket bryter med, hva som skjer, og hvorfor det er dårlig for oss. Under står et hint om planen.
+
+- `verktoy/lag_feiltrekk.py` vurderer alle feiltrekk med Stockfish, lager en forklaring etter faste regler og skriver `repertoar/feiltrekk/<åpning>.json`. Kjør det på nytt når en åpning er endret. Det regner bare ut stillinger som er nye eller endret, `--alt` tar alt på nytt. Finner reglene ingen god grunn, sier teksten bare hvor godt trekket er.
+- `verktoy/sjekk_repertoar.py` sjekker at hver stilling har ett svar, prinsipp, hint og feiltrekktekster, at tegningene stemmer med brettet, og at eksemplene i prinsippartiklene følger repertoaret. Med `--motor` sammenlignes trekkene våre også med Stockfish. `FEIL` må rettes, `SE PÅ` må vurderes.
+- De vanligste skrives for hånd i `repertoar/feiltrekk/tekster.json`, og går foran. Hver stilling har `hint` og `trekk`, og hvert trekk er `[prinsipp, tekst]` eller `[prinsipp, tekst, pil, lapp]`. Prinsippet er `S` (hold sentrum), `B` (få ut brikkene), `K` (kongen i sikkerhet) eller `G` (ikke gi bort noe).
+- Skriv to til fire korte setninger. Si hvorfor, ikke bare at trekket er dårlig, og kall det ikke dårligere enn det er. Verken tekst eller hint skal røpe det riktige trekket.
 
 Kapitler som starter i en egen stilling, støttes ikke. Er noe galt i fila, står det i lista over åpninger hva.
+
+## Prinsippene
+
+Øverst under Åpningsspill er det en knapp til hvert prinsipp, med en kort artikkel bak. Artiklene ligger i `prinsipper/` som enkel HTML, og navnene og figurene i `js/prinsipper.js`. De bygger på John Emms, *Discovering Chess Openings* (2006), men er skrevet av oss. Ikke kopier fra boka.
+
+Eksemplene skal stemme med repertoaret: Trekkene våre i dem er de vi øver på. Trenger en artikkel en linje vi ikke har, legges den inn i repertoaret først, hvis den er god.
+
+Et eksempel er en `<figure>` med trekkene fram til stillingen. Trekkene blir knapper under brettet, så leseren kan se stillingene på veien. Tegnene skrives som i Lichess: `G` er vår idé og `R` er trusselen.
+
+```html
+<figure data-side="b" data-trekk="d4 d5 c4 e6" data-tegn="Rc4d5,Ge6d5"><figcaption>Bonden på e6 støtter den på d5.</figcaption></figure>
+```
 
 ## Læremodus og treningsmodus
 
 Alt vi kan øve på, har to moduser:
 
 - **Læremodus** er til når vi møtes og snakker sammen. For åpningene er det et brett og en meny med trekkene videre. Vi blar ved å flytte brikkene, trykke i menyen eller bruke piltastene, og ingenting blir rettet eller telt.
-- **Treningsmodus** er drill, alene. For åpningene kan du spille linjer fra start, eller få en tilfeldig stilling og svare med ett trekk. En økt er ti linjer eller stillinger.
+- **Treningsmodus** er drill, alene. Du får en stilling og må finne trekket selv, også når det er nytt. «Tilfeldig» gir én stilling om gangen, og «Fra start» gir hele linjer. En økt er ti stillinger eller linjer.
 
-Koden ligger i `js/laer.js` og `js/app.js`, og det de deler, i `js/brett.js`.
+Knapperaden over brettet er den samme i begge: riktig trekk, trusler og ideer, automatisk neste, åpne i læremodus og åpne i Lichess. Det som ikke gjelder, er låst. Under brettet står trekkene så langt. Der, eller med piltastene, blar du fram og tilbake uten at det påvirker svaret. Lenken til Lichess tar med hele linja, og åpner den på stillingen du ser på. I treningsmodus er ideene låst til trekket er gjort. Øyet er da «gi opp»: det viser trekket, og svaret teller ikke som husket. Åpner du stillingen i læremodus eller Lichess før du har svart, teller ikke svaret, og økta venter til du kommer tilbake.
+
+«Alle åpninger» samler alt. Læremodus begynner da med å velge farge.
+
+Koden ligger i `js/laer.js` og `js/app.js`. Det de deler, ligger i `js/brett.js`, `js/lapper.js` og `js/knapperad.js`.
 
 ## Slik virker øvingen
 
-Fra start vises en ny linje først med piler, og så spiller du den selv. Et trekk du kan, kommer tilbake etter 1, 3, 7, 16, 35 og 90 dager. Et trekk du bommer på, kommer tilbake samme dag. Framgangen ligger i nettleseren din, så telefon og PC har hver sin.
+Hvert trekk er for seg selv. Husker du det, kommer det tilbake etter 1, 3, 7, 16, 35 og 90 dager. Bommer du, kommer det igjen i samme økt, og pausen blir to trinn kortere.
+
+- **Lært** er et trekk du har husket minst én gang.
+- **Mestret** er fire riktige på rad, over minst elleve dager. Blir repetisjonen liggende like lenge som pausen var, regnes trekket bare som lært til du har frisket det opp.
+
+Baren i lista viser begge. Det lagres bare to tall per trekk, nivået og datoen det skal øves igjen, i nettleseren din. Telefon og PC har derfor hver sin framgang.
 
 ## Taktikk
 
-Oppgavene kommer fra [oppgavebasen til Lichess](https://database.lichess.org/#puzzles), som er fri til all bruk (CC0). Hvert tema har 100 oppgaver med rating 900–1700 på Lichess, og blandet har 240 egne. En økt er ti oppgaver. Bommer du, kommer oppgaven igjen til slutt i økta og så etter 1, 3, 7, 16, 35 og 90 dager, også i blandet. Løser du den på første forsøk, er den borte i 90 dager.
+Oppgavene kommer fra [oppgavebasen til Lichess](https://database.lichess.org/#puzzles), som er fri til all bruk (CC0). Hvert tema har 100 oppgaver med rating 900–1700 på Lichess, og blandet har 240 egne. En økt er ti oppgaver. Bommer du, kommer oppgaven igjen til slutt i økta og så med lengre og lengre pause, som trekkene i åpningene, også i blandet. Løser du den på første forsøk, er den borte i 90 dager.
 
 I læremodus velger vi en stilling fra lista og flytter brikkene fritt. Løsningen vises først når noen trykker på «Løsning», og ingenting telles. Adressen peker på stillingen, så den kan sendes til de andre.
 

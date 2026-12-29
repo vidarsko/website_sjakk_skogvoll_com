@@ -2,10 +2,10 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import * as framgang from './framgang.js?v=20261229-162352';
-import { hentValg, velgOppgaver, kortId, dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20261229-162352';
-import { $, vent, norsk, hentBrett, heia, prikker, merkTrekk } from './brett.js?v=20261229-162352';
-import { åpneLære, lukkLære } from './taktikklaer.js?v=20261229-162352';
+import * as framgang from './framgang.js?v=20261229-200350';
+import { hentValg, velgOppgaver, kortId, dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20261229-200350';
+import { $, vent, hentBrett, heia, prikker, merkTrekk } from './brett.js?v=20261229-200350';
+import { åpneLære, lukkLære } from './taktikklaer.js?v=20261229-200350';
 
 const farge = (side) => (side === 'w' ? COLOR.white : COLOR.black);
 
@@ -30,7 +30,7 @@ function visFramdrift(tekst) {
 function visNeste(tekst, ikon) {
   const knapp = $('neste');
   knapp.querySelector('span').textContent = tekst;
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-162352#${ikon}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-200350#${ikon}`);
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
 }
@@ -51,7 +51,8 @@ function noter(san, tur, nummer) {
     if (tur === 'b') li.append(celle('…'));
     liste.append(li);
   }
-  liste.lastElementChild.append(celle(norsk(san)));
+  liste.lastElementChild.append(celle(san));
+  liste.scrollLeft = liste.scrollWidth;
 }
 
 // ---------- Økta ----------
@@ -115,15 +116,15 @@ function inndata(h) {
   const prøve = new Chess(økt.spill.fen());
   let t;
   try { t = prøve.move({ from: h.squareFrom, to: h.squareTo, promotion: fasit[4] ?? 'q' }); } catch { return false; }
-  if (t.from + t.to === fasit.slice(0, 4)) { riktig(fasit, norsk(t.san)); return true; }
+  if (t.from + t.to === fasit.slice(0, 4)) { riktig(fasit, t.san); return true; }
 
   // Første bom avgjør framgangen. Oppgaven kommer igjen til slutt i økta, og så med lengre og lengre pause.
   if (!økt.bom) { økt.bom = true; framgang.svar(kortId(økt.oppgave), false); }
   økt.feil += 1;
-  if (økt.feil === 1) si(`${norsk(t.san)} er ikke best. Prøv igjen.`, økt.oppgave.temanavn ? `Hint: ${økt.oppgave.temanavn.toLowerCase()}.` : '', 'feil');
+  if (økt.feil === 1) si(`${t.san} er ikke best. Prøv igjen.`, økt.oppgave.temanavn ? `Hint: ${økt.oppgave.temanavn.toLowerCase()}.` : '', 'feil');
   else {
     const svar = new Chess(økt.spill.fen()).move({ from: fasit.slice(0, 2), to: fasit.slice(2, 4), promotion: fasit[4] });
-    si(`Riktig trekk er ${norsk(svar.san)}. Spill det.`, '', 'feil');
+    si(`Riktig trekk er ${svar.san}. Spill det.`, '', 'feil');
     brett.removeArrows();
     brett.addArrow(ARROW_TYPE.default, svar.from, svar.to);
   }

@@ -1,26 +1,69 @@
 // Læremodus: repertoaret som et tre å bla i, på brettet eller i menyen. Laget for å snakkes over når vi møtes.
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
-import { $, vent, norsk, hentBrett, prikker, piltaster, beholdFokus, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js?v=20261229-162352';
+import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
+import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261229-200350';
+import { visIdeer, fjernLapper } from './lapper.js?v=20261229-200350';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261229-200350';
 
 let brett = null;
 let rep = null;
 let node = null;
-let visHjelp = true;
+let ytterst = null; // så langt linja går i partiskjemaet, også når du har bladd tilbake
+let ideer = true;
+let fasit = true;
 
-const antallLinjer = (n) => (n.barn.length ? n.barn.reduce((sum, b) => sum + antallLinjer(b), 0) : 1);
 const stien = (n) => { const ut = []; for (let x = n; x.forelder; x = x.forelder) ut.unshift(x); return ut; };
 const nummer = (t) => `${t.forelder.fen.split(' ')[5]}${t.tur === 'w' ? '.' : '...'}`;
+// Fram følger linja du kom fra. Ellers er det det vanligste trekket.
+const neste = () => node.barn.find((t) => stien(ytterst).includes(t)) ?? node.barn[0];
 const vårTur = () => node.fen.split(' ')[1] === rep.side;
 
-export function åpneLære(r) {
+// sted er trekkene fram til en stilling, som «e4,e5». For alle åpninger er det fargen vi har.
+export async function åpneLære(r, sted) {
   brett = hentBrett();
+  if (r.id === 'alle') {
+    if (sted !== 'hvit' && sted !== 'svart') return velgFarge();
+    r = r[sted];
+  }
   rep = r;
-  brett.setOrientation(rep.side === 'w' ? COLOR.white : COLOR.black);
-  gå(rep.rot, false);
+  ytterst = null;
+  let n = rep.rot;
+  if (r.id !== 'alle') for (const san of (sted ?? '').split(',')) n = n.barn.find((b) => b.san === san) ?? n;
+  await snu(rep.side === 'w' ? COLOR.white : COLOR.black);
+  if (rep === r) gå(n, false);
 }
 
 export function lukkLære() { rep = null; }
+
+// Alle åpninger har to trær, ett for hver farge.
+async function velgFarge() {
+  rep = null;
+  tomt('Velg farge', '');
+  $('meny').replaceChildren(...[['Hvit', 'hvit'], ['Svart', 'svart']].map(([navn, vei]) => {
+    const li = document.createElement('li');
+    const b = document.createElement('b');
+    b.textContent = navn;
+    li.append(knapp([b], () => { location.hash = `alle/laer/${vei}`; }));
+    return li;
+  }));
+  const låst = 'velg farge først';
+  settKnapper({ fasit: { på: false, låst }, ideer: { på: false, låst }, auto: { på: false, låst }, lær: { låst }, lichess: { låst } }, {});
+  await snu(COLOR.white);
+  if (!rep) { brett.removeMarkers(); brett.setPosition(START, false); }
+}
+
+function tomt(meny, tekst) {
+  fjernLapper($('lærhjelp'));
+  brett.removeArrows();
+  brett.disableMoveInput();
+  $('lærnavn').textContent = 'Startstillingen';
+  $('lærprinsipp').textContent = '';
+  $('lærforklaring').textContent = tekst;
+  $('sti').replaceChildren();
+  $('menytittel').textContent = meny;
+  $('ettilbake').disabled = $('forfra').disabled = $('ettfram').disabled = true;
+}
 
 function knapp(tekst, klikk) {
   const k = document.createElement('button');
@@ -31,8 +74,8 @@ function knapp(tekst, klikk) {
 
 function gå(ny, animer = true) {
   node = ny;
+  if (!ytterst || (ny.forelder && !stien(ytterst).includes(ny))) ytterst = ny;
   brett.disableMoveInput();
-  brett.removeArrows();
   merkTrekk(node.forelder && node);
   brett.setPosition(node.fen, animer);
   tegn();
@@ -41,38 +84,60 @@ function gå(ny, animer = true) {
 
 function tegn() {
   const sti = stien(node);
-  beholdFokus($('sti'), () => $('sti').replaceChildren(...sti.map((t) => {
-    const k = knapp([t.tur === 'w' ? `${nummer(t)} ${norsk(t.san)}` : norsk(t.san)], () => gå(t));
-    if (t === node) k.setAttribute('aria-current', 'step');
-    return k;
-  })), $('ettilbake'));
-  $('lærnavn').textContent = sti.findLast((t) => t.navn)?.navn ?? (sti.length ? `${nummer(node)} ${norsk(node.san)}` : 'Startstillingen');
+  const linja = stien(ytterst);
+  beholdFokus($('sti'), () => {
+    const kolonner = [];
+    for (const t of linja) {
+      if (t.tur === 'w') {
+        const li = document.createElement('li');
+        const nr = document.createElement('span');
+        nr.textContent = nummer(t);
+        li.append(nr);
+        kolonner.push(li);
+      }
+      const k = knapp([t.san], () => gå(t));
+      if (t === node) k.setAttribute('aria-current', 'step');
+      kolonner.at(-1).append(k);
+    }
+    $('sti').replaceChildren(...kolonner);
+    ($('sti').querySelector('[aria-current]') ?? $('sti').firstElementChild)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, $('ettilbake'));
+  $('lærnavn').textContent = sti.findLast((t) => t.navn)?.navn ?? (sti.length ? `${nummer(node)} ${node.san}` : 'Startstillingen');
+  $('lærprinsipp').textContent = node.prinsipp ?? '';
   $('lærforklaring').textContent = node.kommentar || (sti.length ? '' : 'Trykk på et trekk i menyen, eller flytt brikkene på brettet.');
-  tegnHjelpen();
-
-  $('menytittel').textContent = !node.barn.length ? 'Linja slutter her' : vårTur() ? 'Vi spiller' : 'Motstanderen kan spille';
+  tegnBrettet();
+  // Uten fasiten kan dere gjette, så da står ikke trekket i menyen heller.
+  const skjult = node.barn.length && vårTur() && !fasit;
+  $('menytittel').textContent = !node.barn.length ? 'Lenger går vi ikke ennå' : skjult ? 'Hva spiller vi?' : vårTur() ? 'Vi spiller' : 'Motstanderen kan spille';
   $('ettilbake').disabled = $('forfra').disabled = !node.forelder;
-  beholdFokus($('meny'), () => $('meny').replaceChildren(...node.barn.map((t) => {
+  $('ettfram').disabled = !neste();
+  beholdFokus($('meny'), () => $('meny').replaceChildren(...(skjult ? [] : node.barn).map((t) => {
     const li = document.createElement('li');
     const trekk = document.createElement('b');
-    trekk.textContent = `${nummer(t)} ${norsk(t.san)}`;
-    const navn = document.createElement('span');
-    navn.textContent = t.navn ?? '';
-    const n = antallLinjer(t);
-    const antall = document.createElement('small');
-    antall.textContent = n > 1 ? `${n} linjer` : '';
-    li.append(knapp([trekk, navn, antall], () => gå(t)));
+    trekk.textContent = t.san;
+    li.append(knapp(t.navn ? [trekk, t.navn] : [trekk], () => gå(t)));
     return li;
   })), $('ettilbake'));
 }
 
-function tegnHjelpen() {
-  fjernTegninger();
+function tegnBrettet() {
+  brett.removeArrows();
+  fjernLapper($('lærhjelp'));
   const { hjelp } = node;
-  $('lærvis').disabled = !hjelp;
-  $('lærvis').setAttribute('aria-pressed', String(Boolean(hjelp) && visHjelp));
-  $('lærhjelp').replaceChildren();
-  if (hjelp && visHjelp) tegnHjelp(hjelp, $('lærhjelp'));
+  const våre = vårTur() ? node.barn : [];
+  const viser = fasit ? våre : [];
+  if (hjelp && ideer) visIdeer(hjelp, node.fen, $('lærhjelp'), viser[0]);
+  for (const t of viser) brett.addArrow(ARROW_TYPE.default, t.fra, t.til);
+  settKnapper({
+    fasit: { på: fasit },
+    ideer: { på: ideer },
+    auto: { på: false, låst: 'bare når du øver' },
+    lær: { låst: 'du er her nå' },
+  }, {
+    fasit: () => { fasit = !fasit; tegn(); },
+    ideer: () => { ideer = !ideer; tegnBrettet(); },
+    lichess: () => åpneLichess(stien(ytterst), stien(node).length, rep.side),
+  });
 }
 
 function inndata(h) {
@@ -85,13 +150,13 @@ function inndata(h) {
   let trekk;
   try { trekk = spill.move({ from: h.squareFrom, to: h.squareTo, promotion: 'q' }); } catch { return false; }
   const barn = node.barn.find((b) => b.fra === trekk.from && b.til === trekk.to);
-  if (!barn) { $('lærforklaring').textContent = `${norsk(trekk.san)} er ikke i repertoaret.`; return false; }
+  if (!barn) { $('lærforklaring').textContent = `${trekk.san} er ikke i repertoaret.`; return false; }
   const fra = node;
   vent(0).then(() => { if (rep && node === fra) gå(barn); }); // la brettet bli ferdig med trekket først
   return true;
 }
 
-piltaster(() => rep, () => node.forelder && gå(node.forelder), () => node.barn[0] && gå(node.barn[0]));
+piltaster(() => rep, () => node.forelder && gå(node.forelder), () => neste() && gå(neste()));
+$('ettfram').onclick = () => gå(neste());
 $('ettilbake').onclick = () => gå(node.forelder);
 $('forfra').onclick = () => gå(rep.rot);
-$('lærvis').onclick = () => { visHjelp = !visHjelp; tegnHjelpen(); };

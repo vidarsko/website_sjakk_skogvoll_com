@@ -1,7 +1,6 @@
 // Taktikkoppgavene, og hvilke du skal ha. Brukes av forsida og av taktikksida.
 import { Chess } from '../vendor/chess.js';
-import * as framgang from './framgang.js?v=20261229-162352';
-import { norsk } from './brett.js?v=20261229-162352';
+import * as framgang from './framgang.js?v=20261229-200350';
 
 const PER_ØKT = 10;
 export const kortId = (o) => `taktikk|${o.id}`;
@@ -72,8 +71,8 @@ export function omOppgaven(o) {
   else {
     // Partiet og løsningen skilles på det første trekket, ikke på det siste du spilte.
     const uci = o.trekk.split(' ')[1];
-    const best = norsk(new Chess(etterFeilen(o)).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san);
-    deler.push(o.funnet ? `${o.spiller} fant ${best} i partiet.` : `I partiet spilte ${o.spiller} ${norsk(o.spilt)} i stedet for ${best}.`);
+    const best = new Chess(etterFeilen(o)).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san;
+    deler.push(o.funnet ? `${o.spiller} fant ${best} i partiet.` : `I partiet spilte ${o.spiller} ${o.spilt} i stedet for ${best}.`);
   }
   return deler.join(' ');
 }

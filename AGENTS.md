@@ -6,6 +6,7 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 - **Rene filer, ingen byggesteg.** HTML, CSS og JavaScript-moduler. Biblioteker ligger i `vendor/` og endres ikke.
 - **Les [DESIGN.md](DESIGN.md) før du endrer utseendet.** Særlig: aldri emoji, ikoner er bare til knapper, og svar på de fire spørsmålene øverst der før du legger til noe nytt.
 - **Nye åpninger** legges til slik [README.md](README.md) viser. Ikke finn på trekk eller forklaringer uten å si fra om at de må sjekkes.
+- **Ideer, trusler og feiltrekk** skrives slik README viser: korte lapper på brettet, utdyping til høyre. Er et repertoar endret, kjører du `verktoy/lag_feiltrekk.py` på nytt, skriver det som mangler i `tekster.json`, og kjører `verktoy/sjekk_repertoar.py --motor` til den er uten feil.
 - **Alt øvingsstoff skal ha en læremodus og en treningsmodus.** Læremodus brukes når klubben møtes og snakker sammen, treningsmodus er drill alene. Se [README.md](README.md).
 - **Taktikkoppgavene** skrives ikke for hånd. Kjør `verktoy/lag_oppgaver.py`, og sjekk nye eksempler i `taktikk/temaer.json` med Stockfish.
 - **Spør spilleren før partiene brukes.** `"taktikk": true` i `spillere.json` gjør at det en spiller overså, vises åpent på nett. Sett det bare når spilleren selv har sagt ja. Navn på motstandere og lenker til partier skal aldri lagres.
@@ -22,12 +23,17 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 | `index.html`, `js/app.js` | Forsida, listene for hver fase, og treningsmodus for åpningene |
 | `js/laer.js` | Læremodus for åpningene |
 | `js/pgn.js`, `repertoar/` | Leser åpningene, som er PGN-filer |
+| `js/lapper.js` | Lappene og pilene på brettet: ideer, trusler og feiltrekk |
+| `js/prinsipper.js`, `prinsipper/` | Knappene med prinsippene under Åpningsspill, og artiklene |
+| `js/knapperad.js` | Knappene over brettet, like i begge moduser |
+| `repertoar/feiltrekk/` | Hva som er galt med trekkene vi ikke spiller. `tekster.json` skrives for hånd, resten lages av `verktoy/lag_feiltrekk.py` |
 | `taktikk.html`, `js/taktikk.js` | Taktikksida og treningsmodus for taktikk |
 | `js/taktikklaer.js` | Læremodus for taktikk |
 | `js/oppgaver.js`, `js/taktikkliste.js` | Henter og velger oppgaver, og viser taktikklista under Midtspill |
 | `taktikk/` | Veiledningen til temaene, oppgavene fra Lichess og oppgavene fra egne partier |
 | `js/brett.js` | Brettet og det modusene deler |
-| `js/minibrett.js` | De små brettene på forsida og i listene |
+| `js/minibrett.js` | De små brettene i listene og eksemplene i artiklene |
+| `js/figurer.js` | Figurene på forsida og på knappene med prinsippene |
 | `js/framgang.js` | Hva du kan, og når det kommer igjen |
 | `js/rating.js`, `data/` | Ratinggrafen |
 | `js/statistikk.js` | Besøkstall med GoatCounter |

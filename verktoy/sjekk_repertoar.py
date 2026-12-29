@@ -1,0 +1,176 @@
+"""Sjekker repertoaret mot reglene i README.md. Kjør det før du pusher en endring i repertoar/ eller prinsipper/:
+
+    pip install chess
+    python3 verktoy/sjekk_repertoar.py
+    STOCKFISH=/sti/til/stockfish python3 verktoy/sjekk_repertoar.py --motor
+
+FEIL må rettes. SE PÅ er til å vurdere: en pil kan være riktig selv om noe må flytte seg først. Med --motor
+vurderer Stockfish hvert av våre trekk og sier fra om dem som er klart dårligere enn det beste.
+"""
+import json
+import os
+import re
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import chess
+import chess.engine
+import chess.pgn
+
+from lag_feiltrekk import STOCKFISH, nøkkel
+
+ROT = Path(__file__).resolve().parent.parent
+RASKT, DYPT = 250_000, 4_000_000  # noder. Bare det som ser galt ut, blir sett på en gang til.
+GRENSE = 40  # hundredels bønder dårligere enn det beste før vi sier fra
+PRINSIPPER = {"Hold sentrum", "Få ut brikkene", "Kongen i sikkerhet", "Ikke gi bort noe"}
+feil = 0
+
+
+def meld(slag, *hva):
+    global feil
+    feil += slag == "FEIL"
+    print(slag, *hva)
+
+
+def kan_gå(brett, fra, til):
+    """Om brikka på fra angriper eller kan flytte til til, uansett hvem som er i trekket."""
+    b = brett.copy()
+    b.turn = b.color_at(fra)
+    if b.piece_type_at(fra) == chess.KING and chess.square_distance(fra, til) == 2 and b.has_castling_rights(b.turn):
+        return True  # rokade som plan, selv om noe står i veien ennå
+    return til in b.attacks(fra) or any(t.from_square == fra and t.to_square == til for t in b.pseudo_legal_moves)
+
+
+def sjekk_kommentar(sted, node, side):
+    brett, tekst = node.board(), " ".join(node.comments)
+    våre = brett.turn != side
+    if not tekst:
+        meld("FEIL", sted, "mangler kommentar")
+    prinsipp = re.search(r"Prinsipp: ([^.]+)\.", tekst)
+    if våre and (not prinsipp or prinsipp[1] not in PRINSIPPER):
+        meld("FEIL", sted, "mangler et av prinsippene våre")
+    deler = re.split(r"(?=(?:Trussel|Idé|Plan): )", tekst)[1:]
+    if not 1 <= len(deler) <= 4:
+        meld("FEIL", sted, f"har {len(deler)} ideer og trusler, skal ha én til fire")
+    for del_ in deler:
+        lapp = del_.split("|")[0].split(":", 1)[1].strip()
+        if "|" not in del_ or len(lapp) > 24:
+            meld("FEIL", sted, "lappen mangler eller er over 24 tegn:", lapp)
+        nådd = set()
+        for farge, fra, til in re.findall(r"([GR])([a-h][1-8])([a-h][1-8])", del_):
+            felt, mål = chess.parse_square(fra), chess.parse_square(til)
+            if fra not in nådd:
+                brikke = brett.piece_at(felt)
+                if not brikke:
+                    meld("SE PÅ", sted, f"pil fra tom rute {fra}{til}:", lapp)
+                elif (brikke.color == side) != (farge == "G"):
+                    meld("FEIL", sted, f"pila {fra}{til} har feil farge:", lapp)
+                elif not kan_gå(brett, felt, mål):
+                    meld("SE PÅ", sted, f"{fra}{til} går ikke nå:", lapp)
+            nådd.add(til)
+
+
+def les(fil, side):
+    """Går gjennom ett repertoar og gir stillingene vi skal svare i: {nøkkel: (fen, {svar}, sted)}."""
+    ut, alle = {}, {}
+    with open(ROT / "repertoar" / fil, encoding="utf-8") as f:
+        while parti := chess.pgn.read_game(f):
+            for e in parti.errors:
+                meld("FEIL", fil, e)
+            stabel = [(parti, "")]
+            while stabel:
+                node, sted = stabel.pop()
+                brett = node.board()
+                alle.setdefault(nøkkel(brett), set())
+                if node.parent:
+                    sjekk_kommentar(f"{fil}: {sted}", node, side)
+                if node.parent and not node.variations and brett.turn == side and not brett.is_game_over():
+                    meld("FEIL", f"{fil}: {sted}", "slutter på motstanderens trekk")
+                for v in node.variations:
+                    san = brett.san(v.move)
+                    alle[nøkkel(brett)].add(san)
+                    if brett.turn == side:
+                        ut.setdefault(nøkkel(brett), (brett.fen(), set(), f"{fil}: {sted}"))[1].add(san)
+                    stabel.append((v, f"{sted} {san}".strip()))
+    for fen, svar, sted in ut.values():
+        if len(svar) > 1:
+            meld("FEIL", sted, "har flere svar:", *sorted(svar))
+    return ut, alle
+
+
+def sjekk_feiltekster(navn, stillinger, tekster):
+    laget = json.loads((ROT / "repertoar" / "feiltrekk" / f"{navn}.json").read_text(encoding="utf-8"))["stillinger"]
+    for k, (fen, svar, sted) in stillinger.items():
+        if k not in laget:
+            meld("FEIL", sted, "mangler i feiltrekk/. Kjør lag_feiltrekk.py")
+        egen = tekster.get(navn, {}).get(k)
+        if not egen or not egen.get("hint") or not egen.get("trekk"):
+            meld("FEIL", sted, "mangler hint eller egne tekster i tekster.json")
+            continue
+        brett = chess.Board(fen)
+        for san, rad in egen["trekk"].items():
+            if san in svar:
+                meld("FEIL", sted, san, "er riktig trekk, men har en tekst for feiltrekk")
+            try:
+                etter = brett.copy()
+                etter.push_san(san)
+                if len(rad) not in (2, 4) or rad[0] not in "SBKG" or (len(rad) == 4 and chess.Move.from_uci(rad[2]) not in etter.legal_moves):
+                    raise ValueError
+            except ValueError:
+                meld("FEIL", sted, san, "har feil form, eller trekket eller svaret er ulovlig")
+
+
+def sjekk_artikler(bøker):
+    for fil in sorted((ROT / "prinsipper").glob("*.html")):
+        for figur in re.findall(r"<figure([^>]*)>", fil.read_text(encoding="utf-8")):
+            trekk = re.search(r'data-trekk="([^"]*)"', figur)
+            if not trekk:
+                continue
+            igjen = [b for b in bøker]
+            brett = chess.Board()
+            for san in trekk[1].split():
+                igjen = [b for b in igjen if san in b.get(nøkkel(brett), ())]
+                brett.push_san(san)
+            if not igjen:
+                meld("FEIL", f"prinsipper/{fil.name}:", trekk[1], "er ikke i repertoaret")
+
+
+def vurder(oppgave):
+    fen, svar, sted = oppgave
+    brett = chess.Board(fen)
+    ut = []
+    with chess.engine.SimpleEngine.popen_uci(STOCKFISH) as motor:
+        for san in svar:
+            for noder, grense in ((RASKT, GRENSE / 2), (DYPT, GRENSE)):
+                best = motor.analyse(brett, chess.engine.Limit(nodes=noder))
+                vårt = motor.analyse(brett, chess.engine.Limit(nodes=noder), root_moves=[brett.parse_san(san)])
+                a, b = (i["score"].pov(brett.turn).score(mate_score=10_000) for i in (best, vårt))
+                if a - b <= grense:
+                    break
+            else:
+                ut.append(f"{sted} {san}: {b / 100:+.2f}, men {brett.san(best['pv'][0])} gir {a / 100:+.2f}")
+    return ut
+
+
+def main():
+    tekster = json.loads((ROT / "repertoar" / "feiltrekk" / "tekster.json").read_text(encoding="utf-8"))
+    alle, bøker = [], []
+    for r in json.loads((ROT / "repertoar" / "index.json").read_text(encoding="utf-8")):
+        stillinger, bok = les(r["fil"], r["farge"] != "svart")
+        sjekk_feiltekster(r["fil"].removesuffix(".pgn"), stillinger, tekster)
+        alle += stillinger.values()
+        bøker.append(bok)
+        print(r["fil"], len(stillinger), "stillinger å svare i")
+    sjekk_artikler(bøker)
+    if "--motor" in sys.argv:
+        with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as gruppe:
+            for ut in gruppe.map(vurder, alle):
+                for linje in ut:
+                    meld("SE PÅ", linje)
+    print("Ferdig.", f"{feil} feil." if feil else "Ingen feil.")
+    sys.exit(bool(feil))
+
+
+if __name__ == "__main__":
+    main()

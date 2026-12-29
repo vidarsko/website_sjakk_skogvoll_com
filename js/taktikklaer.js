@@ -3,8 +3,8 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, norsk, hentBrett, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261229-162352';
-import { dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20261229-162352';
+import { $, vent, hentBrett, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261229-200350';
+import { dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20261229-200350';
 
 let brett = null;
 let valg = null;
@@ -21,7 +21,7 @@ function trekkFra(fen, uci) {
   const spill = new Chess(fen);
   const t = spill.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] ?? 'q' });
   const [, tur, , , , nummer] = fen.split(' ');
-  return { uci: t.from + t.to + (t.promotion ?? ''), san: norsk(t.san), fra: t.from, til: t.to, fen: spill.fen(), tur, nummer };
+  return { uci: t.from + t.to + (t.promotion ?? ''), san: t.san, fra: t.from, til: t.to, fen: spill.fen(), tur, nummer };
 }
 
 function rekke(fen, trekk) {

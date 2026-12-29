@@ -35,11 +35,16 @@ Fire spørsmål, i denne rekkefølgen:
 ## Delene
 
 - **Knapper** er 44 px høye med 4 px hjørner. Fylt er bare for steget som fører øvinga videre. Alt annet har strek. Alle tilstander er tegnet: vanlig, over, trykket, fokus og av.
-- **Knapper har ord.** Bare ikon er greit når tegnet er kjent: tilbake, fram, til start og lyst eller mørkt. Da trengs `aria-label` og `data-tips`, som viser navnet for mus og tastatur.
+- **Knapper har ord.** Bare ikon er greit når tegnet er kjent (tilbake, fram, til start, lyst eller mørkt), og i knapperaden over brettet. Da trengs `aria-label` og `data-tips`, som viser navnet for mus og tastatur.
 - **Knapper som gjør det samme i hver sin retning**, sitter i samme ramme (`.verktøy`).
+- **Knapperaden over brettet** har de samme knappene i samme rekkefølge i læremodus og treningsmodus. Det som ikke gjelder nå, er låst, ikke borte, og sier hvorfor når du holder over. Øyet er riktig trekk, og «gi opp» før du har svart. Lyspæra er trusler og ideer.
+- **Forklaringen står på brettet**, i lapper ved pilene, så ingen må lete fram og tilbake. Lappene er korte og litt gjennomsiktige, dekker færrest mulig brikker, og kan lukkes til en prikk. Utdypingen står til høyre.
+- **Baren** i lista viser lært (lys) og mestret (mørk). Tallene vises når du holder over eller trykker.
 - **Ett valg av flere i samme visning** er ord med strek under (`.valg`).
 - **Rader** viser et ekte brett, navnet, trekkene og hva som gjenstår. Åpninger er gruppert etter fargen vi har.
 - **Brettet** har bokstaver og tall utenfor rutene. Prikker viser hvor en brikke kan gå, slik spillere er vant til.
+- **Trekkene går bortover**, i partiskjemaet med hvit over og svart under, og i valgene videre i læremodus. Plassen nedover er til teksten.
+- **Forsida og prinsippknappene har figurer**: et brett sett skrått ovenfra, med enkle, skyggelagte brikker i hvitt og plomme (`js/figurer.js`). Brikkene har samme form som bonden i logoen. På forsida er hele brettet med, og stillingen er mulig: i åpningen har én bonde på hver side flytta, i midtspillet står alt om hverandre, og i sluttspillet er det to konger og en bonde igjen. På knappene er det et utsnitt med få brikker, og smørgult viser poenget. I listene og artiklene er brettene flate.
 - **Bøndene** er motivet, der de ytterste heller. De brukes i logoen, i favikonet, på forsida og i treningsmodus, der den svakeste faller når du bommer. De er det eneste lekne, og sier aldri noe som ikke også står med ord. Favikonet er tegnet i `favikon.svg`; `favicon.ico` og `apple-touch-icon.png` er laget av den og må lages på nytt når den endres.
 - **Alt vi øver på, har læremodus og treningsmodus.** Læremodus er til å snakke sammen over et brett, så den skal være rolig og oversiktlig og aldri rette på noen.
 

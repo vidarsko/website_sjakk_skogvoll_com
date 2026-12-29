@@ -3,8 +3,8 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, norsk, hentBrett, prikker, piltaster, merkTrekk } from './brett.js?v=20261229-155933';
-import { dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20261229-155933';
+import { $, vent, norsk, hentBrett, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261229-162352';
+import { dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20261229-162352';
 
 let brett = null;
 let valg = null;
@@ -111,13 +111,13 @@ function tegn() {
   if (neste) brett.addArrow(ARROW_TYPE.default, neste.fra, neste.til);
   if (!oppgave && !sti.length) for (const p of valg.eksempel.piler) brett.addArrow(ARROW_TYPE.default, p.slice(0, 2), p.slice(2, 4));
 
-  $('sti').replaceChildren(...sti.map((t, i) => {
+  beholdFokus($('sti'), () => $('sti').replaceChildren(...sti.map((t, i) => {
     const k = document.createElement('button');
     k.textContent = medNummer(t, i);
     k.onclick = () => gå(sti.slice(0, i + 1));
     if (i === sti.length - 1) k.setAttribute('aria-current', 'step');
     return k;
-  }));
+  })), $('ettilbake'));
   $('forfra').disabled = $('ettilbake').disabled = !sti.length;
   $('ettfram').disabled = !neste;
   $('løsning').disabled = !oppgave;
@@ -139,6 +139,7 @@ function inndata(h) {
   if (!valg) return false;
   const fen = fenNå();
   if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return prikker(new Chess(fen), h.squareFrom);
+  if (h.type === INPUT_EVENT_TYPE.movingOverSquare) return true;
   prikker();
   if (h.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
   // Følger trekket løsningen, forvandles bonden til det samme som der. Ellers til dronning.

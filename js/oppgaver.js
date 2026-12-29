@@ -1,7 +1,7 @@
 // Taktikkoppgavene, og hvilke du skal ha. Brukes av forsida og av taktikksida.
 import { Chess } from '../vendor/chess.js';
-import * as framgang from './framgang.js?v=20261229-155933';
-import { norsk } from './brett.js?v=20261229-155933';
+import * as framgang from './framgang.js?v=20261229-162352';
+import { norsk } from './brett.js?v=20261229-162352';
 
 const PER_ØKT = 10;
 export const kortId = (o) => `taktikk|${o.id}`;

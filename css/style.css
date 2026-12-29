@@ -178,15 +178,24 @@ html[data-theme="dark"] #trekkliste li:last-child span:last-child:not(:first-chi
 .graf { position: relative; height: 320px; touch-action: pan-y; } .graf svg { display: block; width: 100%; height: 100%; } .graf text { fill: var(--dempet); font-size: 14px; font-variant-numeric: tabular-nums; } .graf .navn { fill: var(--tekst); font-weight: 700; }
 .graf .rutenett { stroke: var(--linje); } .graf .kurve { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .graf .punkt { stroke: var(--papir); stroke-width: 2; } .graf .sikte { stroke: var(--dempet); } .graf .tomt { font-size: 16px; text-anchor: middle; }
 .lapp { position: absolute; top: 0; left: 0; pointer-events: none; padding: 10px 14px; background: var(--flate); border: 1px solid var(--kant); border-radius: var(--hjørne); font-size: 14px; white-space: nowrap; } .lapp div { display: flex; align-items: center; gap: 8px; } .lapp b { margin-left: auto; padding-left: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.tabell { margin: 12px 0 64px; } .tabell summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--lenke); font-weight: 600; cursor: pointer; } .tabell summary:hover { text-decoration: underline; text-underline-offset: 4px; } .tabell table { border-collapse: collapse; font-variant-numeric: tabular-nums; } .tabell th, .tabell td { padding: 8px 32px 8px 0; border-bottom: 1px solid var(--linje); text-align: right; } .tabell th:first-child { text-align: left; font-weight: 400; }
+.graf, .tabell { margin-bottom: 64px; }
+/* Tabellen tar samme plass som grafen, så sida ikke endrer høyde når du bytter. Nederste rad er halv, så du ser at det er mer. */
+.tabell { height: 320px; overflow-y: auto; } .tabell table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabell th, .tabell td { padding: 9px 40px 9px 0; border-bottom: 1px solid var(--linje); text-align: right; font-weight: 400; } .tabell th:first-child { text-align: left; }
+.tabell tr:first-child th { position: sticky; top: 0; background: var(--papir); border-bottom: 0; box-shadow: inset 0 -1px 0 var(--tekst); font-weight: 700; }
 
 @media (max-width: 760px) {
   .inni { padding: 0 16px; } h1 { font-size: 26px; } .topplinje { height: 56px; }   .helt { gap: 12px; } .helt h1 { font-size: 24px; padding: 8px 0 28px; } .bønder { width: 112px; }
   .faser { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 8px; padding-bottom: 32px; } .fase { grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 16px 0; } .fase + .fase { border-top: 1px solid var(--linje); } .fase .minibrett { width: 104px; }
-  .ratinghode { display: block; } .filtre { flex-direction: column; margin-top: 4px; } .graf { height: 280px; }
+  .ratinghode { display: block; } .filtre { flex-direction: column; margin-top: 4px; } .graf, .tabell { height: 280px; }
   .rad { grid-template-columns: auto minmax(0, 1fr); gap: 14px 16px; } .radvalg { grid-column: 1 / -1; gap: 8px; } .radvalg .knapp { flex: 1; }
   .topp { flex-wrap: wrap; align-items: center; margin-bottom: 12px; gap: 0 12px; } .topp > :first-child { flex: 1; } .veier { display: contents; } #øvevalg { order: 1; width: 100%; }
-  .veier[style*="hidden"] #øvevalg { display: none; } .tilbake { margin-top: 0; }
+  .tilbake { margin-top: 0; }
+  /* Tilbakepila står på linje med tittelen, så brettet og svaret får plass på skjermen. */
+  #øving .inni { position: relative; } #øving .tilbake { position: absolute; top: 6px; left: 6px; width: 44px; margin: 0; padding: 0; justify-content: center; font-size: 0; } #øving .topp { padding: 6px 0 0 28px; align-items: flex-start; } #øving h1 { line-height: 28px; font-size: 22px; padding: 8px 0; } #øvevalg { margin-left: -28px; } #taktikkide { margin: 0 0 8px -28px; }
+  /* Telleren står på linja til Fra start og Tilfeldig stilling. */
+  .topp:has(#øvevalg) + .spill .framdrift { margin-top: -52px; pointer-events: none; } .topp:has(#øvevalg) + .spill #teller { height: 40px; line-height: 40px; text-align: right; }
+  #spillknapper:has(#neste:not([hidden])) { position: sticky; bottom: 0; z-index: 2; padding: 8px 0; height: 60px; background: var(--papir); }
   .spill { grid-template: "brett" "knapper" "side" / minmax(0, 1fr); gap: 12px; } .brettside { width: 100%; min-width: 0; margin-bottom: 6px; } .handling { margin-bottom: 8px; }
   /* I treningsmodus står meldingen rett under brettet, så svaret er synlig uten å bla. */
   .spill:has(#spillside:not([hidden])) { display: flex; flex-direction: column; gap: 8px; } #spillside { display: contents; } .framdrift { order: -1; padding: 0 0 2px; gap: 4px; } .beskjed { order: 1; } #spillknapper { order: 2; } .skjemahode { order: 3; } #trekkliste { order: 4; } .heia { order: 5; margin-bottom: 32px; }

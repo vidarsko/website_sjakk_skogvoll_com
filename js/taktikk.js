@@ -2,10 +2,10 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import * as framgang from './framgang.js?v=20261229-155933';
-import { hentValg, velgOppgaver, kortId, dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20261229-155933';
-import { $, vent, norsk, hentBrett, heia, prikker, merkTrekk } from './brett.js?v=20261229-155933';
-import { åpneLære, lukkLære } from './taktikklaer.js?v=20261229-155933';
+import * as framgang from './framgang.js?v=20261229-162352';
+import { hentValg, velgOppgaver, kortId, dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20261229-162352';
+import { $, vent, norsk, hentBrett, heia, prikker, merkTrekk } from './brett.js?v=20261229-162352';
+import { åpneLære, lukkLære } from './taktikklaer.js?v=20261229-162352';
 
 const farge = (side) => (side === 'w' ? COLOR.white : COLOR.black);
 
@@ -30,9 +30,9 @@ function visFramdrift(tekst) {
 function visNeste(tekst, ikon) {
   const knapp = $('neste');
   knapp.querySelector('span').textContent = tekst;
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-155933#${ikon}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-162352#${ikon}`);
   knapp.hidden = false;
-  knapp.focus();
+  knapp.focus({ preventScroll: true });
 }
 
 function si(melding, forklaring, slag = '') {
@@ -68,7 +68,7 @@ function nyOppgave() {
   const o = økt.kø.shift();
   if (!o) {
     window.tellHendelse?.(`fullfort/taktikk-${økt.valg.id}`);
-    location.href = './#midtspill';
+    location.replace('./#midtspill');
     return;
   }
   const spill = new Chess(o.fen);
@@ -108,6 +108,7 @@ async function spill(uci) {
 
 function inndata(h) {
   if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return prikker(økt.spill, h.squareFrom);
+  if (h.type === INPUT_EVENT_TYPE.movingOverSquare) return true;
   prikker();
   if (h.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
   const fasit = økt.trekk[økt.i];

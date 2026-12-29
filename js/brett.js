@@ -67,12 +67,25 @@ export function prikker(spill, felt) {
   return trekk.length > 0;
 }
 
+// Den som styrer brettet med tastatur, trenger pilene til å velge rute. Etter et klikk skal de bla.
+let medPeker = true;
+addEventListener('pointerdown', () => { medPeker = true; }, true);
+addEventListener('keydown', (h) => { if (h.key === 'Tab') medPeker = false; }, true);
+
 export function piltaster(aktiv, tilbake, fram) {
   addEventListener('keydown', (h) => {
-    if (!aktiv() || h.altKey || h.ctrlKey || h.metaKey || h.target.closest?.('#brett, input')) return;
+    if (!aktiv() || h.altKey || h.ctrlKey || h.metaKey || (!medPeker && h.target.closest?.('#brett'))) return;
     if (h.key === 'ArrowLeft') tilbake(); else if (h.key === 'ArrowRight') fram(); else return;
     h.preventDefault();
-  });
+    h.stopPropagation();
+  }, true);
+}
+
+// Lista tegnes på nytt for hvert trekk. Fokus blir med til den nye, så den kan styres med tastatur.
+export function beholdFokus(liste, tegn, reserve) {
+  const hadde = liste.contains(document.activeElement);
+  tegn();
+  if (hadde) (liste.querySelector('[aria-current]') ?? liste.querySelector('button') ?? reserve).focus({ preventScroll: true });
 }
 
 // De tre bøndene følger med på økta. Bare pynt: meldingen sier alltid det samme med ord.

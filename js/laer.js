@@ -1,7 +1,7 @@
 // Læremodus: repertoaret som et tre å bla i, på brettet eller i menyen. Laget for å snakkes over når vi møtes.
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
-import { $, vent, norsk, hentBrett, prikker, piltaster, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js?v=20261229-155933';
+import { $, vent, norsk, hentBrett, prikker, piltaster, beholdFokus, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js?v=20261229-162352';
 
 let brett = null;
 let rep = null;
@@ -41,17 +41,18 @@ function gå(ny, animer = true) {
 
 function tegn() {
   const sti = stien(node);
-  $('sti').replaceChildren(...sti.map((t) => {
+  beholdFokus($('sti'), () => $('sti').replaceChildren(...sti.map((t) => {
     const k = knapp([t.tur === 'w' ? `${nummer(t)} ${norsk(t.san)}` : norsk(t.san)], () => gå(t));
     if (t === node) k.setAttribute('aria-current', 'step');
     return k;
-  }));
+  })), $('ettilbake'));
   $('lærnavn').textContent = sti.findLast((t) => t.navn)?.navn ?? (sti.length ? `${nummer(node)} ${norsk(node.san)}` : 'Startstillingen');
   $('lærforklaring').textContent = node.kommentar || (sti.length ? '' : 'Trykk på et trekk i menyen, eller flytt brikkene på brettet.');
   tegnHjelpen();
 
   $('menytittel').textContent = !node.barn.length ? 'Linja slutter her' : vårTur() ? 'Vi spiller' : 'Motstanderen kan spille';
-  $('meny').replaceChildren(...node.barn.map((t) => {
+  $('ettilbake').disabled = $('forfra').disabled = !node.forelder;
+  beholdFokus($('meny'), () => $('meny').replaceChildren(...node.barn.map((t) => {
     const li = document.createElement('li');
     const trekk = document.createElement('b');
     trekk.textContent = `${nummer(t)} ${norsk(t.san)}`;
@@ -62,8 +63,7 @@ function tegn() {
     antall.textContent = n > 1 ? `${n} linjer` : '';
     li.append(knapp([trekk, navn, antall], () => gå(t)));
     return li;
-  }));
-  $('ettilbake').disabled = $('forfra').disabled = !node.forelder;
+  })), $('ettilbake'));
 }
 
 function tegnHjelpen() {
@@ -79,6 +79,7 @@ function inndata(h) {
   if (!rep) return false;
   const spill = new Chess(node.fen);
   if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return prikker(spill, h.squareFrom);
+  if (h.type === INPUT_EVENT_TYPE.movingOverSquare) return true;
   prikker();
   if (h.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
   let trekk;

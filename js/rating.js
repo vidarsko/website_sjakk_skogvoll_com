@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const RÅ = 'https://raw.githubusercontent.com/vidarsko/website_sjakk_skogvoll_com/main/data/ratinger.json';
 
-const valg = { kontroll: 'blitz', dager: 365 };
+const valg = { kontroll: 'blitz', dager: 365, visning: 'graf' };
 let spillere = [];
 let sikte = null; // tidspunktet siktet står på, når grafen styres med tastatur
 
@@ -111,7 +111,7 @@ function tegnGraf(data) {
   if (!B) return;
   const kant = { v: 44, h: 64, o: 14, u: 30 };
   const svg = el('svg', { viewBox: `0 0 ${B} ${H}`, tabindex: 0, role: 'img' });
-  svg.setAttribute('aria-label', `Rating i ${valg.kontroll}. ${vist.map((s) => `${s.navn} ${s.nå}`).join(', ')}. Bruk piltastene for å lese av, eller åpne tabellen.`);
+  svg.setAttribute('aria-label', `Rating i ${valg.kontroll}. ${vist.map((s) => `${s.navn} ${s.nå}`).join(', ')}. Bruk piltastene for å lese av, eller velg Tabell.`);
   boks.replaceChildren(svg);
   if (!vist.length) { svg.append(el('text', { x: B / 2, y: H / 2, class: 'tomt' }, 'Ingen partier')); return; }
 
@@ -203,6 +203,9 @@ function tegnGraf(data) {
 function tegn() {
   for (const k of document.querySelectorAll('#rating [data-kontroll]')) k.setAttribute('aria-pressed', k.dataset.kontroll === valg.kontroll);
   for (const k of document.querySelectorAll('#rating [data-dager]')) k.setAttribute('aria-pressed', Number(k.dataset.dager) === valg.dager);
+  for (const k of document.querySelectorAll('#rating [data-visning]')) k.setAttribute('aria-pressed', k.dataset.visning === valg.visning);
+  $('graf').hidden = valg.visning !== 'graf';
+  $('ratingtabell').hidden = valg.visning !== 'tabell';
   const data = utvalg();
   tegnSpillere(data);
   tegnTabell(data);
@@ -211,6 +214,7 @@ function tegn() {
 
 for (const k of document.querySelectorAll('#rating [data-kontroll]')) k.onclick = () => { valg.kontroll = k.dataset.kontroll; tegn(); };
 for (const k of document.querySelectorAll('#rating [data-dager]')) k.onclick = () => { valg.dager = Number(k.dataset.dager); tegn(); };
+for (const k of document.querySelectorAll('#rating [data-visning]')) k.onclick = () => { valg.visning = k.dataset.visning; tegn(); $('ratingtabell').scrollTop = 0; };
 
 try {
   const [liste, tall] = await Promise.all([json('spillere.json'), hentTall()]);

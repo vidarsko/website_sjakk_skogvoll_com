@@ -1,11 +1,11 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel } from './pgn.js?v=20261229-155933';
-import * as framgang from './framgang.js?v=20261229-155933';
-import { $, vent, START, norsk, hentBrett, heia, prikker, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js?v=20261229-155933';
-import { minibrett } from './minibrett.js?v=20261229-155933';
-import { åpneLære, lukkLære } from './laer.js?v=20261229-155933';
+import { lesPgn, linjer, nøkkel } from './pgn.js?v=20261229-162352';
+import * as framgang from './framgang.js?v=20261229-162352';
+import { $, vent, START, norsk, hentBrett, heia, prikker, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js?v=20261229-162352';
+import { minibrett } from './minibrett.js?v=20261229-162352';
+import { åpneLære, lukkLære } from './laer.js?v=20261229-162352';
 
 const PER_ØKT = 10;
 
@@ -195,6 +195,7 @@ function inndata(h) {
   const t = økt.linje[økt.i];
   const spillet = new Chess(t.forelder.fen);
   if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return prikker(spillet, h.squareFrom);
+  if (h.type === INPUT_EVENT_TYPE.movingOverSquare) return true;
   prikker();
   if (h.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
 
@@ -251,7 +252,7 @@ function linjeFerdig() {
   const knapp = $('neste');
   const sett = (tekst, ikon) => {
     knapp.querySelector('span').textContent = tekst;
-    knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-155933#${ikon}`);
+    knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-162352#${ikon}`);
   };
   if (økt.lær) {
     $('melding').textContent = 'Nå uten piler.';
@@ -267,12 +268,12 @@ function linjeFerdig() {
     else sett('Fullfør', 'fullfor');
   }
   knapp.hidden = false;
-  knapp.focus();
+  knapp.focus({ preventScroll: true });
 }
 
 function ferdig() {
   tell('fullfort', økt.rep);
-  location.hash = 'apning';
+  tilLista();
 }
 
 // ---------- Trusler og ideer ----------
@@ -333,9 +334,47 @@ function noter(t) {
 // og #italiensk/ov/start og #italiensk/ov/tilfeldig treningsmodus.
 const FASER = { apning: 'Åpningsspill', midtspill: 'Midtspill', sluttspill: 'Sluttspill' };
 
-function vis(side) {
+const DYBDE = { forside: 0, fase: 1, øving: 2 };
+let synlig = null; // { side, adresse } for det som vises nå
+let forrige = null;
+
+// Nedover begynner du øverst. På vei tilbake kommer du til der du var.
+history.scrollRestoration = 'manual';
+const RULL = 'sjakk-rull';
+const rull = () => { try { return JSON.parse(sessionStorage.getItem(RULL)) ?? {}; } catch { return {}; } };
+function huskRull() {
+  if (synlig) try { sessionStorage.setItem(RULL, JSON.stringify({ ...rull(), [synlig.adresse]: scrollY })); } catch { /* sperret lager */ }
+}
+addEventListener('click', huskRull, true);
+addEventListener('pagehide', huskRull);
+
+// Lista kan komme litt etter resten av sida, så vi prøver til den er høy nok, eller til du ruller selv.
+function rullTil(y) {
+  const slutt = performance.now() + 2000;
+  let avbrutt = false;
+  for (const h of ['wheel', 'touchstart', 'keydown']) addEventListener(h, () => { avbrutt = true; }, { once: true, passive: true });
+  const prøv = () => {
+    if (avbrutt) return;
+    scrollTo(0, y);
+    if (Math.abs(scrollY - y) > 2 && performance.now() < slutt) requestAnimationFrame(prøv);
+  };
+  prøv();
+}
+
+function vis(side, tittel) {
+  const adresse = location.hash.slice(1);
+  const type = performance.getEntriesByType('navigation')[0]?.type;
+  const tilbake = synlig ? DYBDE[side] < DYBDE[synlig.side] : type !== 'navigate' || document.referrer.includes('taktikk.html');
+  if (synlig?.side !== side) forrige = synlig;
+  synlig = { side, adresse };
   for (const id of ['forside', 'fase', 'øving']) $(id).hidden = id !== side;
-  scrollTo(0, 0);
+  document.title = tittel ? `${tittel} – 3 svake bønder` : '3 svake bønder';
+  if (tilbake) rullTil(rull()[adresse] ?? 0); else scrollTo(0, 0);
+}
+
+// Kom du fra lista, går vi tilbake til den. Da fører ikke nettleserens tilbakeknapp inn i økta igjen.
+function tilLista() {
+  if (forrige?.adresse === 'apning') history.back(); else location.replace('#apning');
 }
 
 function rute() {
@@ -347,7 +386,7 @@ function rute() {
   brett?.disableMoveInput();
 
   if (id in FASER) {
-    vis('fase');
+    vis('fase', FASER[id]);
     $('fasetittel').textContent = FASER[id];
     for (const f of document.querySelectorAll('[data-fase]')) f.hidden = f.dataset.fase !== id;
     if (id === 'apning') tegnListe();
@@ -358,7 +397,7 @@ function rute() {
   // Eldre lenker peker på en side der man valgte modus. Nå ligger valget i lista.
   if (modus !== 'laer' && modus !== 'ov') return location.replace('#apning');
   const lære = modus === 'laer';
-  vis('øving');
+  vis('øving', rep.navn);
   $('tittel').textContent = rep.navn;
   $('tilannen').textContent = lære ? 'Øv' : 'Lær';
   $('tilannen').href = `#${rep.id}/${lære ? 'ov' : 'laer'}`;
@@ -377,6 +416,12 @@ function rute() {
 }
 
 $('neste').onclick = nyLinje;
+const vanligKlikk = (h) => !(h.metaKey || h.ctrlKey || h.shiftKey || h.altKey);
+$('opp').onclick = (h) => { if (vanligKlikk(h)) { h.preventDefault(); tilLista(); } };
+// Å bytte treningsform er et valg på sida, ikke et nytt sted å gå tilbake til.
+for (const id of ['frastart', 'tilfeldig']) {
+  $(id).onclick = (h) => { if (vanligKlikk(h)) { h.preventDefault(); location.replace($(id).href); } };
+}
 $('vis').onclick = () => ($('hjelp').hidden ? åpneHjelp() : lukkHjelp());
 $('tema').onclick = () => {
   const mørk = document.documentElement.dataset.theme !== 'dark';

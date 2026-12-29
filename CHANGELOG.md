@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2026-12-29: Sida oppfører seg mer forutsigbart. Graf og tabell byttes på samme plass. Prikkene blir stående mens du flytter en brikke, piltastene virker også etter at du har brukt brettet, og sida hopper ikke når en linje er ferdig. Går du tilbake til en liste, kommer du dit du var.
 - 2026-12-29: Retta at sida kunne bli blank, eller få svarte brett, rett etter en oppdatering. Nettleseren blandet nye og gamle filer.
 - 2026-12-29: Nytt utseende. Ekte stillinger i stedet for ikoner på forsida og i listene, ny skrift og tydeligere mørk utgave. Lær og Øv velges rett i lista, så siden med to store knapper er borte. Prikker viser hvor en brikke kan gå, piltastene blar i læremodus, og bøndene følger med på økta.
 - 2026-12-29: Pilene på brettet fikk en lys kant, men ble for markante. De er tilbake slik de var.

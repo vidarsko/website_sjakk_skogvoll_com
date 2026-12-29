@@ -12,18 +12,18 @@
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
-<link rel="stylesheet" href="css/style.css?v=20261229-155933">
-<script src="js/statistikk.js?v=20261229-155933"></script>
-<script type="module" src="js/app.js?v=20261229-155933"></script>
-<script type="module" src="js/minibrett.js?v=20261229-155933"></script>
-<script type="module" src="js/rating.js?v=20261229-155933"></script>
-<script type="module" src="js/taktikkliste.js?v=20261229-155933"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229-162352">
+<script src="js/statistikk.js?v=20261229-162352"></script>
+<script type="module" src="js/app.js?v=20261229-162352"></script>
+<script type="module" src="js/minibrett.js?v=20261229-162352"></script>
+<script type="module" src="js/rating.js?v=20261229-162352"></script>
+<script type="module" src="js/taktikkliste.js?v=20261229-162352"></script>
 </head>
 <body>
 <header class="bånd plomme">
   <div class="inni topplinje">
     <a class="logo" href="#"><img src="logo.svg" alt="" width="40" height="40">3 svake bønder</a>
-    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#tema"/></svg></button>
+    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-162352#tema"/></svg></button>
   </div>
 </header>
 
@@ -56,17 +56,20 @@
         <div class="valg" role="group" aria-label="Periode">
           <button data-dager="90">3 måneder</button><button data-dager="365">1 år</button><button data-dager="0">Alt</button>
         </div>
+        <div class="valg" role="group" aria-label="Visning">
+          <button data-visning="graf">Graf</button><button data-visning="tabell">Tabell</button>
+        </div>
       </div></div>
       <ul id="spillere" class="spillere"></ul>
       <div id="graf" class="graf"></div>
-      <details class="tabell"><summary>Vis som tabell</summary><div id="ratingtabell"></div></details>
+      <div id="ratingtabell" class="tabell" tabindex="0" role="region" aria-label="Rating per måned" hidden></div>
     </div>
   </section>
 </main>
 
 <main id="fase" hidden>
   <div class="inni smal">
-    <a class="tilbake" href="#"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#tilbake"/></svg>Forsida</a>
+    <a class="tilbake" href="#"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-162352#tilbake"/></svg>Forsida</a>
     <h1 id="fasetittel"></h1>
     <section data-fase="apning"><div id="liste"></div></section>
     <section data-fase="midtspill" hidden>
@@ -84,12 +87,12 @@
 
 <main id="øving" hidden>
   <div class="inni">
-    <a id="opp" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#tilbake"/></svg>Åpningsspill</a>
+    <a id="opp" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-162352#tilbake"/></svg>Åpningsspill</a>
     <div class="topp"><h1 id="tittel"></h1><nav id="veier" class="veier" aria-label="Modus"><span id="øvevalg" class="valg"><a id="frastart" href="#">Fra start</a><a id="tilfeldig" href="#">Tilfeldig stilling</a></span><a id="tilannen" class="knapp" href="#"></a></nav></div>
     <div class="spill">
       <div class="brettside"><div id="brett"></div></div>
-      <div class="handling" id="spillknapper"><button id="vis" class="knapp" aria-pressed="false" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#vis"/></svg>Trusler og ideer</button><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#neste"/></svg></button></div>
-      <div class="handling" id="lærknapper" hidden><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#tilbake"/></svg></button></span><button id="lærvis" class="knapp" aria-pressed="true"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-155933#vis"/></svg>Trusler og ideer</button></div>
+      <div class="handling" id="spillknapper"><button id="vis" class="knapp" aria-pressed="false" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-162352#vis"/></svg>Trusler og ideer</button><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-162352#neste"/></svg></button></div>
+      <div class="handling" id="lærknapper" hidden><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-162352#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-162352#tilbake"/></svg></button></span><button id="lærvis" class="knapp" aria-pressed="true"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-162352#vis"/></svg>Trusler og ideer</button></div>
       <section id="spillside" class="side">
         <div class="framdrift"><span id="teller"></span><progress id="framdrift" value="0" aria-label="Ferdig"></progress><div id="trinn" class="trinn" aria-hidden="true"></div></div>
         <div class="beskjed" aria-live="polite"><p id="melding"></p><p id="forklaring"></p><dl id="hjelp" class="hjelp" hidden></dl></div>

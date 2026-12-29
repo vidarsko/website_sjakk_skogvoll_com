@@ -20,7 +20,9 @@ Fire spørsmål, i denne rekkefølgen:
 - **Det som hører sammen, står sammen.** Knappene som blar i trekkene, står ved trekkene. Telleren står på framdriften. Valgene for grafen står ved overskrifta til grafen.
 - **Like valg ser like ut.** Lær og Øv er likeverdige og har samme knapp.
 - **Det som ikke har innhold ennå, er dempet** og ikke en lenke.
-- **Ingenting hopper.** Felt der teksten skifter, har fast høyde.
+- **Ingenting hopper.** Felt der teksten skifter, har fast høyde. En knapp flytter aldri sida, og et bytte av visning skjer på samme plass.
+- **Knappen sier hva som er sant nå.** Skifter tilstanden, skifter knappen også.
+- **Tilbake betyr dit du var**, til samme sted i lista. Et valg på sida er ikke et nytt sted å gå tilbake til.
 
 ## Farger og skrift
 

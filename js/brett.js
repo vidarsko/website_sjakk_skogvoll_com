@@ -12,6 +12,27 @@ export const START = new Chess().fen();
 // Norske brikkebokstaver: konge, dronning, tårn, løper, springer.
 export const norsk = (san) => san.replace(/[KQRBN]/g, (b) => ({ K: 'K', Q: 'D', R: 'T', B: 'L', N: 'S' })[b]);
 
+// Tegner en bredere, lys pil under hver pil, så den synes på mørke ruter. Ikke bruk CSS-filter til dette: Safari er ustø på det i SVG.
+class PilerMedKant extends Arrows {
+  drawArrow(pil, nr) {
+    super.drawArrow(pil, nr);
+    const gruppe = this.arrowGroup.lastChild;
+    const kant = gruppe.cloneNode(true);
+    kant.setAttribute('class', 'arrow arrow-kant');
+    kant.removeAttribute('data-arrow');
+    const hode = kant.querySelector('marker');
+    const linje = kant.querySelector('line');
+    const bredde = parseFloat(linje.getAttribute('stroke-width'));
+    const ny = bredde * 1.6;
+    // Hodet skaleres med linja, så det må ned igjen for å bli like stort som originalen.
+    hode.id += '-kant';
+    hode.setAttribute('markerWidth', this.props.headSize * bredde / ny);
+    hode.setAttribute('markerHeight', this.props.headSize * bredde / ny);
+    linje.setAttribute('stroke-width', `${ny}px`);
+    linje.setAttribute('marker-end', `url(#${hode.id})`);
+    this.arrowGroup.insertBefore(kant, gruppe);
+  }
+}
 const PIL = { trussel: { class: 'arrow-trussel' }, idé: { class: 'arrow-idé' } };
 const RING = { trussel: { class: 'marker-trussel', slice: 'markerCircle' }, idé: { class: 'marker-idé', slice: 'markerCircle' } };
 
@@ -23,7 +44,7 @@ export function hentBrett() {
     style: { pieces: { file: 'pieces/standard.svg' }, animationDuration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250 },
     extensions: [
       { class: Markers, props: { autoMarkers: MARKER_TYPE.square } },
-      { class: Arrows },
+      { class: PilerMedKant },
       { class: Accessibility, props: { language: 'en', brailleNotationInAlt: false, movePieceForm: false, boardAsTable: false, piecesAsList: false, keyboardMoveInput: true, visuallyHidden: true } },
     ],
   });

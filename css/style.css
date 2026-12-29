@@ -6,7 +6,7 @@
   --lenke: #7A2C65; --riktig: #14713F; --feil: #B8261E;
   --spiller-1: #2F6BC4; --spiller-2: #C45A12; --spiller-3: #008F7A;
   --rute-lys: #F2E4DC; --rute-mørk: #AC7088; color-scheme: light;
-  --tegn-trussel: #A8120B; --tegn-idé: #0B5A30;
+  --tegn-trussel: #A8120B; --tegn-idé: #0B5A30; --tegn-kant: #FFF7FB;
 }
 html[data-theme="dark"] {
   --papir: #1B0F18; --flate: #281822; --linje: #4A3442; --tekst: #F7EDF3; --dempet: #BBA5B4;
@@ -111,12 +111,16 @@ progress::-moz-progress-bar { background: var(--lenke); }
 .cm-chessboard.default .coordinates .coordinate.black, .cm-chessboard.default .coordinates .coordinate.white { fill: #2A1224; }
 .cm-chessboard .markers .marker.marker-square { fill: var(--smør); opacity: .6; }
 .cm-chessboard .arrow-success .arrow-head { fill: #4B1D3F; }
-.cm-chessboard .arrow-success .arrow-line { stroke: #4B1D3F; }
+.cm-chessboard .arrow-success .arrow-line { stroke: #4B1D3F; opacity: 1; }
+/* Lys kant rundt alle piler, tegnet i js/brett.js. */
+.cm-chessboard .arrows { opacity: .9; }
+.cm-chessboard .arrow-kant .arrow-head { fill: var(--tegn-kant); stroke: var(--tegn-kant); stroke-width: 4px; stroke-linejoin: round; overflow: visible; }
+.cm-chessboard .arrow-kant .arrow-line { stroke: var(--tegn-kant); stroke-linecap: round; }
 /* Trusler er stiplet, så de kan skilles fra ideene uten å se fargen. */
 .cm-chessboard .arrow-trussel .arrow-head { fill: var(--tegn-trussel); }
-.cm-chessboard .arrow-trussel .arrow-line { stroke: var(--tegn-trussel); stroke-dasharray: 9 5; opacity: .85; }
+.cm-chessboard .arrow-trussel .arrow-line { stroke: var(--tegn-trussel); stroke-dasharray: 9 5; }
 .cm-chessboard .arrow-idé .arrow-head { fill: var(--tegn-idé); }
-.cm-chessboard .arrow-idé .arrow-line { stroke: var(--tegn-idé); opacity: .85; }
+.cm-chessboard .arrow-idé .arrow-line { stroke: var(--tegn-idé); }
 .cm-chessboard .markers .marker.marker-trussel { stroke: var(--tegn-trussel); stroke-width: 3px; stroke-dasharray: 6 3; }
 .cm-chessboard .markers .marker.marker-idé { stroke: var(--tegn-idé); stroke-width: 3px; }
 

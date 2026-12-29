@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2026-12-29: Pilene på brettet har fått en lys kant, så de synes bedre på de mørke rutene.
 - 2026-12-29: Ikonene vises riktig i Safari. Der var de svarte og fylte, og nesten usynlige i mørk utgave. De mørke rutene på brettet er også lysere i mørk utgave, så svarte brikker, piler og koordinater synes bedre.
 - 2026-12-29: Læremodus for taktikk: oversikt over stillingene i hvert tema, med skjult løsning. Veiledningen ligger der, og treningsmodus går rett på oppgavene.
 - 2026-12-29: Forsida har bare tre knapper, og listene ligger på egne sider bak dem. Hver åpning har eget ikon, en læremodus til å bla i trekkene sammen og en treningsmodus med valg mellom linjer fra start og tilfeldige stillinger. Alt øvingsstoff skal følge den delingen.

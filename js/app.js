@@ -1,28 +1,27 @@
 import { Chess } from '../vendor/chess.js';
-import { Chessboard, INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
-import { Markers, MARKER_TYPE } from '../vendor/cm-chessboard/src/extensions/markers/Markers.js';
-import { Arrows, ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { Accessibility } from '../vendor/cm-chessboard/src/extensions/accessibility/Accessibility.js';
+import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
+import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
 import { lesPgn, linjer, nøkkel } from './pgn.js';
 import * as framgang from './framgang.js';
+import { $, vent, START, norsk, hentBrett, svg, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js';
+import { åpneLære, lukkLære } from './laer.js';
 
-const $ = (id) => document.getElementById(id);
-const vent = (ms) => new Promise((r) => setTimeout(r, ms));
-const START = new Chess().fen();
+const PER_ØKT = 10;
 
 let repertoarer = [];
 let brett = null;
-let økt = null; // { rep, kø, linje, i, lær, feil, ferdige, antall }
+let økt = null; // { rep, modus, kø, linje, i, lær, feil, ferdige, antall }
 
 // ---------- Forsida ----------
 
 async function hent(oppføring) {
-  const rep = { ...oppføring, side: oppføring.farge === 'svart' ? 'b' : 'w' };
+  const rep = { ...oppføring, side: oppføring.farge === 'svart' ? 'b' : 'w', id: oppføring.fil.replace(/\.pgn$/, '') };
   try {
     const svar = await fetch(`repertoar/${encodeURIComponent(rep.fil)}`, { cache: 'no-cache' });
     if (!svar.ok) throw new Error('Fant ikke fila');
     // En linje slutter med ditt eget trekk. Et siste trekk fra motstanderen har ikke noe svar å øve på.
-    const alle = linjer(lesPgn(await svar.text()))
+    rep.rot = lesPgn(await svar.text());
+    const alle = linjer(rep.rot)
       .map((l) => (l.at(-1).tur === rep.side ? l : l.slice(0, -1)))
       .filter((l) => l.length);
     const sett = new Set();
@@ -38,78 +37,74 @@ async function hent(oppføring) {
 }
 
 // Bare hvilken åpning som øves på, og at økta ble fullført. Aldri trekk eller framgang.
-const tell = (hva, rep) => window.tellHendelse?.(`${hva}/${rep.fil.replace(/\.pgn$/, '')}`);
+const tell = (hva, rep) => window.tellHendelse?.(`${hva}/${rep.id}`);
 
 const kortId = (rep, t) => `${rep.fil}|${nøkkel(t.forelder.fen)}`;
 const egne = (rep, linje) => linje.filter((t) => t.tur === rep.side);
 const klar = (rep, linje) => egne(rep, linje).some((t) => framgang.skalØves(kortId(rep, t)));
 
-function svg(href, klasse) {
-  const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  const bruk = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  bruk.setAttribute('href', href);
-  el.setAttribute('class', klasse);
-  el.setAttribute('aria-hidden', 'true');
-  el.append(bruk);
-  return el;
-}
-
-function tegnForside() {
+function tegnListe() {
   $('liste').replaceChildren(...repertoarer.map((rep) => {
     const li = document.createElement('li');
-    li.className = 'rad';
-    const brikke = svg('#bonde', `brikke ${rep.side}`);
-    brikke.setAttribute('viewBox', '-36 -134 72 140');
+    const rad = document.createElement(rep.feil ? 'div' : 'a');
+    rad.className = 'rad';
     const tekst = document.createElement('div');
     const navn = document.createElement('h3');
     navn.textContent = rep.navn;
     const status = document.createElement('p');
-    li.append(brikke, tekst);
     tekst.append(navn, status);
+    rad.append(svg(`ikoner.svg#${rep.ikon ?? 'ov'}`, 'radikon'), tekst);
+    li.append(rad);
     if (rep.feil) {
       status.className = 'feil';
       status.textContent = `${rep.fil} kan ikke leses. ${rep.feil}.`;
       return li;
     }
-    const antall = rep.linjer.length;
+    rad.href = `#${rep.id}`;
     const klare = rep.linjer.filter((l) => klar(rep, l)).length;
-    status.textContent = klare ? `${klare} av ${antall} ${antall === 1 ? 'linje' : 'linjer'} å øve på` : 'Ferdig for i dag';
-    const knapp = document.createElement('button');
-    knapp.className = klare ? 'knapp primær bareikon' : 'knapp bareikon';
-    knapp.append(svg('ikoner.svg#ov', 'ikon'));
-    knapp.title = `${klare ? 'Øv' : 'Øv likevel'} på ${rep.navn} som ${rep.farge}`;
-    knapp.setAttribute('aria-label', knapp.title);
-    knapp.onclick = () => { location.hash = encodeURIComponent(rep.fil); };
-    li.append(knapp);
+    status.textContent = `Vi er ${rep.farge === 'hvit' ? 'hvite' : 'svarte'}. ${klare ? `${klare} av ${rep.linjer.length} linjer å øve på` : 'Ferdig for i dag'}`;
     return li;
   }));
 }
 
-// ---------- Øving ----------
+// ---------- Treningsmodus ----------
 
-function lagBrett() {
-  brett = new Chessboard($('brett'), {
-    position: START,
-    assetsUrl: 'vendor/cm-chessboard/assets/',
-    style: { pieces: { file: 'pieces/standard.svg' }, animationDuration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250 },
-    extensions: [
-      { class: Markers, props: { autoMarkers: MARKER_TYPE.square } },
-      { class: Arrows },
-      { class: Accessibility, props: { language: 'en', brailleNotationInAlt: false, movePieceForm: false, boardAsTable: false, piecesAsList: false, keyboardMoveInput: true, visuallyHidden: true } },
-    ],
-  });
+function stokk(liste) {
+  const ut = [...liste];
+  for (let i = ut.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [ut[i], ut[j]] = [ut[j], ut[i]]; }
+  return ut;
 }
 
-function start(rep) {
+// Hver stilling der vi skal trekke, som en linje fra start til og med svaret vårt.
+// Økta begynner med motstanderens siste trekk.
+function stillinger(rep) {
+  const ut = new Map();
+  for (const linje of rep.linjer) {
+    linje.forEach((t, i) => {
+      if (t.tur !== rep.side || i === 0 || ut.has(kortId(rep, t))) return;
+      const bit = linje.slice(0, i + 1);
+      bit.fra = i - 1;
+      ut.set(kortId(rep, t), bit);
+    });
+  }
+  return [...ut.values()];
+}
+
+function start(rep, modus) {
+  brett = hentBrett();
   for (const l of rep.linjer) { delete l.vist; delete l.bom; }
-  const klare = rep.linjer.filter((l) => klar(rep, l));
-  const kø = klare.length ? klare : [...rep.linjer];
-  økt = { rep, kø, ferdige: 0, antall: kø.length };
+  let kø;
+  if (modus === 'tilfeldig') {
+    const alle = stokk(stillinger(rep));
+    const øves = (l) => framgang.skalØves(kortId(rep, l.at(-1)));
+    kø = [...alle.filter(øves), ...alle.filter((l) => !øves(l))];
+  } else {
+    const klare = rep.linjer.filter((l) => klar(rep, l));
+    kø = klare.length ? klare : [...rep.linjer];
+  }
+  kø = kø.slice(0, PER_ØKT);
+  økt = { rep, modus, kø, ferdige: 0, antall: kø.length };
   tell('ov', rep);
-  $('forside').hidden = true;
-  $('øving').hidden = false;
-  $('tittel').textContent = rep.navn;
-  if (!brett) lagBrett();
   brett.setOrientation(rep.side === 'w' ? COLOR.white : COLOR.black);
   nyLinje();
 }
@@ -119,23 +114,25 @@ function nyLinje() {
   if (!linje) return ferdig();
   økt.linje = linje;
   // En linje med nye stillinger vises først med piler, og kommer så igjen uten.
-  økt.lær = egne(økt.rep, linje).some((t) => !framgang.sett(kortId(økt.rep, t))) && !linje.vist;
+  økt.lær = økt.modus === 'start' && egne(økt.rep, linje).some((t) => !framgang.sett(kortId(økt.rep, t))) && !linje.vist;
   if (økt.lær) { linje.vist = true; økt.kø.unshift(linje); }
-  økt.i = 0;
+  økt.i = linje.fra ?? 0;
   økt.feil = 0;
-  $('teller').textContent = `Linje ${økt.ferdige + 1} av ${økt.antall}`;
+  $('teller').textContent = `${økt.modus === 'start' ? 'Linje' : 'Stilling'} ${økt.ferdige + 1} av ${økt.antall}`;
   $('framdrift').max = økt.antall;
   $('framdrift').value = økt.ferdige;
   $('neste').hidden = true;
   $('trekkliste').replaceChildren();
   brett.removeArrows();
   brett.removeMarkers();
-  brett.setPosition(START, true);
-  si(økt.lær ? 'Ny linje. Følg pilene.' : 'Spill linja fra hukommelsen.', '');
+  brett.setPosition(linje[økt.i]?.forelder.fen ?? START, økt.modus === 'start');
+  linje.slice(0, økt.i).forEach(noter);
+  si(økt.lær ? 'Ny linje. Følg pilene.' : økt.modus === 'start' ? 'Spill linja fra hukommelsen.' : 'Hva spiller vi her?', '');
   videre();
 }
 
 async function videre() {
+  klargjørHjelp();
   const denne = økt;
   const linje = økt.linje;
   const gyldig = () => økt === denne && økt.linje === linje;
@@ -191,6 +188,8 @@ async function riktig(t) {
   await vent(0); // la brettet bli ferdig med trekket først
   if (økt !== denne || økt.linje !== linje) return;
   brett.disableMoveInput();
+  lukkHjelp();
+  $('vis').disabled = true;
   brett.removeArrows();
   // En linje med feil i kommer igjen til slutt i samme økt.
   if (feil && !økt.lær) linje.bom = true;
@@ -203,9 +202,7 @@ async function riktig(t) {
 async function spill(t) {
   økt.i += 1;
   noter(t);
-  brett.removeMarkers();
-  brett.addMarker(MARKER_TYPE.square, t.fra);
-  brett.addMarker(MARKER_TYPE.square, t.til);
+  merkTrekk(t);
   await brett.setPosition(t.fen, true);
 }
 
@@ -235,16 +232,46 @@ function linjeFerdig() {
 
 function ferdig() {
   tell('fullfort', økt.rep);
-  location.hash = '';
+  location.hash = økt.rep.id;
+}
+
+// ---------- Trusler og ideer ----------
+
+// Hjelpen hører til stillingen på brettet, altså det siste trekket som er spilt.
+const hjelpNå = () => {
+  const t = økt.linje[økt.i];
+  return t && t.tur !== økt.rep.side ? null : økt.linje[økt.i - 1]?.hjelp;
+};
+
+function klargjørHjelp() {
+  lukkHjelp();
+  $('vis').disabled = !hjelpNå();
+}
+
+function lukkHjelp() {
+  $('vis').setAttribute('aria-pressed', 'false');
+  $('hjelp').hidden = true;
+  $('melding').hidden = $('forklaring').hidden = false;
+  fjernTegninger();
+}
+
+function åpneHjelp() {
+  const hjelp = hjelpNå();
+  if (!hjelp) return;
+  tegnHjelp(hjelp, $('hjelp'));
+  $('vis').setAttribute('aria-pressed', 'true');
+  $('melding').hidden = $('forklaring').hidden = true;
+  $('hjelp').hidden = false;
 }
 
 function visPil(t) {
-  brett.removeArrows();
+  brett.removeArrows(ARROW_TYPE.default);
   brett.addArrow(ARROW_TYPE.default, t.fra, t.til);
 }
 
 // Melding null lar den forrige stå, så svaret på ditt trekk ikke forsvinner når motstanderen trekker.
 function si(melding, forklaring, slag = '') {
+  lukkHjelp();
   if (melding !== null) { $('melding').textContent = melding; $('melding').className = slag; }
   $('forklaring').textContent = forklaring ?? '';
 }
@@ -260,24 +287,58 @@ function noter(t) {
   $('trekkliste').scrollTop = $('trekkliste').scrollHeight;
 }
 
-// Norske brikkebokstaver: konge, dronning, tårn, løper, springer.
-const norsk = (san) => san.replace(/[KQRBN]/g, (b) => ({ K: 'K', Q: 'D', R: 'T', B: 'L', N: 'S' })[b]);
-
 // ---------- Oppstart ----------
 
+// Adressene: #apning, #midtspill og #sluttspill er fasene. #italiensk er valget mellom modusene,
+// #italiensk/laer læremodus, og #italiensk/ov/start og #italiensk/ov/tilfeldig treningsmodus.
+const FASER = { apning: 'Åpningsspill', midtspill: 'Midtspill', sluttspill: 'Sluttspill' };
+
+function vis(side) {
+  for (const id of ['forside', 'fase', 'repertoar', 'øving']) $(id).hidden = id !== side;
+  scrollTo(0, 0);
+}
+
 function rute() {
-  let fil = '';
-  try { fil = decodeURIComponent(location.hash.slice(1)); } catch { /* ødelagt adresse */ }
-  const rep = repertoarer.find((r) => r.fil === fil && !r.feil);
-  if (rep) return start(rep);
+  let adresse = '';
+  try { adresse = decodeURIComponent(location.hash.slice(1)); } catch { /* ødelagt adresse */ }
+  const [id, modus, slag] = adresse.split('/');
   økt = null;
+  lukkLære();
   brett?.disableMoveInput();
-  $('øving').hidden = true;
-  $('forside').hidden = false;
-  tegnForside();
+
+  if (id in FASER) {
+    vis('fase');
+    $('fasetittel').textContent = FASER[id];
+    for (const f of document.querySelectorAll('[data-fase]')) f.hidden = f.dataset.fase !== id;
+    if (id === 'apning') tegnListe();
+    return;
+  }
+  const rep = repertoarer.find((r) => r.id === id && !r.feil);
+  if (!rep) return vis('forside');
+  if (modus !== 'laer' && modus !== 'ov') {
+    vis('repertoar');
+    $('repertoartittel').textContent = rep.navn;
+    $('tillaer').href = `#${rep.id}/laer`;
+    $('tilov').href = `#${rep.id}/ov/start`;
+    return;
+  }
+  const lære = modus === 'laer';
+  vis('øving');
+  $('tittel').textContent = rep.navn;
+  $('opp').href = `#${rep.id}`;
+  $('lærside').hidden = !lære;
+  $('spillside').hidden = $('framdrift').hidden = $('øvevalg').hidden = lære;
+  if (lære) { $('teller').textContent = 'Læremodus'; brett = hentBrett(); return åpneLære(rep); }
+  const valgt = slag === 'tilfeldig' ? 'tilfeldig' : 'start';
+  for (const [navn, el] of [['start', $('frastart')], ['tilfeldig', $('tilfeldig')]]) {
+    el.href = `#${rep.id}/ov/${navn}`;
+    if (navn === valgt) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+  }
+  start(rep, valgt);
 }
 
 $('neste').onclick = nyLinje;
+$('vis').onclick = () => ($('hjelp').hidden ? åpneHjelp() : lukkHjelp());
 $('tema').onclick = () => {
   const mørk = document.documentElement.dataset.theme !== 'dark';
   document.documentElement.dataset.theme = mørk ? 'dark' : 'light';

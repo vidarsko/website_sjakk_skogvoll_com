@@ -1,0 +1,33 @@
+name: Lag oppgaver av partiene våre
+
+on:
+  schedule:
+    - cron: '53 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [spillere.json, verktoy/lag_egne_oppgaver.py]
+
+permissions:
+  contents: write
+
+concurrency: oppgaver
+
+jobs:
+  lag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y stockfish
+      - run: pip install chess
+      - run: python3 verktoy/lag_egne_oppgaver.py
+      - name: Lagre
+        run: |
+          git add taktikk/egne.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Nye oppgaver fra partiene våre"
+          git pull --rebase
+          git push

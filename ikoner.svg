@@ -6,9 +6,16 @@
   <symbol id="apning" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="5" r="2.5"/><path d="M12 11v9.500M12 11c-2.500-1.500-5.500-1.800-9-1.500v9.500c3.500-.3 6.500 0 9 1.500 2.500-1.500 5.500-1.800 9-1.500V9.500c-3.500-.3-6.500 0-9 1.500z"/></symbol>
   <symbol id="midtspill" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="18.5" r="2.5"/><path d="M9.500 13L4 5.500M4 11V5.500h5.500M14.500 13L20 5.500M20 11V5.500h-5.500"/></symbol>
   <symbol id="sluttspill" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="18.5" r="2.5"/><path d="M6 12.500L4 5l4.500 3L12 3l3.500 5L20 5l-2 7.500z"/></symbol>
+  <symbol id="italiensk" viewBox="0 0 24 24"><circle class="hode" cx="14.5" cy="4.5" r="2.5"/><path d="M4 21h15M7.500 21l3.500-12h6l-3.500 12M9.830 13h6M8.670 17h6"/></symbol>
+  <symbol id="mot-e4" viewBox="0 0 24 24"><circle class="hode" cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2"/><path d="M3.500 19h7M4.500 19c1.300-2 2-4 2.500-7 .5 3 1.200 5 2.500 7M13.500 19h7M14.500 19c1.300-2 2-4 2.500-7 .5 3 1.200 5 2.500 7"/></symbol>
+  <symbol id="mot-d4" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="9.5" r="2.5"/><path d="M12 3l7.500 2.500v6c0 4.500-3 7.700-7.500 9.500-4.500-1.800-7.500-5-7.500-9.500v-6zM12 13v3"/></symbol>
+  <symbol id="mot-resten" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="4.5" r="2.5"/><path d="M12 9.500v11.500M12 9.500h6l2.500 2.250-2.500 2.250h-6M12 14H6l-2.500 2.250L6 18.500h6"/></symbol>
+  <symbol id="laer" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="10.5" r="2.5"/><path d="M4 4.500h16v12h-8.500l-4.500 4v-4H4z"/></symbol>
+  <symbol id="forfra" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="12.5" r="2.5"/><path d="M5.500 8.500a7.700 7.700 0 1 1-1.200 4M5 3.500v5h5"/></symbol>
   <symbol id="ov" viewBox="0 0 24 24"><circle class="hode" cx="8" cy="6.5" r="2.5"/><path d="M4 20h8M5.5 20c1.5-2.5 2-5 2.5-8 .5 3 1 5.5 2.5 8M14 12h6M17 8.500l3.5 3.5-3.5 3.5"/></symbol>
   <symbol id="tilbake" viewBox="0 0 24 24"><circle class="hode" cx="18.5" cy="12" r="2.5"/><path d="M13 12H4M9 6.500L3.5 12 9 17.5"/></symbol>
   <symbol id="neste" viewBox="0 0 24 24"><circle class="hode" cx="5.5" cy="12" r="2.5"/><path d="M11 12h9M15 6.500l5.5 5.5-5.5 5.5"/></symbol>
   <symbol id="fullfor" viewBox="0 0 24 24"><circle class="hode" cx="18.5" cy="5.5" r="2.5"/><path d="M3.5 13l5.5 6 7.5-9"/></symbol>
+  <symbol id="vis" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="12" r="2.5"/><path d="M2.500 12c2.500-4.300 5.700-6.500 9.500-6.500s7 2.200 9.500 6.500c-2.500 4.300-5.700 6.500-9.500 6.500S5 16.300 2.500 12z"/></symbol>
   <symbol id="tema" viewBox="0 0 24 24"><circle class="hode" cx="8" cy="12" r="2.5"/><path d="M12 3.500a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.500v17"/></symbol>
 </svg>

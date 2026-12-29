@@ -25,3 +25,13 @@ export function svar(id, riktig) {
   kort[id] = { nivå: n, neste: neste.getTime() };
   lagre();
 }
+
+// En taktikkoppgave du løser på første forsøk, kommer ikke igjen før etter den lengste pausen.
+// Har du bommet på den før, går den ett nivå opp som andre kort.
+export function løst(id) {
+  if (sett(id)) return svar(id, true);
+  const neste = new Date(dag());
+  neste.setDate(neste.getDate() + DAGER.at(-1));
+  kort[id] = { nivå: DAGER.length - 1, neste: neste.getTime() };
+  lagre();
+}

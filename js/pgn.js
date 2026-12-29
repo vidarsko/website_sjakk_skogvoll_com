@@ -7,8 +7,29 @@ export const nøkkel = (fen) => fen.split(' ').slice(0, 4).join(' ');
 
 const TEGN = /\{([^}]*)\}|;[^\n]*|(\()|(\))|\$\d+|\[[^\]]*\]|(1-0|0-1|1\/2-1\/2|\*)|\d+\.(?:\.\.)?|([^\s(){};$]+)/g;
 
-// Lichess legger piler og klokke i kommentarene, som [%cal Gg1f3]. De skal ikke vises.
+// Lichess legger piler, felt og klokke i kommentarene, som [%cal Gg1f3] og [%csl Rf7].
 const rens = (t) => t.replace(/\[%[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+
+// Deler en kommentar i forklaring, åpningsnavn og hjelp: «Navn: … Trussel: … Idé: … Plan: …», pluss tegningene.
+// Rød (R) er trussel, alle andre farger er våre egne ideer.
+function lesHjelp(tekst) {
+  const hjelp = { deler: [], piler: [], felt: [] };
+  const [forklaring, ...resten] = rens(tekst).split(/(Navn|Trussel|Idé|Plan):\s*/);
+  let navn;
+  for (let i = 0; i < resten.length; i += 2) {
+    const tekst = resten[i + 1].trim();
+    if (resten[i] === 'Navn') navn = tekst.replace(/\.$/, '');
+    else hjelp.deler.push({ navn: resten[i], tekst });
+  }
+  for (const [, slag, innhold] of tekst.matchAll(/\[%(cal|csl)\s+([^\]]*)\]/g)) {
+    for (const [, farge, fra, til] of innhold.matchAll(/([A-Z])([a-h][1-8])([a-h][1-8])?/g)) {
+      const trussel = farge === 'R';
+      if (slag === 'cal' && til) hjelp.piler.push({ fra, til, trussel });
+      else if (slag === 'csl') hjelp.felt.push({ felt: fra, trussel });
+    }
+  }
+  return { forklaring: forklaring.trim(), navn, hjelp };
+}
 
 export function lesPgn(tekst) {
   const nyRot = () => ({ fen: new Chess().fen(), barn: [], kommentar: '' });
@@ -19,8 +40,11 @@ export function lesPgn(tekst) {
   for (const m of tekst.matchAll(TEGN)) {
     const [hele, kommentar, start, slutt, resultat, trekk] = m;
     if (kommentar !== undefined) {
-      const ren = rens(kommentar);
-      if (ren && node !== rot && !node.kommentar.includes(ren)) node.kommentar = `${node.kommentar} ${ren}`.trim();
+      if (node === rot) continue;
+      const { forklaring, navn, hjelp } = lesHjelp(kommentar);
+      if (navn) node.navn = navn;
+      if (forklaring && !node.kommentar.includes(forklaring)) node.kommentar = `${node.kommentar} ${forklaring}`.trim();
+      if (hjelp.deler.length || hjelp.piler.length || hjelp.felt.length) node.hjelp ??= hjelp;
     } else if (start) {
       if (!node.forelder) throw new Error('En variant kan ikke stå før det første trekket');
       stabel.push(node);

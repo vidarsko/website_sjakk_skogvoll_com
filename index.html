@@ -16,6 +16,7 @@
 <script src="js/statistikk.js"></script>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/rating.js"></script>
+<script type="module" src="js/taktikkliste.js"></script>
 </head>
 <body>
 <header class="bånd plomme">
@@ -37,34 +38,13 @@
       </svg>
     </div>
   </section>
-  <section class="bånd">
-    <div class="inni faser">
-      <section class="fase" aria-labelledby="fase-apning">
-        <svg class="faseikon" aria-hidden="true"><use href="ikoner.svg#apning"/></svg>
-        <h2 id="fase-apning">Åpning</h2>
-        <p>Husk trekkene</p>
-        <ul id="liste" class="liste"></ul>
-      </section>
-      <section class="fase kommer" aria-labelledby="fase-midtspill">
-        <svg class="faseikon" aria-hidden="true"><use href="ikoner.svg#midtspill"/></svg>
-        <h2 id="fase-midtspill">Midtspill</h2>
-        <p>Se taktikken og legg en plan</p>
-        <ul class="liste">
-          <li class="rad"><div><h3>Taktikk</h3><p>Kommer</p></div></li>
-          <li class="rad"><div><h3>Strategi</h3><p>Kommer</p></div></li>
-        </ul>
-      </section>
-      <section class="fase kommer" aria-labelledby="fase-sluttspill">
-        <svg class="faseikon" aria-hidden="true"><use href="ikoner.svg#sluttspill"/></svg>
-        <h2 id="fase-sluttspill">Sluttspill</h2>
-        <p>Forstå prinsippene og kunne teorien</p>
-        <ul class="liste">
-          <li class="rad"><div><h3>Prinsipper</h3><p>Kommer</p></div></li>
-          <li class="rad"><div><h3>Teori</h3><p>Kommer</p></div></li>
-        </ul>
-      </section>
+  <nav class="bånd" aria-label="Fasene i et parti">
+    <div class="inni storknapper">
+      <a class="storknapp" href="#apning"><svg class="storikon" aria-hidden="true"><use href="ikoner.svg#apning"/></svg>Åpningsspill</a>
+      <a class="storknapp" href="#midtspill"><svg class="storikon" aria-hidden="true"><use href="ikoner.svg#midtspill"/></svg>Midtspill</a>
+      <a class="storknapp" href="#sluttspill"><svg class="storikon" aria-hidden="true"><use href="ikoner.svg#sluttspill"/></svg>Sluttspill</a>
     </div>
-  </section>
+  </nav>
   <section class="bånd" id="rating" hidden>
     <div class="inni">
       <h2>Rating på chess.com</h2>
@@ -83,17 +63,53 @@
   </section>
 </main>
 
+<main id="fase" hidden>
+  <div class="inni smal">
+    <a class="tilbake" href="#" aria-label="Til forsida" title="Til forsida"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg></a>
+    <h1 id="fasetittel"></h1>
+    <section data-fase="apning"><ul id="liste" class="liste"></ul></section>
+    <section data-fase="midtspill" hidden>
+      <ul id="taktikkliste" class="liste"></ul>
+      <ul class="liste kommer"><li class="rad"><div><h3>Strategi</h3><p>Kommer</p></div></li></ul>
+    </section>
+    <section data-fase="sluttspill" hidden>
+      <ul class="liste kommer">
+        <li class="rad"><div><h3>Prinsipper</h3><p>Kommer</p></div></li>
+        <li class="rad"><div><h3>Teori</h3><p>Kommer</p></div></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<main id="repertoar" hidden>
+  <div class="inni smal">
+    <a class="tilbake" href="#apning" aria-label="Til åpningene" title="Til åpningene"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg></a>
+    <h1 id="repertoartittel"></h1>
+    <nav class="storknapper to" aria-label="Modus">
+      <a id="tillaer" class="storknapp" href="#"><svg class="storikon" aria-hidden="true"><use href="ikoner.svg#laer"/></svg><span>Læremodus<small>Bla i trekkene og snakk om dem</small></span></a>
+      <a id="tilov" class="storknapp" href="#"><svg class="storikon" aria-hidden="true"><use href="ikoner.svg#ov"/></svg><span>Treningsmodus<small>Drill trekkene til de sitter</small></span></a>
+    </nav>
+  </div>
+</main>
+
 <main id="øving" hidden>
   <div class="inni">
-    <a class="tilbake" href="#" aria-label="Til forsida" title="Til forsida"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg></a>
+    <a id="opp" class="tilbake" href="#" aria-label="Til valg av modus" title="Til valg av modus"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg></a>
     <div class="topp"><h1 id="tittel"></h1><span id="teller"></span></div>
+    <nav id="øvevalg" class="valg" aria-label="Treningsform"><a id="frastart" href="#">Fra start</a><a id="tilfeldig" href="#">Tilfeldig stilling</a></nav>
     <progress id="framdrift" aria-label="Linjer ferdig"></progress>
     <div class="spill">
       <div id="brett"></div>
-      <section class="side">
-        <div class="beskjed" aria-live="polite"><p id="melding"></p><p id="forklaring"></p></div>
-        <div class="handling"><button id="neste" class="knapp primær" hidden><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#neste"/></svg></button></div>
+      <section id="spillside" class="side">
+        <div class="beskjed" aria-live="polite"><p id="melding"></p><p id="forklaring"></p><dl id="hjelp" class="hjelp" hidden></dl></div>
+        <div class="handling"><button id="vis" class="knapp bareikon" aria-label="Vis trusler og ideer" title="Vis trusler og ideer" aria-pressed="false" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#vis"/></svg></button><button id="neste" class="knapp primær" hidden><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#neste"/></svg></button></div>
         <ol id="trekkliste" aria-label="Trekk"></ol>
+      </section>
+      <section id="lærside" class="side" hidden>
+        <div class="handling"><button id="forfra" class="knapp bareikon" aria-label="Til startstillingen" title="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#forfra"/></svg></button><button id="ettilbake" class="knapp bareikon" aria-label="Ett trekk tilbake" title="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg></button><button id="lærvis" class="knapp bareikon" aria-label="Vis trusler og ideer" title="Vis trusler og ideer" aria-pressed="true"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#vis"/></svg></button></div>
+        <div id="sti" class="sti" role="group" aria-label="Trekkene så langt"></div>
+        <div class="lærtekst" aria-live="polite"><h2 id="lærnavn"></h2><p id="lærforklaring"></p><dl id="lærhjelp" class="hjelp"></dl></div>
+        <div><h3 id="menytittel"></h3><ul id="meny" class="meny" aria-labelledby="menytittel"></ul></div>
       </section>
     </div>
   </div>

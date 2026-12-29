@@ -6,6 +6,7 @@
   --lenke: #7A2C65; --riktig: #14713F; --feil: #B8261E;
   --spiller-1: #2F6BC4; --spiller-2: #C45A12; --spiller-3: #008F7A;
   --rute-lys: #F2E4DC; --rute-mørk: #AC7088; color-scheme: light;
+  --tegn-trussel: #A8120B; --tegn-idé: #0B5A30;
 }
 html[data-theme="dark"] {
   --papir: #1B0F18; --flate: #281822; --linje: #4A3442; --tekst: #F7EDF3; --dempet: #BBA5B4;
@@ -41,20 +42,24 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
 
 .bareikon { min-width: 48px; width: 48px; padding: 0; }
 
-/* De tre fasene i et parti. Hver har sin ferdighet og sin egen liste. */
+/* Store valg: ikon og tekst. Brukes for fasene på forsida og for modusene. */
 #rating h2 { padding-top: 40px; }
-.faser { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; padding-top: 40px; padding-bottom: 16px; }
-.faseikon { display: block; width: 56px; height: 56px; margin: 0 0 12px -4px; color: var(--lenke); }
-.fase > p { color: var(--dempet); }
-.kommer .faseikon, .kommer .rad h3 { color: var(--dempet); }
+.smal { max-width: 720px; padding-bottom: 48px; }
+.storknapper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 40px; padding-bottom: 16px; }
+.storknapper.to { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 24px; }
+.storknapp { display: flex; align-items: center; gap: 16px; min-height: 112px; padding: 16px 20px; border: 2px solid var(--tekst); border-radius: 4px; color: inherit; font-size: 24px; line-height: 1.2; font-weight: 700; text-decoration: none; }
+.storknapp:hover { background: var(--linje); }
+.storknapp small { display: block; margin-top: 4px; font-size: 16px; font-weight: 400; color: var(--dempet); }
+.storikon { width: 56px; height: 56px; flex: none; color: var(--lenke); }
+.radikon { width: 44px; height: 44px; flex: none; color: var(--lenke); }
+.kommer .rad h3 { color: var(--dempet); }
 .liste { list-style: none; margin: 16px 0 24px; padding: 0; border-top: 2px solid var(--tekst); }
 .rad { display: flex; align-items: center; gap: 14px; min-height: 85px; padding: 16px 0; border-bottom: 1px solid var(--linje); }
 .rad > div { flex: 1; min-width: 0; }
 .rad p { color: var(--dempet); }
 .rad p.feil { color: var(--feil); }
-.brikke { width: 40px; height: 52px; flex: none; stroke: #2A1224; stroke-width: 5; stroke-linejoin: round; fill: #fff; }
-.brikke.b { fill: #2A1224; }
-html[data-theme="dark"] .brikke.b { stroke: var(--dempet); }
+a.rad { color: inherit; text-decoration: none; }
+a.rad:hover { background: var(--linje); }
 
 #øving .inni { padding-bottom: 32px; }
 .tilbake { display: grid; place-items: center; width: 48px; height: 52px; margin-left: -12px; color: var(--lenke); border-radius: 4px; }
@@ -68,13 +73,34 @@ progress::-moz-progress-bar { background: var(--lenke); }
 .spill { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
 #brett { width: 100%; max-width: max(300px, calc(100vh - 220px)); justify-self: center; touch-action: manipulation; }
 .side { display: flex; flex-direction: column; gap: 16px; }
+#framdrift[hidden] + .spill { margin-top: 16px; }
+#øvevalg:not([hidden]) ~ .spill #brett { max-width: max(300px, calc(100vh - 276px)); }
 /* Faste høyder, så ingenting flytter seg når teksten skifter. */
 .beskjed { height: 172px; overflow-y: auto; }
 #melding { font-size: 24px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
 #melding.riktig { color: var(--riktig); }
 #melding.feil { color: var(--feil); }
-.handling { height: 48px; }
-.handling .knapp { width: 100%; }
+.handling { display: flex; gap: 12px; height: 48px; }
+.handling .primær { flex: 1; }
+.knapp:disabled { opacity: .35; cursor: default; background: none; }
+.knapp[aria-pressed="true"] { background: var(--tekst); color: var(--papir); }
+.hjelp { margin: 0; }
+.hjelp dt { font-weight: 700; line-height: 1.3; }
+.hjelp dt.trussel { color: var(--feil); }
+.hjelp dt.idé { color: var(--riktig); }
+.hjelp dd { margin: 0 0 8px; line-height: 1.35; }
+/* Læremodus: stien så langt, teksten og menyen med trekk. */
+.sti { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px; min-height: 36px; }
+.sti button { min-height: 36px; padding: 0 5px; border: 0; border-radius: 4px; background: none; color: var(--lenke); font: inherit; font-weight: 600; cursor: pointer; }
+.sti button:hover { background: var(--linje); }
+.sti button[aria-current] { background: var(--tekst); color: var(--papir); }
+.lærtekst { height: 188px; overflow-y: auto; }
+.lærtekst h2 { margin-bottom: 4px; }
+.lærtekst p { margin-bottom: 8px; }
+.meny { list-style: none; margin: 8px 0 0; padding: 0; max-height: 320px; overflow-y: auto; border-top: 2px solid var(--tekst); }
+.meny button { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px 8px 4px 0; border: 0; border-bottom: 1px solid var(--linje); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.meny button:hover { background: var(--linje); }
+.meny small { font-size: 15px; color: var(--dempet); }
 /* Trekklista er linjert som et partiskjema. */
 #trekkliste { list-style: none; margin: 0; padding: 0; height: 224px; overflow-y: auto; font-variant-numeric: tabular-nums; background: repeating-linear-gradient(transparent 0 31px, var(--linje) 31px 32px) local; }
 #trekkliste li { display: grid; grid-template-columns: 40px 1fr 1fr; height: 32px; line-height: 32px; }
@@ -86,12 +112,24 @@ progress::-moz-progress-bar { background: var(--lenke); }
 .cm-chessboard .markers .marker.marker-square { fill: var(--smør); opacity: .6; }
 .cm-chessboard .arrow-success .arrow-head { fill: #4B1D3F; }
 .cm-chessboard .arrow-success .arrow-line { stroke: #4B1D3F; }
+/* Trusler er stiplet, så de kan skilles fra ideene uten å se fargen. */
+.cm-chessboard .arrow-trussel .arrow-head { fill: var(--tegn-trussel); }
+.cm-chessboard .arrow-trussel .arrow-line { stroke: var(--tegn-trussel); stroke-dasharray: 9 5; opacity: .85; }
+.cm-chessboard .arrow-idé .arrow-head { fill: var(--tegn-idé); }
+.cm-chessboard .arrow-idé .arrow-line { stroke: var(--tegn-idé); opacity: .85; }
+.cm-chessboard .markers .marker.marker-trussel { stroke: var(--tegn-trussel); stroke-width: 3px; stroke-dasharray: 6 3; }
+.cm-chessboard .markers .marker.marker-idé { stroke: var(--tegn-idé); stroke-width: 3px; }
 
 /* Ratinggrafen */
 .filtre { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0; }
 .valg { display: flex; border: 2px solid var(--tekst); border-radius: 4px; overflow: hidden; }
 .valg button { min-height: 44px; padding: 0 16px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .valg button + button { border-left: 1px solid var(--linje); }
+.valg a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: inherit; font-weight: 600; text-decoration: none; }
+.valg a:hover { background: var(--linje); }
+.valg a[aria-current] { background: var(--tekst); color: var(--papir); }
+.valg a:focus-visible { outline-offset: -5px; }
+#øvevalg { width: fit-content; margin-top: 12px; }
 .valg button:hover { background: var(--linje); }
 .valg button[aria-pressed="true"] { background: var(--tekst); color: var(--papir); }
 .valg button:focus-visible { outline-offset: -5px; }
@@ -130,20 +168,32 @@ progress::-moz-progress-bar { background: var(--lenke); }
   .filtre { flex-direction: column; }
   .valg button { flex: 1; padding: 0 8px; }
   .graf { height: 280px; }
-  .faser { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; }
-  .fase { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; }
-  .fase > .faseikon { grid-row: 1 / 3; margin: 0; }
-  .fase > .liste { grid-column: 1 / -1; margin-bottom: 0; }
+  .storknapper, .storknapper.to { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 24px; }
+  .storknapp { min-height: 84px; font-size: 21px; }
+  .storikon { width: 44px; height: 44px; }
+  .lærtekst { height: 164px; }
+  .meny { max-height: none; height: auto; }
   .rad { min-height: 0; padding: 12px 0; }
   .tilbake { height: 44px; }
   progress { margin: 8px 0 12px; }
   .spill { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .side { gap: 8px; }
-  .beskjed { height: 112px; }
+  .beskjed { height: 156px; }
   #melding { font-size: 20px; margin-bottom: 4px; }
   #trekkliste { height: 96px; }
 }
+@media (max-width: 375px) { .lærtekst { height: 188px; } }
 
 /* Tastaturmarkøren på brettet vises bare når brettet faktisk styres med tastatur. */
 #brett svg:focus:not(:focus-visible) { outline: none; }
 #brett svg:not(:focus-visible) .keyboard-focus-indicator { display: none; }
+
+/* Taktikk */
+.liste + .liste { margin-top: -24px; border-top: 0; }
+#forklaring a, #lærsvar a { color: var(--lenke); }
+#taktikkide { margin-top: 8px; max-width: 42em; color: var(--dempet); }
+#seetterdel { margin-top: 32px; }
+#seetterdel ul { margin: 8px 0 0; padding-left: 20px; }
+.meny button[aria-current] { box-shadow: inset 4px 0 var(--lenke); font-weight: 700; }
+.meny button[data-id] { padding-left: 12px; }
+@media (max-width: 760px) { .meny:has([data-id]) { max-height: 264px; } }

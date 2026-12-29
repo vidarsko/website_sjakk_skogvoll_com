@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gaffel",
+    "navn": "Gaffel",
+    "oppdrag": "Finn gaffelen.",
+    "ide": "Én brikke truer to ting på en gang. Motstanderen rekker bare å redde den ene.",
+    "se": [
+      "Hvilke brikker står ubeskyttet, og hvor står kongen?",
+      "Finnes det en rute som treffer to av dem?",
+      "Er ruta trygg for brikka di?"
+    ],
+    "eksempel": {
+      "fen": "r3k2r/pppb1ppp/6q1/2bNp3/4P3/3B4/PPP1QPPP/R4RK1 w kq - 0 1",
+      "piler": ["d5c7", "c7e8", "c7a8"],
+      "tekst": "Springeren slår på c7 og truer kongen og tårnet samtidig. Kongen må flytte, og tårnet faller."
+    }
+  },
+  {
+    "id": "binding",
+    "navn": "Binding",
+    "oppdrag": "Bruk bindingen.",
+    "ide": "En brikke kan ikke flytte, fordi noe mer verdt står rett bak den. Står kongen bak, er det ulovlig å flytte.",
+    "se": [
+      "Står kongen eller dronninga på linje med en annen brikke?",
+      "Kan du angripe den bundne brikka en gang til, helst med en bonde?",
+      "En bunden brikke dekker dårlig. Hva slutter den å passe på?"
+    ],
+    "eksempel": {
+      "fen": "r1bqk2r/ppp1bppp/2n3n1/1B6/3P4/2N2N2/PP3PPP/R1BQ1RK1 w kq - 0 1",
+      "piler": ["b5e8", "d4d5"],
+      "tekst": "Løperen på b5 binder springeren til kongen. Bonden går til d5 og angriper springeren, som ikke kan flytte."
+    }
+  },
+  {
+    "id": "ubeskyttet",
+    "navn": "Ubeskyttet brikke",
+    "oppdrag": "Finn brikka som står gratis.",
+    "ide": "Ingen dekker brikka, så du kan ta den uten å gi noe tilbake.",
+    "se": [
+      "Hva sluttet motstanderens siste trekk å dekke?",
+      "Gå gjennom brikkene til motstanderen: Hvem dekker hver av dem?",
+      "Se langs hele linja. Løpere og dronninger slår langt unna."
+    ],
+    "eksempel": {
+      "fen": "r2q1rk1/ppp1bppp/3p1n2/n3p3/2B1P1b1/3P1N2/PPPB1PPP/RN1Q1RK1 w - - 0 1",
+      "piler": ["d2a5"],
+      "tekst": "Springeren på a5 angriper løperen på c4, men ingen dekker springeren selv. Løperen på d2 tar den gratis."
+    }
+  }
+]

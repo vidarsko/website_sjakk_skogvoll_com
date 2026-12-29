@@ -5,12 +5,14 @@ Nettstedet har sitt eget utseende. Det følger ikke designsystemene på Vidars a
 ## Form
 
 - **Motivet** er tre bønder, der de ytterste heller. Det brukes i logoen, i favikonet og på forsida, ikke som pynt ellers. Favikonet er tegnet i `favikon.svg`; `favicon.ico` og `apple-touch-icon.png` er laget av den og må lages på nytt når den endres.
-- **Fargene** ligger som variabler øverst i `css/style.css`, i lys og mørk utgave. Bruk dem, og legg ikke til fargekoder andre steder. Hver farge har én betydning: plomme er klubben, smørgult er det viktigste du kan gjøre på sida, grønt er riktig og rødt er feil.
+- **Fargene** ligger som variabler øverst i `css/style.css`, i lys og mørk utgave. Bruk dem, og legg ikke til fargekoder andre steder. Hver farge har én betydning: plomme er klubben, smørgult er det viktigste du kan gjøre på sida, grønt er riktig og rødt er feil. På brettet er rødt en trussel og grønt vår egen idé (`--tegn-trussel` og `--tegn-idé`), og trusler er alltid stiplet, så de kan skilles uten farge.
 - **Hver spiller har sin faste farge** i grafer (`--spiller-1` til `--spiller-3`), etter rekkefølgen i `spillere.json`. De er valgt så fargeblinde kan skille dem. Skriv alltid navnet ved siden av fargen.
 - **Skrifta** er Bricolage Grotesque, som ligger i `font/`.
 - **Formene** er rette: 4 px hjørner på knapper, linjer i stedet for bokser, ingen skygger.
-- **Knapper har ikon, ikke tekst.** Navnet på handlingen står i `aria-label` og `title`. Unntaket er valgene over ratinggrafen.
-- **Forsida har tre faser**: åpning, midtspill og sluttspill, side om side, hver med sitt ikon, sin ferdighet og sin liste.
+- **Knapper har ikon, ikke tekst.** Navnet på handlingen står i `aria-label` og `title`. Unntakene er valgene over ratinggrafen og over brettet i treningsmodus, og de store valgknappene (`.storknapp`), som har både ikon og tekst.
+- **Forsida har tre store knapper**: åpningsspill, midtspill og sluttspill. Det som ligger under dem, vises først når man trykker.
+- **Alt vi øver på, har læremodus og treningsmodus**, valgt med to store knapper. Læremodus er til å snakke sammen over et brett, så den skal være rolig og oversiktlig og aldri rette på noen.
+- **Hver åpning har sitt eget ikon** i lista.
 - **Ingenting hopper.** Felt der teksten skifter, har fast høyde.
 
 ## Ikoner

@@ -6,6 +6,7 @@ Nettstedet har sitt eget utseende. Det følger ikke designsystemene på Vidars a
 
 - **Motivet** er tre bønder, der de ytterste heller. Det brukes i logoen og på forsida, ikke som pynt ellers.
 - **Fargene** ligger som variabler øverst i `css/style.css`, i lys og mørk utgave. Bruk dem, og legg ikke til fargekoder andre steder. Hver farge har én betydning: plomme er klubben, smørgult er det viktigste du kan gjøre på sida, grønt er riktig og rødt er feil.
+- **Hver spiller har sin faste farge** i grafer (`--spiller-1` til `--spiller-3`), etter rekkefølgen i `spillere.json`. De er valgt så fargeblinde kan skille dem. Skriv alltid navnet ved siden av fargen.
 - **Skrifta** er Bricolage Grotesque, som ligger i `font/`.
 - **Formene** er rette: 4 px hjørner på knapper, linjer i stedet for bokser, ingen skygger.
 - **Ingenting hopper.** Felt der teksten skifter, har fast høyde.

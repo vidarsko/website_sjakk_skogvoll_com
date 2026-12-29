@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
 <link rel="stylesheet" href="css/style.css">
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/rating.js"></script>
 </head>
 <body>
 <header class="bånd plomme">
@@ -37,6 +38,22 @@
     <div class="inni">
       <h2>Øv på en åpning</h2>
       <ul id="liste" class="liste"></ul>
+    </div>
+  </section>
+  <section class="bånd" id="rating" hidden>
+    <div class="inni">
+      <h2>Rating på chess.com</h2>
+      <div class="filtre">
+        <div class="valg" role="group" aria-label="Tidskontroll">
+          <button data-kontroll="rapid">Rapid</button><button data-kontroll="blitz">Blitz</button><button data-kontroll="bullet">Bullet</button>
+        </div>
+        <div class="valg" role="group" aria-label="Periode">
+          <button data-dager="90">3 måneder</button><button data-dager="365">1 år</button><button data-dager="0">Alt</button>
+        </div>
+      </div>
+      <ul id="spillere" class="spillere"></ul>
+      <div id="graf" class="graf"></div>
+      <details class="tabell"><summary>Vis som tabell</summary><div id="ratingtabell"></div></details>
     </div>
   </section>
 </main>

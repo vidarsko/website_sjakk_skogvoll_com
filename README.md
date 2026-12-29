@@ -18,6 +18,12 @@ Kapitler som starter i en egen stilling, støttes ikke. Er noe galt i fila, stå
 
 En ny linje vises først med piler, og så spiller du den selv. Et trekk du kan, kommer tilbake etter 1, 3, 7, 16, 35 og 90 dager. Et trekk du bommer på, kommer tilbake samme dag. Framgangen ligger i nettleseren din, så telefon og PC har hver sin.
 
+## Rating
+
+Grafen viser rating per dag fra chess.com. En jobb på GitHub henter nye partier hver natt og lagrer resultatet i `data/ratinger.json`. Den kan også startes for hånd under Actions → Hent ratinger → Run workflow.
+
+Spillerne står i `spillere.json`. Skriv inn brukernavnet på chess.com i `bruker`, så hentes hele historikken neste gang jobben kjører. En spiller uten brukernavn vises ikke. Ikke bytt rekkefølge, for den bestemmer fargen.
+
 ## Kjøre sida lokalt
 
 ```bash

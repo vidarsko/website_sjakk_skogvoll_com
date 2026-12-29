@@ -4,11 +4,13 @@
   --papir: #F4F1F5; --flate: #FFFFFF; --linje: #D9D0DB; --tekst: #2A1224; --dempet: #6C5867;
   --plomme: #4B1D3F; --på-plomme: #FBF3F8; --smør: #FFD25A; --på-smør: #2A1224;
   --lenke: #7A2C65; --riktig: #14713F; --feil: #B8261E;
+  --spiller-1: #2F6BC4; --spiller-2: #C45A12; --spiller-3: #008F7A;
   --rute-lys: #F2E4DC; --rute-mørk: #AC7088; color-scheme: light;
 }
 html[data-theme="dark"] {
   --papir: #1B0F18; --flate: #281822; --linje: #4A3442; --tekst: #F7EDF3; --dempet: #BBA5B4;
   --plomme: #3A1531; --lenke: #F0B4DA; --riktig: #5BD690; --feil: #FF8F85;
+  --spiller-1: #5B93E6; --spiller-2: #D9742B; --spiller-3: #1FA294;
   --rute-lys: #DDCBC4; --rute-mørk: #8E566D; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -38,7 +40,7 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
 .primær:hover { background: #FFC02E; border-color: #FFC02E; }
 
 #forside .inni h2 { padding-top: 40px; }
-.liste { list-style: none; margin: 16px 0 56px; padding: 0; border-top: 2px solid var(--tekst); }
+.liste { list-style: none; margin: 16px 0 24px; padding: 0; border-top: 2px solid var(--tekst); }
 .rad { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--linje); }
 .rad > div { flex: 1; min-width: 0; }
 .rad p { color: var(--dempet); }
@@ -78,12 +80,49 @@ progress::-moz-progress-bar { background: var(--lenke); }
 .cm-chessboard .arrow-success .arrow-head { fill: #4B1D3F; }
 .cm-chessboard .arrow-success .arrow-line { stroke: #4B1D3F; }
 
+/* Ratinggrafen */
+.filtre { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0; }
+.valg { display: flex; border: 2px solid var(--tekst); border-radius: 4px; overflow: hidden; }
+.valg button { min-height: 44px; padding: 0 16px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.valg button + button { border-left: 1px solid var(--linje); }
+.valg button:hover { background: var(--linje); }
+.valg button[aria-pressed="true"] { background: var(--tekst); color: var(--papir); }
+.valg button:focus-visible { outline-offset: -5px; }
+.valg button[aria-pressed="true"]:focus-visible { outline-color: var(--papir); }
+.spillere { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0 0 8px; padding: 0; }
+.spillere li { display: grid; grid-template-columns: 14px auto; column-gap: 10px; align-items: center; }
+.spillere i { width: 14px; height: 14px; border-radius: 99px; }
+.spillere b { font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.spillere small { grid-column: 2; font-size: 15px; color: var(--dempet); }
+.graf { position: relative; height: 340px; touch-action: pan-y; }
+.graf svg { display: block; width: 100%; height: 100%; }
+.graf text { fill: var(--dempet); font-size: 14px; font-variant-numeric: tabular-nums; }
+.graf .navn { fill: var(--tekst); font-weight: 600; }
+.graf .rutenett { stroke: var(--linje); stroke-width: 1; }
+.graf .kurve { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.graf .punkt { stroke: var(--papir); stroke-width: 2; }
+.graf .sikte { stroke: var(--dempet); stroke-width: 1; }
+.graf .tomt { font-size: 17px; text-anchor: middle; }
+.lapp { position: absolute; top: 0; left: 0; pointer-events: none; padding: 8px 12px; background: var(--flate); border: 1px solid var(--dempet); border-radius: 4px; font-size: 15px; white-space: nowrap; }
+.lapp div { display: flex; align-items: center; gap: 8px; }
+.lapp i { width: 10px; height: 10px; border-radius: 99px; }
+.lapp b { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.tabell { margin: 16px 0 56px; }
+.tabell summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--lenke); font-weight: 600; cursor: pointer; }
+.tabell summary:hover { text-decoration: underline; }
+.tabell table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabell th, .tabell td { padding: 6px 24px 6px 0; border-bottom: 1px solid var(--linje); text-align: right; }
+.tabell th:first-child { text-align: left; font-weight: 400; }
+
 @media (max-width: 760px) {
   .inni { padding: 0 16px; }
   h1 { font-size: 26px; }
   .helt { display: block; }
   .helt h1 { padding: 20px 0 24px; }
   .bønder { width: 210px; margin-left: auto; }
+  .filtre { flex-direction: column; }
+  .valg button { flex: 1; padding: 0 8px; }
+  .graf { height: 280px; }
   .rad { flex-wrap: wrap; }
   .rad .knapp { width: 100%; }
   .tilbake { min-height: 44px; }

@@ -1,0 +1,30 @@
+name: Hent ratinger
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [spillere.json, verktoy/hent_ratinger.py]
+
+permissions:
+  contents: write
+
+concurrency: ratinger
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 verktoy/hent_ratinger.py
+      - name: Lagre
+        run: |
+          git add data/ratinger.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Nye ratinger"
+          git pull --rebase
+          git push

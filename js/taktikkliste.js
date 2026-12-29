@@ -1,4 +1,5 @@
 // Taktikklista på forsida.
+import { minibrett } from './minibrett.js';
 import { hentValg, status } from './oppgaver.js';
 
 const liste = document.getElementById('taktikkliste');
@@ -11,12 +12,20 @@ function rad(v) {
   tekst.textContent = `${prøvd} av ${antall} prøvd${klare ? `, ${klare} å repetere` : ''}`;
   const div = document.createElement('div');
   div.append(navn, tekst);
-  const lenke = document.createElement('a');
-  lenke.className = 'rad';
-  lenke.href = `taktikk.html#${v.id}`;
-  lenke.append(div);
   const li = document.createElement('li');
-  li.append(lenke);
+  li.className = 'rad';
+  const valg = document.createElement('span');
+  valg.className = 'radvalg';
+  for (const [ord, vei] of [['Lær', 'laer'], ['Øv', 'ov']]) {
+    const a = document.createElement('a');
+    a.className = 'knapp';
+    a.href = `taktikk.html#${v.id}/${vei}`;
+    a.textContent = ord;
+    a.setAttribute('aria-label', `${ord}: ${v.navn}`);
+    valg.append(a);
+  }
+  const fen = v.eksempel?.fen ?? v.oppgaver[0].fen;
+  li.append(minibrett(fen, 'w'), div, valg);
   return li;
 }
 

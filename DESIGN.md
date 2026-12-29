@@ -2,42 +2,64 @@
 
 Nettstedet har sitt eget utseende. Det følger ikke designsystemene på Vidars andre sider.
 
-## Form
+Formspråket er trykt sjakk: diagrammer med tynn ramme, trekk skrevet som i en sjakkbok, og et partiskjema med linjer.
 
-- **Motivet** er tre bønder, der de ytterste heller. Det brukes i logoen, i favikonet og på forsida, ikke som pynt ellers. Favikonet er tegnet i `favikon.svg`; `favicon.ico` og `apple-touch-icon.png` er laget av den og må lages på nytt når den endres.
-- **Fargene** ligger som variabler øverst i `css/style.css`, i lys og mørk utgave. Bruk dem, og legg ikke til fargekoder andre steder. Hver farge har én betydning: plomme er klubben, smørgult er det viktigste du kan gjøre på sida, grønt er riktig og rødt er feil. På brettet er rødt en trussel og grønt vår egen idé (`--tegn-trussel` og `--tegn-idé`), og trusler er alltid stiplet, så de kan skilles uten farge.
-- **Hver spiller har sin faste farge** i grafer (`--spiller-1` til `--spiller-3`), etter rekkefølgen i `spillere.json`. De er valgt så fargeblinde kan skille dem. Skriv alltid navnet ved siden av fargen.
-- **Skrifta** er Bricolage Grotesque, som ligger i `font/`.
-- **Formene** er rette: 4 px hjørner på knapper, linjer i stedet for bokser, ingen skygger.
-- **Knapper har ikon, ikke tekst.** Navnet på handlingen står i `aria-label` og `title`. Unntakene er valgene over ratinggrafen og over brettet i treningsmodus, og de store valgknappene (`.storknapp`), som har både ikon og tekst.
-- **Forsida har tre store knapper**: åpningsspill, midtspill og sluttspill. Det som ligger under dem, vises først når man trykker.
-- **Alt vi øver på, har læremodus og treningsmodus**, valgt med to store knapper. Læremodus er til å snakke sammen over et brett, så den skal være rolig og oversiktlig og aldri rette på noen.
-- **Hver åpning har sitt eget ikon** i lista.
+## Før du legger til noe
+
+Fire spørsmål, i denne rekkefølgen:
+
+1. **Hva gjør det her?** Ikke legg til noe fordi nettsteder pleier å ha det. Sida har for eksempel ingen meny i toppen, for forsida og lenka tilbake gjør jobben.
+2. **Står det allerede et sted?** Si hver ting én gang.
+3. **Ser det ut som en mal?** Dette skal vi ikke ha: farget strek langs kanten av en rad eller boks, runde kort med skygge, knapper med tykk kant, bokser rundt valg, store nøkkeltall med liten endring under, pynteikoner, pil etter titler, og ros eller slagord i meldinger.
+4. **Er det bedre enn det som er der?** Sett det gamle og det nye ved siden av hverandre, på stor skjerm og på mobil, i lyst og mørkt. Brettet skal ikke bli mindre, og svaret på et trekk skal synes uten å bla.
+
+## Hierarki og nærhet
+
+- **Teksten går bare nedover** i størrelse og vekt inni en del. 32 er sidetittel, 20 er overskrift og melding, 18 er navnet på en rad, 16 er tekst og 14–15 er støtte. Overskrifter har vekt 800, knapper og navn på rader 700.
+- **To tekstfarger:** `--tekst` og `--dempet`. Andre farger på tekst betyr noe.
+- **Det som hører sammen, står sammen.** Knappene som blar i trekkene, står ved trekkene. Telleren står på framdriften. Valgene for grafen står ved overskrifta til grafen.
+- **Like valg ser like ut.** Lær og Øv er likeverdige og har samme knapp.
+- **Det som ikke har innhold ennå, er dempet** og ikke en lenke.
 - **Ingenting hopper.** Felt der teksten skifter, har fast høyde.
+
+## Farger og skrift
+
+- **Fargene** ligger som variabler øverst i `css/style.css`, i lys og mørk utgave. Bruk dem, og legg ikke til fargekoder andre steder. Hver farge har én betydning: plomme er klubben og den fylte knappen, smørgult er bøndene og det siste trekket, grønt er riktig og rødt er feil.
+- **På brettet** er rødt en trussel og grønt vår egen idé (`--tegn-trussel` og `--tegn-idé`), og trusler er alltid stiplet, så de kan skilles uten farge. Pilene er gjennomsiktige og uten kant, så brikkene under synes.
+- **Riktig og feil** sies alltid med tegn, ord og farge samtidig.
+- **Hver spiller har sin faste farge** i grafer (`--spiller-1` til `--spiller-3`), etter rekkefølgen i `spillere.json`. De er valgt så fargeblinde kan skille dem. Skriv alltid navnet ved siden av fargen.
+- **Skrifta** er Nunito, som ligger i `font/`.
+
+## Delene
+
+- **Knapper** er 44 px høye med 4 px hjørner. Fylt er bare for steget som fører øvinga videre. Alt annet har strek. Alle tilstander er tegnet: vanlig, over, trykket, fokus og av.
+- **Knapper har ord.** Bare ikon er greit når tegnet er kjent: tilbake, fram, til start og lyst eller mørkt. Da trengs `aria-label` og `data-tips`, som viser navnet for mus og tastatur.
+- **Knapper som gjør det samme i hver sin retning**, sitter i samme ramme (`.verktøy`).
+- **Ett valg av flere i samme visning** er ord med strek under (`.valg`).
+- **Rader** viser et ekte brett, navnet, trekkene og hva som gjenstår. Åpninger er gruppert etter fargen vi har.
+- **Brettet** har bokstaver og tall utenfor rutene. Prikker viser hvor en brikke kan gå, slik spillere er vant til.
+- **Bøndene** er motivet, der de ytterste heller. De brukes i logoen, i favikonet, på forsida og i treningsmodus, der den svakeste faller når du bommer. De er det eneste lekne, og sier aldri noe som ikke også står med ord. Favikonet er tegnet i `favikon.svg`; `favicon.ico` og `apple-touch-icon.png` er laget av den og må lages på nytt når den endres.
+- **Alt vi øver på, har læremodus og treningsmodus.** Læremodus er til å snakke sammen over et brett, så den skal være rolig og oversiktlig og aldri rette på noen.
 
 ## Ikoner
 
 **Aldri emoji**, verken i knapper, tekst eller pynt. Det gjelder også tegn som ser ut som ikoner (✓, ▶, ←).
 
-**Knapper får egne vektorikoner, tegnet etter denne malen.** Ikke hent ikoner fra et bibliotek. Alle ligger som `<symbol>` i `ikoner.svg`:
+Ikoner er til knapper, aldri til pynt. Vi tegner dem selv og henter dem ikke fra et bibliotek. Alle ligger som `<symbol>` i `ikoner.svg`:
 
-- Rute på 24 × 24, med minst 2 enheter luft til kanten på hver side.
-- Strek på 2, med runde ender og hjørner. Ingen fyll.
-- **Ett fylt bondehode i hvert ikon**: en sirkel med radius 2,5 og klassen `hode`. Det er kjennetegnet som binder settet sammen.
+- Rute på 20 × 20 og strek på 1,75, med runde ender og hjørner.
+- Den formen folk kjenner fra før. Ikke legg noe til for å gjøre den til vår.
 - Bare `currentColor`, så ikonet følger teksten i lyst og mørkt.
-- **Fyll og strek står som attributter på hvert `<symbol>` og hvert bondehode**, aldri i en `<style>` i `ikoner.svg`. Safari bruker ikke den stilen når ikonet hentes med `<use>`, og da blir ikonene svarte klumper.
-- Så få streker at det kan leses i 24 px.
+- **Fyll og strek står som attributter på formene**, aldri i en `<style>` i `ikoner.svg`. Safari bruker ikke den stilen når ikonet hentes med `<use>`, og da blir ikonene svarte klumper.
 
 Mal for et nytt ikon:
 
 ```svg
-<symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="navn" viewBox="0 0 24 24"><circle class="hode" fill="currentColor" stroke="none" cx="12" cy="6" r="2.5"/><path d="…"/></symbol>
+<symbol id="navn" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="…"/></symbol>
 ```
 
 Slik brukes det:
 
 ```html
-<button class="knapp bareikon" aria-label="Øv" title="Øv"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#ov"/></svg></button>
+<button class="knapp"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#vis"/></svg>Trusler og ideer</button>
 ```
-
-En knapp må ha `aria-label` og `title`, siden den bare har ikon.

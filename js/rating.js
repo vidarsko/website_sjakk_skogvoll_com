@@ -64,7 +64,7 @@ function tegnSpillere({ alle }) {
     const endring = s.vist.length ? s.nå - s.vist[0][1] : 0;
     const fortegn = endring > 0 ? '+' : endring < 0 ? '−' : '±';
     const siste = datotekst(s.punkter.at(-1)[0], { day: 'numeric', month: 'short', year: 'numeric' });
-    li.append(prikk(s), html('b', `${s.navn} ${s.nå}`), html('small', `${fortegn}${Math.abs(endring)} i perioden · spilte sist ${siste}`));
+    li.append(prikk(s), html('b', `${s.navn} ${s.nå}`), html('small', `${fortegn}${Math.abs(endring)} i perioden, spilte sist ${siste}`));
     return li;
   }));
 }

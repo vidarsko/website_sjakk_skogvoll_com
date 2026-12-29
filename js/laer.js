@@ -1,7 +1,7 @@
 // Læremodus: repertoaret som et tre å bla i, på brettet eller i menyen. Laget for å snakkes over når vi møtes.
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
-import { $, vent, norsk, hentBrett, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js';
+import { $, vent, norsk, hentBrett, prikker, piltaster, merkTrekk, fjernTegninger, tegnHjelp } from './brett.js';
 
 let brett = null;
 let rep = null;
@@ -78,7 +78,8 @@ function tegnHjelpen() {
 function inndata(h) {
   if (!rep) return false;
   const spill = new Chess(node.fen);
-  if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return spill.moves({ square: h.squareFrom }).length > 0;
+  if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return prikker(spill, h.squareFrom);
+  prikker();
   if (h.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
   let trekk;
   try { trekk = spill.move({ from: h.squareFrom, to: h.squareTo, promotion: 'q' }); } catch { return false; }
@@ -89,6 +90,7 @@ function inndata(h) {
   return true;
 }
 
+piltaster(() => rep, () => node.forelder && gå(node.forelder), () => node.barn[0] && gå(node.barn[0]));
 $('ettilbake').onclick = () => gå(node.forelder);
 $('forfra').onclick = () => gå(rep.rot);
 $('lærvis').onclick = () => { visHjelp = !visHjelp; tegnHjelpen(); };

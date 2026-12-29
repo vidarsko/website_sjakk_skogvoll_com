@@ -20,7 +20,7 @@ export function hentBrett() {
   brett ??= new Chessboard($('brett'), {
     position: START,
     assetsUrl: 'vendor/cm-chessboard/assets/',
-    style: { pieces: { file: 'pieces/standard.svg' }, animationDuration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250 },
+    style: { borderType: 'frame', pieces: { file: 'pieces/standard.svg' }, animationDuration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250 },
     extensions: [
       { class: Markers, props: { autoMarkers: MARKER_TYPE.square } },
       { class: Arrows },
@@ -28,16 +28,6 @@ export function hentBrett() {
     ],
   });
   return brett;
-}
-
-export function svg(href, klasse) {
-  const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  const bruk = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  bruk.setAttribute('href', href);
-  el.setAttribute('class', klasse);
-  el.setAttribute('aria-hidden', 'true');
-  el.append(bruk);
-  return el;
 }
 
 export function merkTrekk(t) {
@@ -65,3 +55,41 @@ export function tegnHjelp(hjelp, liste) {
   for (const p of hjelp.piler) brett.addArrow(PIL[p.trussel ? 'trussel' : 'idé'], p.fra, p.til);
   for (const f of hjelp.felt) brett.addMarker(RING[f.trussel ? 'trussel' : 'idé'], f.felt);
 }
+
+// ---------- Det spillere venter av et brett på nett ----------
+
+// Prikker der den valgte brikka kan gå, og ringer rundt det den kan slå.
+export function prikker(spill, felt) {
+  brett.removeLegalMovesMarkers();
+  if (!spill) return false;
+  const trekk = spill.moves({ square: felt, verbose: true });
+  brett.addLegalMovesMarkers(trekk);
+  return trekk.length > 0;
+}
+
+export function piltaster(aktiv, tilbake, fram) {
+  addEventListener('keydown', (h) => {
+    if (!aktiv() || h.altKey || h.ctrlKey || h.metaKey || h.target.closest?.('#brett, input')) return;
+    if (h.key === 'ArrowLeft') tilbake(); else if (h.key === 'ArrowRight') fram(); else return;
+    h.preventDefault();
+  });
+}
+
+// De tre bøndene følger med på økta. Bare pynt: meldingen sier alltid det samme med ord.
+export function heia(slag) {
+  const el = $('heia');
+  el.dataset.slag = '';
+  void el.getBoundingClientRect(); // så bevegelsen starter på nytt
+  el.dataset.slag = slag;
+}
+
+// Ett felt for hver linje eller oppgave i økta. Tallene hentes fra <progress>, som skjermlesere bruker.
+const tegnTrinn = () => {
+  const { max, value } = $('framdrift');
+  $('trinn').replaceChildren(...Array.from({ length: max }, (_, i) => {
+    const felt = document.createElement('i');
+    felt.className = i < value ? 'gjort' : i === value ? 'nå' : '';
+    return felt;
+  }));
+};
+new MutationObserver(tegnTrinn).observe($('framdrift'), { attributes: true });

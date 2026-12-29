@@ -4,7 +4,7 @@ import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
 import * as framgang from './framgang.js';
 import { hentValg, velgOppgaver, kortId, dato, omOppgaven, lichessLenke } from './oppgaver.js';
-import { $, vent, norsk, hentBrett, merkTrekk } from './brett.js';
+import { $, vent, norsk, hentBrett, heia, prikker, merkTrekk } from './brett.js';
 import { åpneLære, lukkLære } from './taktikklaer.js';
 
 const farge = (side) => (side === 'w' ? COLOR.white : COLOR.black);
@@ -29,8 +29,7 @@ function visFramdrift(tekst) {
 
 function visNeste(tekst, ikon) {
   const knapp = $('neste');
-  knapp.title = tekst;
-  knapp.setAttribute('aria-label', tekst);
+  knapp.querySelector('span').textContent = tekst;
   knapp.querySelector('use').setAttribute('href', `ikoner.svg#${ikon}`);
   knapp.hidden = false;
   knapp.focus();
@@ -39,6 +38,7 @@ function visNeste(tekst, ikon) {
 function si(melding, forklaring, slag = '') {
   $('melding').textContent = melding;
   $('melding').className = slag;
+  heia(slag);
   $('forklaring').textContent = forklaring;
 }
 
@@ -68,7 +68,7 @@ function nyOppgave() {
   const o = økt.kø.shift();
   if (!o) {
     window.tellHendelse?.(`fullfort/taktikk-${økt.valg.id}`);
-    location.hash = økt.valg.id;
+    location.href = './#midtspill';
     return;
   }
   const spill = new Chess(o.fen);
@@ -107,7 +107,8 @@ async function spill(uci) {
 }
 
 function inndata(h) {
-  if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return økt.spill.moves({ square: h.squareFrom }).length > 0;
+  if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return prikker(økt.spill, h.squareFrom);
+  prikker();
   if (h.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
   const fasit = økt.trekk[økt.i];
   const prøve = new Chess(økt.spill.fen());
@@ -148,11 +149,12 @@ function oppgaveFerdig(san) {
   const o = økt.oppgave;
   if (økt.bom) { økt.kø.push(o); økt.antall += 1; } else framgang.løst(kortId(o));
   økt.ferdige += 1;
+  $('veier').style.visibility = 'hidden'; // å bytte nå ville kastet økta
   visFramdrift($('teller').textContent);
   si(økt.bom ? `${san} er riktig. Oppgaven kommer igjen.` : `${san} er riktig.`, `${omOppgaven(o)} `, økt.bom ? '' : 'riktig');
   $('forklaring').append(lichessLenke(o));
   if (økt.kø.length) visNeste('Neste oppgave', 'neste');
-  else visNeste('Fullfør', 'fullfor');
+  else { visNeste('Fullfør', 'fullfor'); heia('ferdig'); }
 }
 
 // ---------- Oppstart ----------
@@ -164,7 +166,7 @@ $('tema').onclick = () => {
   try { localStorage.setItem('theme', ny); } catch { /* sperret lager */ }
 };
 
-// Adressene: #gaffel er valget mellom modusene, #gaffel/laer læremodus og #gaffel/ov treningsmodus.
+// Adressene: #gaffel/laer er læremodus og #gaffel/ov treningsmodus.
 // #gaffel/laer/<id> åpner læremodus på en bestemt stilling.
 function rute(valg) {
   const [id, modus, stilling] = location.hash.slice(1).split('/');
@@ -172,24 +174,21 @@ function rute(valg) {
   lukkLære();
   brett?.disableMoveInput();
   const v = valg.find((x) => x.id === id);
-  if (!v) return location.replace('./#midtspill');
+  // Eldre lenker peker på en side der man valgte modus. Nå ligger valget i lista.
+  if (!v || (modus !== 'laer' && modus !== 'ov')) return location.replace('./#midtspill');
   document.title = `${v.navn} – 3 svake bønder`;
   const lære = modus === 'laer';
-  const velger = !lære && modus !== 'ov';
-  $('modus').hidden = !velger;
-  $('øving').hidden = velger;
+  $('øving').hidden = false;
   scrollTo(0, 0);
-  if (velger) {
-    $('modustittel').textContent = v.navn;
-    $('tillaer').href = `#${id}/laer`;
-    $('tilov').href = `#${id}/ov`;
-    return;
-  }
   $('tittel').textContent = v.navn;
-  $('opp').href = `#${id}`;
+  $('tilannen').textContent = lære ? 'Øv' : 'Lær';
+  $('veier').style.visibility = '';
+  $('tilannen').href = `#${id}/${lære ? 'ov' : 'laer'}`;
+  $('spillknapper').hidden = lære;
+  $('lærknapper').hidden = !lære;
   $('lærside').hidden = $('omtemaet').hidden = $('taktikkide').hidden = !lære;
-  $('spillside').hidden = $('framdrift').hidden = lære;
-  if (lære) { $('teller').textContent = 'Læremodus'; brett = hentBrett(); åpneLære(v, stilling); } else start(v);
+  $('spillside').hidden = lære;
+  if (lære) { brett = hentBrett(); åpneLære(v, stilling); } else start(v);
 }
 
 try {
@@ -197,7 +196,7 @@ try {
   addEventListener('hashchange', () => rute(valg));
   rute(valg);
 } catch {
-  $('modus').hidden = false;
-  $('modustittel').textContent = 'Taktikkoppgavene kunne ikke lastes';
-  document.querySelector('#modus nav').hidden = true;
+  $('øving').hidden = false;
+  $('tittel').textContent = 'Taktikkoppgavene kunne ikke lastes';
+  $('veier').hidden = document.querySelector('.spill').hidden = true;
 }

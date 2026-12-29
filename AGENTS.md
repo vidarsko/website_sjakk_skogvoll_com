@@ -4,7 +4,7 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 
 - **Repoet er offentlig, og alt på `main` er på nett etter et minutt eller to.** Ikke legg inn noe som ikke kan stå åpent.
 - **Rene filer, ingen byggesteg.** HTML, CSS og JavaScript-moduler. Biblioteker ligger i `vendor/` og endres ikke.
-- **Les [DESIGN.md](DESIGN.md) før du endrer utseendet.** Særlig: aldri emoji, og ikoner i knapper tegnes selv etter malen der.
+- **Les [DESIGN.md](DESIGN.md) før du endrer utseendet.** Særlig: aldri emoji, ikoner er bare til knapper, og svar på de fire spørsmålene øverst der før du legger til noe nytt.
 - **Nye åpninger** legges til slik [README.md](README.md) viser. Ikke finn på trekk eller forklaringer uten å si fra om at de må sjekkes.
 - **Alt øvingsstoff skal ha en læremodus og en treningsmodus.** Læremodus brukes når klubben møtes og snakker sammen, treningsmodus er drill alene. Se [README.md](README.md).
 - **Taktikkoppgavene** skrives ikke for hånd. Kjør `verktoy/lag_oppgaver.py`, og sjekk nye eksempler i `taktikk/temaer.json` med Stockfish.
@@ -26,6 +26,7 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 | `js/oppgaver.js`, `js/taktikkliste.js` | Henter og velger oppgaver, og viser taktikklista under Midtspill |
 | `taktikk/` | Veiledningen til temaene, oppgavene fra Lichess og oppgavene fra egne partier |
 | `js/brett.js` | Brettet og det modusene deler |
+| `js/minibrett.js` | De små brettene på forsida og i listene |
 | `js/framgang.js` | Hva du kan, og når det kommer igjen |
 | `js/rating.js`, `data/` | Ratinggrafen |
 | `js/statistikk.js` | Besøkstall med GoatCounter |

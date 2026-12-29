@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2026-12-29: Nytt utseende. Ekte stillinger i stedet for ikoner på forsida og i listene, ny skrift og tydeligere mørk utgave. Lær og Øv velges rett i lista, så siden med to store knapper er borte. Prikker viser hvor en brikke kan gå, piltastene blar i læremodus, og bøndene følger med på økta.
 - 2026-12-29: Pilene på brettet fikk en lys kant, men ble for markante. De er tilbake slik de var.
 - 2026-12-29: Ikonene vises riktig i Safari. Der var de svarte og fylte, og nesten usynlige i mørk utgave. De mørke rutene på brettet er også lysere i mørk utgave, så svarte brikker, piler og koordinater synes bedre.
 - 2026-12-29: Læremodus for taktikk: oversikt over stillingene i hvert tema, med skjult løsning. Veiledningen ligger der, og treningsmodus går rett på oppgavene.

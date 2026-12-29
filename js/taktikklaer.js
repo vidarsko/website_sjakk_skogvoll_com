@@ -3,7 +3,7 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, norsk, hentBrett, merkTrekk } from './brett.js';
+import { $, vent, norsk, hentBrett, prikker, piltaster, merkTrekk } from './brett.js';
 import { dato, omOppgaven, lichessLenke } from './oppgaver.js';
 
 let brett = null;
@@ -138,7 +138,8 @@ function tegn() {
 function inndata(h) {
   if (!valg) return false;
   const fen = fenNå();
-  if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return new Chess(fen).moves({ square: h.squareFrom }).length > 0;
+  if (h.type === INPUT_EVENT_TYPE.moveInputStarted) return prikker(new Chess(fen), h.squareFrom);
+  prikker();
   if (h.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
   // Følger trekket løsningen, forvandles bonden til det samme som der. Ellers til dronning.
   const neste = stilling.løsning[sti.length]?.uci;
@@ -151,6 +152,7 @@ function inndata(h) {
 }
 
 $('forfra').onclick = () => gå([]);
+piltaster(() => valg, () => $('ettilbake').click(), () => $('ettfram').click());
 $('ettilbake').onclick = () => gå(sti.slice(0, -1));
 $('ettfram').onclick = () => gå([...sti, nesteTrekk()]);
 $('løsning').onclick = () => { vist = !vist; tegn(); };

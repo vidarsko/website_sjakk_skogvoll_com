@@ -1,6 +1,6 @@
 [
-  {"fil": "italiensk.pgn", "navn": "Hvit: italiensk", "farge": "hvit", "ikon": "italiensk"},
-  {"fil": "svart-mot-e4.pgn", "navn": "Mot e4: åpent spill", "farge": "svart", "ikon": "mot-e4"},
-  {"fil": "svart-mot-d4.pgn", "navn": "Mot d4: avslått dronninggambit", "farge": "svart", "ikon": "mot-d4"},
-  {"fil": "svart-mot-resten.pgn", "navn": "Mot andre førstetrekk", "farge": "svart", "ikon": "mot-resten"}
+  {"fil": "italiensk.pgn", "navn": "Italiensk", "farge": "hvit"},
+  {"fil": "svart-mot-e4.pgn", "navn": "Mot e4: åpent spill", "farge": "svart"},
+  {"fil": "svart-mot-d4.pgn", "navn": "Mot d4: avslått dronninggambit", "farge": "svart"},
+  {"fil": "svart-mot-resten.pgn", "navn": "Mot andre førstetrekk", "farge": "svart", "kjennetegn": 1}
 ]

@@ -1,0 +1,37 @@
+name: Åpningsfeil
+
+# Går natt til mandag. Etter en samling: Actions → Åpningsfeil → Run workflow, og huk av for å nullstille.
+on:
+  schedule:
+    - cron: '23 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      nullstill:
+        description: Nullstill, for vi har hatt samling og sett på feilene
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [spillere.json, 'repertoar/*.pgn', verktoy/finn_apningsfeil.py]
+
+permissions:
+  contents: write
+
+concurrency: apningsfeil
+
+jobs:
+  finn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install chess
+      - run: python3 verktoy/finn_apningsfeil.py ${{ inputs.nullstill && '--nullstill' || '' }}
+      - name: Lagre
+        run: |
+          git add data/apningsfeil.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "${{ inputs.nullstill && 'Åpningsfeilene er nullstilt etter samling' || 'Nye åpningsfeil' }}"
+          git pull --rebase
+          git push

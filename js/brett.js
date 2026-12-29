@@ -57,7 +57,7 @@ addEventListener('keydown', (h) => { if (h.key === 'Tab') medPeker = false; }, t
 
 export function piltaster(aktiv, tilbake, fram) {
   addEventListener('keydown', (h) => {
-    if (!aktiv() || h.altKey || h.ctrlKey || h.metaKey || (!medPeker && h.target.closest?.('#brett'))) return;
+    if (!aktiv() || h.altKey || h.ctrlKey || h.metaKey || (!medPeker && h.target.closest?.('#brett')) || h.target.type === 'range') return;
     if (h.key === 'ArrowLeft') tilbake(); else if (h.key === 'ArrowRight') fram(); else return;
     h.preventDefault();
     h.stopPropagation();

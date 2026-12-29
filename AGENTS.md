@@ -9,8 +9,9 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 - **Ideer, trusler og feiltrekk** skrives slik README viser: korte lapper på brettet, utdyping til høyre. Er et repertoar endret, kjører du `verktoy/lag_feiltrekk.py` på nytt, skriver det som mangler i `tekster.json`, og kjører `verktoy/sjekk_repertoar.py --motor` til den er uten feil.
 - **Alt øvingsstoff skal ha en læremodus og en treningsmodus.** Læremodus brukes når klubben møtes og snakker sammen, treningsmodus er drill alene. Se [README.md](README.md).
 - **Taktikkoppgavene** skrives ikke for hånd. Kjør `verktoy/lag_oppgaver.py`, og sjekk nye eksempler i `taktikk/temaer.json` med Stockfish.
-- **Spør spilleren før partiene brukes.** `"taktikk": true` i `spillere.json` gjør at det en spiller overså, vises åpent på nett. Sett det bare når spilleren selv har sagt ja. Navn på motstandere og lenker til partier skal aldri lagres.
-- **Ikke endre `taktikk/egne.json` eller `data/ratinger.json` for hånd.** Nattlige jobber på GitHub skriver dem og committer til `main`, så hent ned før du pusher.
+- **Spør spilleren før partiene brukes.** `"taktikk": true` i `spillere.json` gjør at det en spiller overså, vises åpent på nett. Sett det bare når spilleren selv har sagt ja. Navn på motstandere og lenker til partier skal aldri lagres. I åpningsfeilene slår nettleseren dem opp hos chess.com når sida vises.
+- **Åpningsfeil og figurer** vises bare for den som selv har sagt ja, med `"apninger": true` og `"figur"` i `spillere.json`. Vidar, Daniel og Olav har sagt ja. Figuren til en som ikke har sagt ja, skal ikke ligge i repoet.
+- **Ikke endre `taktikk/egne.json`, `data/apningsfeil.json` eller `data/ratinger.json` for hånd.** Nattlige jobber på GitHub skriver dem og committer til `main`, så hent ned før du pusher.
 - **Framgangen** ligger i `localStorage` hos den enkelte, under nøkkelen `sjakk-framgang-v1`. Endres formatet, må gammel framgang tas vare på.
 - **Kjør `python3 verktoy/ny_versjon.py` før du pusher endringer i `css/`, `js/` eller `ikoner.svg`.** Ellers kan nettleseren blande nye og gamle filer i ti minutter, og sida blir blank.
 - Endringer pushes rett til `main`, uten pull request.
@@ -34,6 +35,8 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 | `js/brett.js` | Brettet og det modusene deler |
 | `js/minibrett.js` | De små brettene i listene og eksemplene i artiklene |
 | `js/figurer.js` | Figurene på forsida og på knappene med prinsippene |
+| `js/feil.js`, `data/apningsfeil.json` | Åpningsfeil: figurene under prinsippene, og partiene bak hver av dem. Gjennomgangen er treningsmodus i `js/app.js`, på `#feil/vidar` |
+| `avatarer/` | Figurene av oss, laget av `verktoy/lag_avatarer.py` |
 | `js/framgang.js` | Hva du kan, og når det kommer igjen |
 | `js/rating.js`, `data/` | Ratinggrafen |
 | `js/statistikk.js` | Besøkstall med GoatCounter |

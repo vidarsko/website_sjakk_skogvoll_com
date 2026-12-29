@@ -1,0 +1,1404 @@
+{
+ "fra": "2026-12-01T00:00:00+01:00",
+ "spillere": {
+  "Vidar": {
+   "partier": 13,
+   "riktige": 14,
+   "feil": [
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4 Bc5",
+     "riktig": "c3",
+     "spilt": "d3",
+     "tid": 1798578456,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5",
+     "riktig": "Nf3",
+     "spilt": "Nc3",
+     "tid": 1798558389,
+     "kontroll": "bullet",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4",
+     "riktig": "e5",
+     "spilt": "c6",
+     "tid": 1798558319,
+     "kontroll": "bullet",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4",
+     "riktig": "e5",
+     "spilt": "c6",
+     "tid": 1798558175,
+     "kontroll": "bullet",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5",
+     "riktig": "Nf3",
+     "spilt": "Nc3",
+     "tid": 1798558061,
+     "kontroll": "bullet",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 c3",
+     "riktig": "Nf6",
+     "spilt": "d5",
+     "tid": 1798557505,
+     "kontroll": "bullet",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5",
+     "riktig": "Nf3",
+     "spilt": "Nc3",
+     "tid": 1798537900,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4",
+     "riktig": "e5",
+     "spilt": "c6",
+     "tid": 1798537833,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c6 d4 d5 e5 Bf5",
+     "riktig": "Nf3",
+     "spilt": "h4",
+     "tid": 1798487224,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5",
+     "riktig": "Nf3",
+     "spilt": "Nc3",
+     "tid": 1798456473,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4",
+     "riktig": "e5",
+     "spilt": "c6",
+     "tid": 1798395240,
+     "kontroll": "bullet",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5",
+     "riktig": "Nf3",
+     "spilt": "Nc3",
+     "tid": 1797673805,
+     "kontroll": "bullet",
+     "resultat": "tapte"
+    }
+   ]
+  },
+  "Daniel": {
+   "partier": 152,
+   "riktige": 187,
+   "feil": [
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1798361349,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1798318110,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Nd4",
+     "tid": 1798229596,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4",
+     "riktig": "Bc5",
+     "spilt": "Nf6",
+     "tid": 1798228828,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c6",
+     "riktig": "d4",
+     "spilt": "Nf3",
+     "tid": 1798223568,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 Nc6 Nf3 e5",
+     "riktig": "Bc4",
+     "spilt": "Bb5",
+     "tid": 1798223253,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-resten.pgn",
+     "linje": "c4",
+     "riktig": "e6",
+     "spilt": "e5",
+     "tid": 1798222477,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1798208038,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 d5",
+     "riktig": "exd5",
+     "spilt": "Nf3",
+     "tid": 1798108943,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 c4",
+     "riktig": "e6",
+     "spilt": "Nf6",
+     "tid": 1798107940,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c5",
+     "riktig": "c3",
+     "spilt": "Nf3",
+     "tid": 1798105760,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nc3",
+     "riktig": "Nf6",
+     "spilt": "Nc6",
+     "tid": 1798054647,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1798054255,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nc3 Nf6 Bc4 Nc6 Nf3",
+     "riktig": "Nxe4",
+     "spilt": "Bc5",
+     "tid": 1798053689,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 Nc6 Nf3 e5",
+     "riktig": "Bc4",
+     "spilt": "Bb5",
+     "tid": 1798053386,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 e4 dxe4 Nc3",
+     "riktig": "Nf6",
+     "spilt": "f5",
+     "tid": 1798034303,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1798033019,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4",
+     "riktig": "Bc5",
+     "spilt": "Nf6",
+     "tid": 1798029542,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 f4 exf4 Nf3",
+     "riktig": "d6",
+     "spilt": "Bc5",
+     "tid": 1798028899,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1798028412,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1798014485,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c5",
+     "riktig": "c3",
+     "spilt": "Nf3",
+     "tid": 1797959296,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5",
+     "riktig": "Bb4",
+     "spilt": "a6",
+     "tid": 1797959019,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nc3",
+     "riktig": "Nf6",
+     "spilt": "Bc5",
+     "tid": 1797955167,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797954957,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c5",
+     "riktig": "c3",
+     "spilt": "Nf3",
+     "tid": 1797890190,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Nd4",
+     "tid": 1797875178,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 c4",
+     "riktig": "e6",
+     "spilt": "Nf6",
+     "tid": 1797798904,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 Nc6 Nf3 e5",
+     "riktig": "Bc4",
+     "spilt": "Bb5",
+     "tid": 1797797752,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4 Nf6",
+     "riktig": "d3",
+     "spilt": "O-O",
+     "tid": 1797797565,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 c4",
+     "riktig": "e6",
+     "spilt": "Nf6",
+     "tid": 1797797047,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 g6 d4 Bg7",
+     "riktig": "Nc3",
+     "spilt": "Nf3",
+     "tid": 1797796557,
+     "kontroll": "blitz",
+     "resultat": "remis"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 Nc3 Nf6 Nf3",
+     "riktig": "e6",
+     "spilt": "Bg4",
+     "tid": 1797795977,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 Bf4 Nf6 e3",
+     "riktig": "c5",
+     "spilt": "a6",
+     "tid": 1797794973,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 d4",
+     "riktig": "exd4",
+     "spilt": "Nxd4",
+     "tid": 1797793258,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c5",
+     "riktig": "c3",
+     "spilt": "Nf3",
+     "tid": 1797792744,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6",
+     "riktig": "Qf6",
+     "spilt": "bxc6",
+     "tid": 1797792653,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4 Bc5",
+     "riktig": "c3",
+     "spilt": "O-O",
+     "tid": 1797792621,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c5",
+     "riktig": "c3",
+     "spilt": "Nf3",
+     "tid": 1797787236,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3",
+     "riktig": "Nc6",
+     "spilt": "Nf6",
+     "tid": 1797785830,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-resten.pgn",
+     "linje": "Nf3 d5 g3",
+     "riktig": "Nf6",
+     "spilt": "c5",
+     "tid": 1797773428,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797772824,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5",
+     "riktig": "c3",
+     "spilt": "O-O",
+     "tid": 1797771439,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4",
+     "riktig": "Bc5",
+     "spilt": "Nf6",
+     "tid": 1797770985,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c6 d4 d5 e5 Bf5 Nf3 e6",
+     "riktig": "Be2",
+     "spilt": "Bd3",
+     "tid": 1797770659,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 f4",
+     "riktig": "exf4",
+     "spilt": "Nc6",
+     "tid": 1797770197,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3",
+     "riktig": "Nc6",
+     "spilt": "Nf6",
+     "tid": 1797764122,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 Nc6 Nf3 e5",
+     "riktig": "Bc4",
+     "spilt": "Bb5",
+     "tid": 1797763707,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e6 d4 c5",
+     "riktig": "d5",
+     "spilt": "Nf3",
+     "tid": 1797612659,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-resten.pgn",
+     "linje": "c4",
+     "riktig": "e6",
+     "spilt": "e5",
+     "tid": 1797541611,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797540192,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797456765,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nc3 Nf6 Bc4",
+     "riktig": "Nc6",
+     "spilt": "Bc5",
+     "tid": 1797446843,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 c3 Nf6 d4",
+     "riktig": "Nxe4",
+     "spilt": "exd4",
+     "tid": 1797446640,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5 Nf3 d6",
+     "riktig": "d4",
+     "spilt": "Bc4",
+     "tid": 1797446533,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 Nc6 Nf3 e5",
+     "riktig": "Bc4",
+     "spilt": "Bb5",
+     "tid": 1797446075,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3",
+     "riktig": "Nc6",
+     "spilt": "Bc5",
+     "tid": 1797445058,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797368828,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Nd4",
+     "tid": 1797368044,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797367641,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4",
+     "riktig": "Bxb4",
+     "spilt": "Bb6",
+     "tid": 1797366968,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 Nf3",
+     "riktig": "Nf6",
+     "spilt": "Bf5",
+     "tid": 1797366621,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797359586,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797285272,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-resten.pgn",
+     "linje": "f4 d5 Nf3",
+     "riktig": "Nf6",
+     "spilt": "Nc6",
+     "tid": 1797284758,
+     "kontroll": "blitz",
+     "resultat": "remis"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797283048,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Nd4",
+     "tid": 1797282534,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797281944,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3",
+     "riktig": "Nc6",
+     "spilt": "Bc5",
+     "tid": 1797196911,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5",
+     "riktig": "Bb4",
+     "spilt": "Nd4",
+     "tid": 1797182854,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c5",
+     "riktig": "c3",
+     "spilt": "d4",
+     "tid": 1797181789,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Nd4",
+     "tid": 1797181325,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797180926,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 b6 d4 Bb7",
+     "riktig": "Bd3",
+     "spilt": "d5",
+     "tid": 1797180633,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Nd4",
+     "tid": 1797179197,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4",
+     "riktig": "Bc5",
+     "spilt": "Nf6",
+     "tid": 1797178685,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 b6",
+     "riktig": "d4",
+     "spilt": "Nf3",
+     "tid": 1797178286,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797177923,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797175920,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3",
+     "riktig": "Nc6",
+     "spilt": "Nf6",
+     "tid": 1797160152,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 c4",
+     "riktig": "e6",
+     "spilt": "Bf5",
+     "tid": 1797160048,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 d5",
+     "riktig": "exd5",
+     "spilt": "Nf3",
+     "tid": 1797159778,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4",
+     "riktig": "Bc5",
+     "spilt": "Nf6",
+     "tid": 1797159332,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c5",
+     "riktig": "c3",
+     "spilt": "Nf3",
+     "tid": 1797158908,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c6",
+     "riktig": "d4",
+     "spilt": "Nf3",
+     "tid": 1797158710,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797156601,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797073743,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-resten.pgn",
+     "linje": "b3 e5 Bb2 Nc6 e3",
+     "riktig": "Nf6",
+     "spilt": "d5",
+     "tid": 1797073137,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 Nc3 Nf6 Bf4 e6 e3",
+     "riktig": "Bb4",
+     "spilt": "Bd6",
+     "tid": 1797024311,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 d4",
+     "riktig": "exd4",
+     "spilt": "Nf6",
+     "tid": 1797023885,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4 Nf6",
+     "riktig": "d3",
+     "spilt": "O-O",
+     "tid": 1797023550,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e6",
+     "riktig": "d4",
+     "spilt": "Nf3",
+     "tid": 1797023171,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3",
+     "riktig": "Nc6",
+     "spilt": "Nf6",
+     "tid": 1797022817,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797022285,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-resten.pgn",
+     "linje": "c4",
+     "riktig": "e6",
+     "spilt": "e5",
+     "tid": 1797021792,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1797011995,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 Bf4 Nf6 Nf3 c5 e3",
+     "riktig": "Nc6",
+     "spilt": "a6",
+     "tid": 1797010950,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796942418,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Bc4",
+     "riktig": "Nf6",
+     "spilt": "Bc5",
+     "tid": 1796942099,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 c4",
+     "riktig": "e6",
+     "spilt": "Nf6",
+     "tid": 1796935902,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e6",
+     "riktig": "d4",
+     "spilt": "Nf3",
+     "tid": 1796935396,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4",
+     "riktig": "e5",
+     "spilt": "c5",
+     "tid": 1796934578,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796916990,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 f4",
+     "riktig": "exf4",
+     "spilt": "Nc6",
+     "tid": 1796849751,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796848947,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 g6",
+     "riktig": "d4",
+     "spilt": "Nf3",
+     "tid": 1796833244,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Nd4",
+     "tid": 1796832855,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796766858,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796766457,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4",
+     "riktig": "Bc5",
+     "spilt": "Nf6",
+     "tid": 1796743072,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 c4",
+     "riktig": "e6",
+     "spilt": "Nf6",
+     "tid": 1796742760,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796742540,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796742056,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 f4",
+     "riktig": "exf4",
+     "spilt": "Nc6",
+     "tid": 1796741645,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796727454,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796678994,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Nge7",
+     "tid": 1796672570,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4",
+     "riktig": "Bc5",
+     "spilt": "Nf6",
+     "tid": 1796669398,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796630342,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 c4",
+     "riktig": "e6",
+     "spilt": "Nf6",
+     "tid": 1796600214,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796597367,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796570684,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796561345,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796540731,
+     "kontroll": "rapid",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796507097,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4",
+     "riktig": "Bc5",
+     "spilt": "Nf6",
+     "tid": 1796480473,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796480320,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 d4 exd4 Nf3 Nc6 Nxd4",
+     "riktig": "Bc5",
+     "spilt": "Nxd4",
+     "tid": 1796396001,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 c4",
+     "riktig": "e6",
+     "spilt": "Nf6",
+     "tid": 1796395534,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796395255,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796394978,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 Bf4 Nf6 e3",
+     "riktig": "c5",
+     "spilt": "a6",
+     "tid": 1796393203,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5 Nf3 Nf6",
+     "riktig": "Nxe5",
+     "spilt": "Bc4",
+     "tid": 1796330912,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1796231891,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Nf6",
+     "tid": 1796231371,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4",
+     "riktig": "Bc5",
+     "spilt": "Nf6",
+     "tid": 1796160867,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 Nc6 Nf3 e5",
+     "riktig": "Bc4",
+     "spilt": "Bb5",
+     "tid": 1796160310,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c6",
+     "riktig": "d4",
+     "spilt": "Nf3",
+     "tid": 1796159762,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4",
+     "riktig": "e5",
+     "spilt": "c5",
+     "tid": 1796145161,
+     "kontroll": "blitz",
+     "resultat": "remis"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "b3",
+     "tid": 1796144406,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 Nc6 Nf3 e5",
+     "riktig": "Bc4",
+     "spilt": "Bb5",
+     "tid": 1796143719,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 Nc3 Nf6 Nf3",
+     "riktig": "e6",
+     "spilt": "Bg4",
+     "tid": 1796143234,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    }
+   ]
+  }
+ },
+ "forrige": null
+}

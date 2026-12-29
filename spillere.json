@@ -1,5 +1,5 @@
 [
-  { "navn": "Vidar", "bruker": "vidarsko", "taktikk": true },
-  { "navn": "Daniel", "bruker": "xmrdx" },
-  { "navn": "Olav", "bruker": "" }
+  { "navn": "Vidar", "bruker": "vidarsko", "taktikk": true, "apninger": true, "figur": "vidar" },
+  { "navn": "Daniel", "bruker": "xmrdx", "apninger": true, "figur": "daniel" },
+  { "navn": "Olav", "bruker": "", "apninger": true, "figur": "olav" }
 ]

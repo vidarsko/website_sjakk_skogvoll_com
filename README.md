@@ -12,7 +12,7 @@ Nettsida til sjakklubben, på [sjakk.skogvoll.com](https://sjakk.skogvoll.com). 
 { "fil": "italiensk.pgn", "navn": "Italiensk", "farge": "hvit" }
 ```
 
-Hver stilling skal ha ett svar fra oss, også når den nås på flere måter. Motstanderen kan ha så mange varianter som helst. De fleste linjene går bare tre av våre egne trekk inn: bredde først, dybde senere. Linjene artiklene om prinsippene bruker som eksempler, går lenger.
+Hver stilling skal ha ett svar fra oss, også når den nås på flere måter. Motstanderen kan ha så mange varianter som helst. I hovedlinjene øver vi gjerne på seks til åtte egne trekk, til brikkene er ute og kongen er i ly. I andre åpninger holder det ofte med fire eller fem. Følg en felle langt nok til at vi ser hvorfor den virker.
 
 ### Trusler og ideer
 
@@ -26,7 +26,9 @@ Lyspæra viser hva som truer og hva vi prøver på. Det skrives i kommentaren ti
 - `Trussel:`, `Idé:` og `Plan:` kan brukes flere ganger. Skriv de viktigste først, og høyst fire. På mobil er de to første åpne. Ikke fyll på hvis det bare er to gode.
 - Tegningene står rett etter teksten de hører til. Pilene (`%cal`) og feltene (`%csl`) kan tegnes på brettet i Lichess. Rødt er trussel, alle andre farger er vår idé. Lappen legges ved den første.
 - Tekst foran delene er generell, og vises til høyre.
-- `Prinsipp:` står på våre egne trekk og sier hvilket av prinsippene våre trekket følger: `Hold sentrum`, `Få ut brikkene` eller `Kongen i sikkerhet`. Teksten foran sier hvorfor.
+- `Prinsipp:` står på våre egne trekk. Velg det av de fem prinsippene som best forklarer hvorfor vi spiller trekket akkurat nå. Teksten foran skal vise hva vi så på brettet. Flytter vi for eksempel samme brikke to ganger, forklar hva vi får igjen for det.
+- Bruk `Hold sentrum` når vi tar plass eller forsvarer den. Bruk `Utfordre sentrum` når vi går løs på motstanderens sentrum. Mot London angriper vi d4 med c-bonden og følger opp med springeren. Begge trekkene hører til samme plan.
+- De andre prinsippene er `Få ut brikkene`, `Kongen i sikkerhet` og `Ikke gi bort noe`. Når det haster å møte en trussel, forklar trusselen først.
 - `Navn:` er navnet på åpningen, for eksempel `Navn: Spansk.`
 - Bruk norske brikkenavn i teksten, ikke bokstaver. Trekk skrives med engelsk notasjon, som `Nf3`.
 
@@ -34,11 +36,11 @@ Alle åpningene er skrevet slik.
 
 ### Feiltrekk
 
-Når du bommer i treningsmodus, står det hvilket prinsipp trekket bryter med, hva som skjer, og hvorfor det er dårlig for oss. Under står et hint om planen.
+Når du spiller et annet trekk i treningsmodus, får du en forklaring og et hint om planen. Flere trekk kan være gode. Forklar i så fall hva vi får igjen for vårt valg. Hintet skal hjelpe spilleren å se det samme på brettet selv.
 
 - `verktoy/lag_feiltrekk.py` vurderer alle feiltrekk med Stockfish, lager en forklaring etter faste regler og skriver `repertoar/feiltrekk/<åpning>.json`. Kjør det på nytt når en åpning er endret. Det regner bare ut stillinger som er nye eller endret, `--alt` tar alt på nytt. Finner reglene ingen god grunn, sier teksten bare hvor godt trekket er.
 - `verktoy/sjekk_repertoar.py` sjekker at hver stilling har ett svar, prinsipp, hint og feiltrekktekster, at tegningene stemmer med brettet, og at eksemplene i prinsippartiklene følger repertoaret. Med `--motor` sammenlignes trekkene våre også med Stockfish. `FEIL` må rettes, `SE PÅ` må vurderes.
-- De vanligste skrives for hånd i `repertoar/feiltrekk/tekster.json`, og går foran. Hver stilling har `hint` og `trekk`, og hvert trekk er `[prinsipp, tekst]` eller `[prinsipp, tekst, pil, lapp]`. Prinsippet er `S` (hold sentrum), `B` (få ut brikkene), `K` (kongen i sikkerhet) eller `G` (ikke gi bort noe).
+- De vanligste skrives for hånd i `repertoar/feiltrekk/tekster.json`, og går foran. Hver stilling har `hint` og `trekk`, og hvert trekk er `[prinsipp, tekst]` eller `[prinsipp, tekst, pil, lapp]`. Prinsippet er `S` (hold sentrum), `U` (utfordre sentrum), `B` (få ut brikkene), `K` (kongen i sikkerhet) eller `G` (ikke gi bort noe).
 - Skriv to til fire korte setninger. Si hvorfor, ikke bare at trekket er dårlig, og kall det ikke dårligere enn det er. Verken tekst eller hint skal røpe det riktige trekket.
 
 Kapitler som starter i en egen stilling, støttes ikke. Er noe galt i fila, står det i lista over åpninger hva.
@@ -54,6 +56,14 @@ Et eksempel er en `<figure>` med trekkene fram til stillingen. Trekkene blir kna
 ```html
 <figure data-side="b" data-trekk="d4 d5 c4 e6" data-tegn="Rc4d5,Ge6d5"><figcaption>Bonden på e6 støtter den på d5.</figcaption></figure>
 ```
+
+## Åpningsfeil
+
+Under prinsippene står det hvor mange av åpningstrekkene i partiene våre på chess.com som var riktige, med en figur av hver av oss. `verktoy/finn_apningsfeil.py` følger hvert parti til vi spiller noe annet enn repertoaret, og skriver `data/apningsfeil.json`. Trykk på en figur for å gå gjennom partiene til den spilleren, det nyeste først: Du ser hva som ble spilt og hvorfor det ikke er trekket vårt, og skal finne det riktige. En jobb på GitHub gjør det hver natt til mandag, og når repertoaret endres.
+
+- **Etter en samling** nullstiller vi: Actions → Åpningsfeil → Run workflow, og huk av for å nullstille. Feilene ligger da under «Forrige samling» til neste gang.
+- **Bare den som har sagt ja, er med.** I `spillere.json` slår `"apninger": true` på feilene, og `"figur": "vidar"` på figuren, også i ratinggrafen. Motstandere og lenker til partier lagres ikke, bare når partiet sluttet, tidskontroll og resultat. Nettleseren slår opp motstanderen hos chess.com når du åpner partiene. Svarer ikke chess.com, vises alt annet.
+- **Figurene** ligger i `avatarer/` og tegnes av `verktoy/lag_avatarer.py`. De har åtte nivåer, etter hvor mange prosent som er riktig: under 40, og så fra 40, 50, 60, 70, 80, 90 og 98. Med færre enn ti trekk er figuren nøytral.
 
 ## Læremodus og treningsmodus
 

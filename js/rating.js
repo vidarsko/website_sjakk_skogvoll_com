@@ -109,7 +109,8 @@ function tegnGraf(data) {
   const B = boks.clientWidth;
   const H = boks.clientHeight;
   if (!B) return;
-  const kant = { v: 44, h: 64, o: 14, u: 30 };
+  const hoder = vist.some((s) => s.figur);
+  const kant = { v: 44, h: hoder ? 96 : 64, o: 14, u: 30 };
   const svg = el('svg', { viewBox: `0 0 ${B} ${H}`, tabindex: 0, role: 'img' });
   svg.setAttribute('aria-label', `Rating i ${valg.kontroll}. ${vist.map((s) => `${s.navn} ${s.nå}`).join(', ')}. Bruk piltastene for å lese av, eller velg Tabell.`);
   boks.replaceChildren(svg);
@@ -146,12 +147,13 @@ function tegnGraf(data) {
 
   // Navnene ved enden av linjene, skjøvet fra hverandre når de ligger tett.
   const navn = vist.map((s) => ({ s, y: y(s.nå) })).sort((a, b) => a.y - b.y);
-  navn.forEach((n, i) => { n.ty = i ? Math.max(n.y, navn[i - 1].ty + 18) : n.y; });
+  navn.forEach((n, i) => { n.ty = i ? Math.max(n.y, navn[i - 1].ty + (hoder ? 32 : 18)) : n.y; });
   const over = navn.at(-1).ty - (H - kant.u);
   if (over > 0) for (const n of navn) n.ty -= over;
   for (const n of navn) {
     svg.append(el('circle', { cx: x(til), cy: n.y, r: 5, class: 'punkt', fill: n.s.farge }));
-    svg.append(el('text', { x: x(til) + 10, y: n.ty + 5, class: 'navn' }, n.s.navn));
+    if (n.s.figur) svg.append(el('image', { href: `avatarer/${n.s.figur}-hode.png`, x: x(til) + 9, y: n.ty - 17, width: 32, height: 34 }));
+    svg.append(el('text', { x: x(til) + (n.s.figur ? 45 : 10), y: n.ty + 5, class: 'navn' }, n.s.navn));
   }
 
   // Siktet: følger mus, finger og piltaster, og leser av alle spillerne på én gang.
@@ -220,6 +222,7 @@ try {
   const [liste, tall] = await Promise.all([json('spillere.json'), hentTall()]);
   spillere = liste.map((s, i) => ({
     navn: s.navn,
+    figur: s.figur,
     farge: `var(--spiller-${i + 1})`,
     serier: Object.fromEntries(Object.entries(tall[s.bruker] ?? {}).map(([k, v]) => [k, v.map(([d, r]) => [Date.parse(d), r])])),
   })).filter((s) => Object.keys(s.serier).length);

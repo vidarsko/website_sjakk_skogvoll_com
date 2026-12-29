@@ -23,7 +23,8 @@ from lag_feiltrekk import STOCKFISH, nøkkel
 ROT = Path(__file__).resolve().parent.parent
 RASKT, DYPT = 250_000, 4_000_000  # noder. Bare det som ser galt ut, blir sett på en gang til.
 GRENSE = 40  # hundredels bønder dårligere enn det beste før vi sier fra
-PRINSIPPER = {"Hold sentrum", "Få ut brikkene", "Kongen i sikkerhet", "Ikke gi bort noe"}
+PRINSIPPER = {"S": "Hold sentrum", "U": "Utfordre sentrum", "B": "Få ut brikkene",
+              "K": "Kongen i sikkerhet", "G": "Ikke gi bort noe"}
 feil = 0
 
 
@@ -48,7 +49,7 @@ def sjekk_kommentar(sted, node, side):
     if not tekst:
         meld("FEIL", sted, "mangler kommentar")
     prinsipp = re.search(r"Prinsipp: ([^.]+)\.", tekst)
-    if våre and (not prinsipp or prinsipp[1] not in PRINSIPPER):
+    if våre and (not prinsipp or prinsipp[1] not in PRINSIPPER.values()):
         meld("FEIL", sted, "mangler et av prinsippene våre")
     deler = re.split(r"(?=(?:Trussel|Idé|Plan): )", tekst)[1:]
     if not 1 <= len(deler) <= 4:
@@ -115,7 +116,7 @@ def sjekk_feiltekster(navn, stillinger, tekster):
             try:
                 etter = brett.copy()
                 etter.push_san(san)
-                if len(rad) not in (2, 4) or rad[0] not in "SBKG" or (len(rad) == 4 and chess.Move.from_uci(rad[2]) not in etter.legal_moves):
+                if len(rad) not in (2, 4) or rad[0] not in PRINSIPPER or (len(rad) == 4 and chess.Move.from_uci(rad[2]) not in etter.legal_moves):
                     raise ValueError
             except ValueError:
                 meld("FEIL", sted, san, "har feil form, eller trekket eller svaret er ulovlig")

@@ -2,9 +2,11 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261229-200350';
-import { visIdeer, fjernLapper } from './lapper.js?v=20261229-200350';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261229-200350';
+import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261229-214326';
+import { visIdeer, fjernLapper } from './lapper.js?v=20261229-214326';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261229-214326';
+
+const MULIG = { class: 'arrow-mulig' };
 
 let brett = null;
 let rep = null;
@@ -126,10 +128,12 @@ function tegnBrettet() {
   const { hjelp } = node;
   const våre = vårTur() ? node.barn : [];
   const viser = fasit ? våre : [];
+  // Alt motstanderen kan svare, i grått og under de andre pilene.
+  if (fasit && !vårTur()) for (const t of node.barn) brett.addArrow(MULIG, t.fra, t.til);
   if (hjelp && ideer) visIdeer(hjelp, node.fen, $('lærhjelp'), viser[0]);
   for (const t of viser) brett.addArrow(ARROW_TYPE.default, t.fra, t.til);
   settKnapper({
-    fasit: { på: fasit },
+    fasit: { på: fasit, navn: vårTur() ? undefined : 'Motstanderens trekk' },
     ideer: { på: ideer },
     auto: { på: false, låst: 'bare når du øver' },
     lær: { låst: 'du er her nå' },

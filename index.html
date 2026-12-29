@@ -12,18 +12,18 @@
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
-<link rel="stylesheet" href="css/style.css?v=20261229-200350">
-<script src="js/statistikk.js?v=20261229-200350"></script>
-<script type="module" src="js/app.js?v=20261229-200350"></script>
-<script type="module" src="js/figurer.js?v=20261229-200350"></script>
-<script type="module" src="js/rating.js?v=20261229-200350"></script>
-<script type="module" src="js/taktikkliste.js?v=20261229-200350"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229-214326">
+<script src="js/statistikk.js?v=20261229-214326"></script>
+<script type="module" src="js/app.js?v=20261229-214326"></script>
+<script type="module" src="js/figurer.js?v=20261229-214326"></script>
+<script type="module" src="js/rating.js?v=20261229-214326"></script>
+<script type="module" src="js/taktikkliste.js?v=20261229-214326"></script>
 </head>
 <body>
 <header class="bånd plomme">
   <div class="inni topplinje">
     <a class="logo" href="#"><img src="logo.svg" alt="" width="40" height="40">3 svake bønder</a>
-    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#tema"/></svg></button>
+    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#tema"/></svg></button>
   </div>
 </header>
 
@@ -69,9 +69,13 @@
 
 <main id="fase" hidden>
   <div class="inni smal">
-    <a class="tilbake" href="#"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#tilbake"/></svg>Forsida</a>
+    <a class="tilbake" href="#"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#tilbake"/></svg>Forsida</a>
     <h1 id="fasetittel"></h1>
-    <section data-fase="apning"><h2 id="prinsipptittel">Prinsippene</h2><nav id="prinsipper" aria-labelledby="prinsipptittel"></nav><div id="liste"></div></section>
+    <section data-fase="apning"><h2 id="prinsipptittel">Prinsippene</h2><nav id="prinsipper" aria-labelledby="prinsipptittel"></nav>
+      <div id="feildel" hidden><h2>I partiene våre</h2><p id="feilsiden"></p><ul id="feilspillere"></ul></div>
+      <h2 id="åpningstittel">Åpningene</h2>
+      <div id="dybdevalg" class="dybde" hidden><label for="dybde">Dybde</label><div><b aria-hidden="true"></b><input id="dybde" type="range" min="1" step="1"></div><output for="dybde"></output></div>
+      <div id="liste"></div></section>
     <section data-fase="midtspill" hidden>
       <ul id="taktikkliste" class="liste"></ul>
       <ul class="liste kommer"><li class="rad"><div><h3>Strategi</h3><p>Kommer</p></div></li></ul>
@@ -87,7 +91,7 @@
 
 <main id="artikkel" hidden>
   <div class="inni smal">
-    <a id="oppartikkel" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#tilbake"/></svg>Åpningsspill</a>
+    <a id="oppartikkel" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#tilbake"/></svg>Åpningsspill</a>
     <h1 id="artikkeltittel"></h1>
     <article id="artikkeltekst" class="artikkel"></article>
     <a id="nesteartikkel" class="knapp"></a>
@@ -96,16 +100,18 @@
 
 <main id="øving" hidden>
   <div class="inni">
-    <a id="opp" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#tilbake"/></svg>Åpningsspill</a>
-    <div class="topp"><div class="overbrett"><h1 id="tittel"></h1><span id="knapperad" class="verktøy" role="group" aria-label="Visning"><button class="knapp" data-knapp="fasit"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#vis"/></svg></button><button class="knapp" data-knapp="ideer"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#ideer"/></svg></button><button class="knapp" data-knapp="auto"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#auto"/></svg></button><button class="knapp" data-knapp="lær"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#laer"/></svg></button><button class="knapp" data-knapp="lichess"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#ut"/></svg></button></span></div><nav id="veier" class="veier" aria-label="Modus"><span id="øvevalg" class="valg"><a id="frastart" href="#">Fra start</a><a id="tilfeldig" href="#">Tilfeldig</a></span><a id="tilannen" class="knapp" href="#"></a></nav></div>
+    <a id="opp" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#tilbake"/></svg>Åpningsspill</a>
+    <div class="topp"><div class="overbrett"><h1 id="tittel"></h1><span id="knapperad" class="verktøy" role="group" aria-label="Visning"><button class="knapp" data-knapp="fasit"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#vis"/></svg></button><button class="knapp" data-knapp="ideer"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#ideer"/></svg></button><button class="knapp" data-knapp="auto"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#auto"/></svg></button><button class="knapp" data-knapp="lær"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#laer"/></svg></button><button class="knapp" data-knapp="lichess"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#ut"/></svg></button></span></div><div class="overside"><div id="øvedybde" class="dybde" hidden><label for="øvedybdespake">Dybde</label><div><b aria-hidden="true"></b><input id="øvedybdespake" type="range" min="1" step="1"></div><output for="øvedybdespake"></output></div><nav id="veier" class="veier" aria-label="Modus"><span id="øvevalg" class="valg"><a id="frastart" href="#">Fra start</a><a id="tilfeldig" href="#">Tilfeldig</a></span><a id="tilannen" class="knapp" href="#"></a></nav></div></div>
     <div class="spill">
       <div class="brettside"><div id="brett"></div><div id="lapper"></div></div>
-      <div class="handling" id="spillknapper"><svg id="heia" class="heia" viewBox="0 0 300 170" aria-hidden="true"><g transform="translate(62 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(150 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(238 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g></svg><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#neste"/></svg></button></div>
-      <div class="handling" id="lærknapper" hidden><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#tilbake"/></svg></button><button id="ettfram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#neste"/></svg></button></span></div>
+      <div class="handling" id="spillknapper"><svg id="heia" class="heia" viewBox="0 0 300 170" aria-hidden="true"><g transform="translate(62 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(150 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(238 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g></svg><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#neste"/></svg></button></div>
+      <div class="handling" id="lærknapper" hidden><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#tilbake"/></svg></button><button id="ettfram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#neste"/></svg></button></span></div>
       <section id="spillside" class="side">
         <div class="framdrift"><progress id="framdrift" value="0" aria-label="Ferdig"></progress><div id="trinn" class="trinn" aria-hidden="true"></div></div>
+        <div id="parti" class="parti" hidden><h2 id="partispilt"></h2><p><b id="partimot"></b><span id="partinår"></span><span id="partiom"></span><a id="partilenke" target="_blank" rel="noopener" hidden>Se partiet</a></p></div>
         <div class="beskjed" aria-live="polite"><p id="melding"></p><p id="prinsipp" class="prinsipp"></p><p id="forklaring"></p><p id="hint" class="hint"></p><dl id="hjelp" class="hjelp"></dl></div>
-        <div class="skjema"><div class="skjemahode" aria-hidden="true"><span></span><span>Hvit</span><span>Svart</span></div><ol id="trekkliste" aria-label="Trekk"></ol><span class="verktøy"><button id="blaførst" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#forfra"/></svg></button><button id="blatilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#tilbake"/></svg></button><button id="blafram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-200350#neste"/></svg></button></span></div>
+        <div id="feilvalg" class="feilvalg" hidden><div id="feilperiode" class="valg"><a data-periode="nå" href="#">Siden sist</a><a data-periode="forrige" href="#">Forrige samling</a></div><ul id="feilmeny" class="meny" aria-label="Partiene"></ul></div>
+        <div class="skjema"><div class="skjemahode" aria-hidden="true"><span></span><span>Hvit</span><span>Svart</span></div><ol id="trekkliste" aria-label="Trekk"></ol><span class="verktøy"><button id="blaførst" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#forfra"/></svg></button><button id="blatilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#tilbake"/></svg></button><button id="blafram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261229-214326#neste"/></svg></button></span></div>
       </section>
       <section id="lærside" class="side" hidden>
         <div class="skjema"><div class="skjemahode" aria-hidden="true"><span></span><span>Hvit</span><span>Svart</span></div><ol id="sti" aria-label="Trekkene så langt"></ol></div>

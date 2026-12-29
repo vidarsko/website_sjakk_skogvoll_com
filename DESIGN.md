@@ -45,7 +45,11 @@ Fire spørsmål, i denne rekkefølgen:
 - **Brettet** har bokstaver og tall utenfor rutene. Prikker viser hvor en brikke kan gå, slik spillere er vant til.
 - **Trekkene går bortover**, i partiskjemaet med hvit over og svart under, og i valgene videre i læremodus. Plassen nedover er til teksten.
 - **Forsida og prinsippknappene har figurer**: et brett sett skrått ovenfra, med enkle, skyggelagte brikker i hvitt og plomme (`js/figurer.js`). Brikkene har samme form som bonden i logoen. På forsida er hele brettet med, og stillingen er mulig: i åpningen har én bonde på hver side flytta, i midtspillet står alt om hverandre, og i sluttspillet er det to konger og en bonde igjen. På knappene er det et utsnitt med få brikker, og smørgult viser poenget. I listene og artiklene er brettene flate.
-- **Bøndene** er motivet, der de ytterste heller. De brukes i logoen, i favikonet, på forsida og i treningsmodus, der den svakeste faller når du bommer. De er det eneste lekne, og sier aldri noe som ikke også står med ord. Favikonet er tegnet i `favikon.svg`; `favicon.ico` og `apple-touch-icon.png` er laget av den og må lages på nytt når den endres.
+- **Bøndene** er motivet, der de ytterste heller. De brukes i logoen, i favikonet, på forsida og i treningsmodus, der den svakeste faller når du bommer. Sammen med figurene av oss er de det eneste lekne, og de sier aldri noe som ikke også står med ord. Favikonet er tegnet i `favikon.svg`; `favicon.ico` og `apple-touch-icon.png` er laget av den og må lages på nytt når den endres.
+- **Figurene av oss** er bønder med ansikt, fra mørbanka til flosshatt. De viser hvor mange åpningstrekk som var riktige, og tallet står alltid under. Baren går fra rød til grønn. Hodet alene står ved enden av linja i ratinggrafen.
+- **Dybden** er en glidebryter, både over åpningene og i treningsmodus. Dybden følger håndtaket, og til høyre står hvor mange trekk det er å lære.
+- **Alle åpninger** går over hele bredden øverst, så den er framhevet. Under står hvit og svart i hver sin kolonne.
+- **Grå piler** i læremodus er alt motstanderen kan svare. Øyet slår dem av og på, som vårt eget trekk.
 - **Alt vi øver på, har læremodus og treningsmodus.** Læremodus er til å snakke sammen over et brett, så den skal være rolig og oversiktlig og aldri rette på noen.
 
 ## Ikoner

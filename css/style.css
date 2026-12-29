@@ -12,7 +12,7 @@ html[data-theme="dark"] {
   --papir: #1B0F18; --flate: #281822; --linje: #4A3442; --tekst: #F7EDF3; --dempet: #BBA5B4;
   --plomme: #3A1531; --lenke: #F0B4DA; --riktig: #5BD690; --feil: #FF8F85;
   --spiller-1: #5B93E6; --spiller-2: #D9742B; --spiller-3: #1FA294;
-  --rute-lys: #DDCBC4; --rute-mørk: #8E566D; color-scheme: dark;
+  --rute-lys: #DDCBC4; --rute-mørk: #AC7088; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

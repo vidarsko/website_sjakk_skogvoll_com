@@ -25,12 +25,13 @@ Nettstedet har sitt eget utseende. Det følger ikke designsystemene på Vidars a
 - Strek på 2, med runde ender og hjørner. Ingen fyll.
 - **Ett fylt bondehode i hvert ikon**: en sirkel med radius 2,5 og klassen `hode`. Det er kjennetegnet som binder settet sammen.
 - Bare `currentColor`, så ikonet følger teksten i lyst og mørkt.
+- **Fyll og strek står som attributter på hvert `<symbol>` og hvert bondehode**, aldri i en `<style>` i `ikoner.svg`. Safari bruker ikke den stilen når ikonet hentes med `<use>`, og da blir ikonene svarte klumper.
 - Så få streker at det kan leses i 24 px.
 
 Mal for et nytt ikon:
 
 ```svg
-<symbol id="navn" viewBox="0 0 24 24"><circle class="hode" cx="12" cy="6" r="2.5"/><path d="…"/></symbol>
+<symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="navn" viewBox="0 0 24 24"><circle class="hode" fill="currentColor" stroke="none" cx="12" cy="6" r="2.5"/><path d="…"/></symbol>
 ```
 
 Slik brukes det:

@@ -1,0 +1,100 @@
+/* Designet er klubbens eget og er beskrevet i DESIGN.md. Bruk variablene, ikke nye fargekoder. */
+@font-face { font-family: Bricolage; src: url(../font/bricolage.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+:root {
+  --papir: #F4F1F5; --flate: #FFFFFF; --linje: #D9D0DB; --tekst: #2A1224; --dempet: #6C5867;
+  --plomme: #4B1D3F; --på-plomme: #FBF3F8; --smør: #FFD25A; --på-smør: #2A1224;
+  --lenke: #7A2C65; --riktig: #14713F; --feil: #B8261E;
+  --rute-lys: #F2E4DC; --rute-mørk: #AC7088; color-scheme: light;
+}
+html[data-theme="dark"] {
+  --papir: #1B0F18; --flate: #281822; --linje: #4A3442; --tekst: #F7EDF3; --dempet: #BBA5B4;
+  --plomme: #3A1531; --lenke: #F0B4DA; --riktig: #5BD690; --feil: #FF8F85;
+  --rute-lys: #DDCBC4; --rute-mørk: #8E566D; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--papir); color: var(--tekst); font: 400 17px/1.5 Bricolage, system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 34px; line-height: 1.1; font-weight: 750; letter-spacing: -.02em; }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 700; }
+h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
+:focus-visible { outline: 3px solid var(--lenke); outline-offset: 2px; }
+.plomme :focus-visible { outline-color: var(--smør); }
+
+.inni { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.plomme { background: var(--plomme); color: var(--på-plomme); }
+.topplinje { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; font-size: 20px; font-weight: 700; text-decoration: none; }
+.helt { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.helt h1 { font-size: clamp(32px, 5.2vw, 56px); max-width: 13em; padding: 40px 0 56px; }
+.bønder { width: 300px; flex: none; display: block; fill: var(--smør); }
+
+.ikon { width: 24px; height: 24px; flex: none; }
+.ikonknapp { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 4px; background: none; color: inherit; cursor: pointer; }
+.ikonknapp:hover { background: rgba(255,255,255,.14); }
+.knapp { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 48px; min-width: 156px; padding: 0 20px; border: 2px solid var(--tekst); border-radius: 4px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.knapp:hover { background: var(--linje); }
+.primær { background: var(--smør); color: var(--på-smør); border-color: var(--smør); }
+.primær:hover { background: #FFC02E; border-color: #FFC02E; }
+
+#forside .inni h2 { padding-top: 40px; }
+.liste { list-style: none; margin: 16px 0 56px; padding: 0; border-top: 2px solid var(--tekst); }
+.rad { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--linje); }
+.rad > div { flex: 1; min-width: 0; }
+.rad p { color: var(--dempet); }
+.rad p.feil { color: var(--feil); }
+.brikke { width: 40px; height: 52px; flex: none; stroke: #2A1224; stroke-width: 5; stroke-linejoin: round; fill: #fff; }
+.brikke.b { fill: #2A1224; }
+html[data-theme="dark"] .brikke.b { stroke: var(--dempet); }
+
+#øving .inni { padding-bottom: 32px; }
+.tilbake { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; color: var(--lenke); font-weight: 600; text-decoration: none; }
+.tilbake:hover { text-decoration: underline; }
+.topp { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+#teller { color: var(--dempet); white-space: nowrap; }
+progress { appearance: none; display: block; width: 100%; height: 6px; margin: 12px 0 20px; border: 0; background: var(--linje); }
+progress::-webkit-progress-bar { background: var(--linje); }
+progress::-webkit-progress-value { background: var(--lenke); }
+progress::-moz-progress-bar { background: var(--lenke); }
+.spill { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+#brett { width: 100%; max-width: max(300px, calc(100vh - 220px)); justify-self: center; touch-action: manipulation; }
+.side { display: flex; flex-direction: column; gap: 16px; }
+/* Faste høyder, så ingenting flytter seg når teksten skifter. */
+.beskjed { height: 172px; overflow-y: auto; }
+#melding { font-size: 24px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+#melding.riktig { color: var(--riktig); }
+#melding.feil { color: var(--feil); }
+.handling { height: 48px; }
+.handling .knapp { width: 100%; }
+/* Trekklista er linjert som et partiskjema. */
+#trekkliste { list-style: none; margin: 0; padding: 0; height: 224px; overflow-y: auto; font-variant-numeric: tabular-nums; background: repeating-linear-gradient(transparent 0 31px, var(--linje) 31px 32px) local; }
+#trekkliste li { display: grid; grid-template-columns: 40px 1fr 1fr; height: 32px; line-height: 32px; }
+#trekkliste li span:first-child { color: var(--dempet); }
+
+.cm-chessboard.default .board .square.white { fill: var(--rute-lys); }
+.cm-chessboard.default .board .square.black { fill: var(--rute-mørk); }
+.cm-chessboard.default .coordinates .coordinate.black, .cm-chessboard.default .coordinates .coordinate.white { fill: #2A1224; }
+.cm-chessboard .markers .marker.marker-square { fill: var(--smør); opacity: .6; }
+.cm-chessboard .arrow-success .arrow-head { fill: #4B1D3F; }
+.cm-chessboard .arrow-success .arrow-line { stroke: #4B1D3F; }
+
+@media (max-width: 760px) {
+  .inni { padding: 0 16px; }
+  h1 { font-size: 26px; }
+  .helt { display: block; }
+  .helt h1 { padding: 20px 0 24px; }
+  .bønder { width: 210px; margin-left: auto; }
+  .rad { flex-wrap: wrap; }
+  .rad .knapp { width: 100%; }
+  .tilbake { min-height: 44px; }
+  progress { margin: 8px 0 12px; }
+  .spill { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .side { gap: 8px; }
+  .beskjed { height: 112px; }
+  #melding { font-size: 20px; margin-bottom: 4px; }
+  #trekkliste { height: 96px; }
+}
+
+/* Tastaturmarkøren på brettet vises bare når brettet faktisk styres med tastatur. */
+#brett svg:focus:not(:focus-visible) { outline: none; }
+#brett svg:not(:focus-visible) .keyboard-focus-indicator { display: none; }

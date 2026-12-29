@@ -1,0 +1,8 @@
+[Event "Caro-Kann"]
+
+1. e4 c6 { Forbereder d5, så bonden kan slå tilbake med c-bonden. } 2. d4
+( 2. Nc3 d5 3. Nf3 { Tospringervarianten. } Bg4 { Løperen ut før e6 stenger den inne. } 4. h3 Bxf3 5. Qxf3 e6 { Solid. De hvite feltene er dekket av bøndene. } )
+2... d5 { Utfordrer e4 med en gang. } 3. exd5 { Avbyttevarianten. }
+( 3. e5 { Framstøtsvarianten. } Bf5 { Løperen ut før e6. } 4. Nf3 e6 5. Be2 c5 { Angriper bondekjeden ved rota. } )
+( 3. Nc3 dxe4 4. Nxe4 Bf5 { Utvikler med angrep på springeren. } 5. Ng3 Bg6 6. h4 h6 { Gir løperen et felt på h7. } 7. Nf3 Nd7 { Hindrer Ne5. } )
+3... cxd5 4. Bd3 { Hindrer Bf5. } Nc6 { Utvikler og angriper d4. } 5. c3 Nf6 6. Bf4 Bg4 { Løperen ut før e6. } 7. Qb3 Qd7 { Dekker b7. Planen videre er minoritetsangrep: b-bonden fram mot c3. } *

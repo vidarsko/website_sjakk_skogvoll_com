@@ -1,0 +1,11 @@
+[Event "Italiensk"]
+
+1. e4 { Tar plass i sentrum og åpner for løperen og dronninga. } e5
+2. Nf3 { Utvikler og angriper bonden på e5. } Nc6
+( 2... d6 { Philidors forsvar. } 3. d4 { Slår opp sentrum mens svart står trangt. } exd4 4. Nxd4 Nf6 5. Nc3 { Dekker e4. } )
+3. Bc4 { Sikter mot f7, det svakeste punktet i svarts stilling. } Bc5
+( 3... Nf6 { To springere. } 4. d3 { Dekker e4 rolig, uten å gå inn i de skarpe variantene. } Be7 5. O-O O-O 6. Re1 { Støtter e4. } )
+4. c3 { Forbereder d4, og gir løperen et felt på c2. } Nf6
+5. d3 { Dekker e4. Bonden kan gå til d4 senere. } d6
+6. O-O { Kongen i sikkerhet før noe åpner seg. } O-O
+7. Re1 { Støtter e4, og gjør f1 ledig for springeren fra b1. } *

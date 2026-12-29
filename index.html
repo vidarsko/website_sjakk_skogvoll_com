@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 svake bønder</title>
+<meta name="description" content="Sjakklubben 3 svake bønder øver på åpninger.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
+<link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
+<link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="bånd plomme">
+  <div class="inni topplinje">
+    <a class="logo" href="#"><img src="logo.svg" alt="" width="40" height="40">3 svake bønder</a>
+    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" title="Bytt mellom lyst og mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tema"/></svg></button>
+  </div>
+</header>
+
+<main id="forside">
+  <section class="bånd plomme">
+    <div class="inni helt">
+      <h1>Sjakklubben der bøndene er svake og åpningene sitter</h1>
+      <svg class="bønder" viewBox="0 0 300 170" aria-hidden="true">
+        <defs><g id="bonde"><circle cy="-106" r="23"/><path d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7z"/></g></defs>
+        <use href="#bonde" transform="translate(62 164) rotate(-8)"/>
+        <use href="#bonde" transform="translate(148 164)"/>
+        <use href="#bonde" transform="translate(228 160) rotate(19)"/>
+      </svg>
+    </div>
+  </section>
+  <section class="bånd">
+    <div class="inni">
+      <h2>Øv på en åpning</h2>
+      <ul id="liste" class="liste"></ul>
+    </div>
+  </section>
+</main>
+
+<main id="øving" hidden>
+  <div class="inni">
+    <a class="tilbake" href="#"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#tilbake"/></svg>Alle åpninger</a>
+    <div class="topp"><h1 id="tittel"></h1><span id="teller"></span></div>
+    <progress id="framdrift" aria-label="Linjer ferdig"></progress>
+    <div class="spill">
+      <div id="brett"></div>
+      <section class="side">
+        <div class="beskjed" aria-live="polite"><p id="melding"></p><p id="forklaring"></p></div>
+        <div class="handling"><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg#neste"/></svg></button></div>
+        <ol id="trekkliste" aria-label="Trekk"></ol>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

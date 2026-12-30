@@ -127,6 +127,9 @@ def sjekk_feiltekster(navn, stillinger, tekster):
 def valgenes_stillinger():
     """Trekkene læremodus kan åpne for hvert valg i lista: {id: {"e4 e5", ...}}. Samme regel som i js/valg.js."""
     valgene = json.loads((ROT / "repertoar" / "valg.json").read_text(encoding="utf-8"))
+    for v in valgene:
+        if not v.get("hvorfor"):
+            meld("FEIL", "valg.json:", v["id"], "sier ikke hvorfor merket er som det er")
     ut = {v["id"]: set() for v in valgene}
     for r in json.loads((ROT / "repertoar" / "index.json").read_text(encoding="utf-8")):
         mulige = [(b, v["id"]) for v in valgene if v["farge"] == r["farge"] for b in v["trekk"]]

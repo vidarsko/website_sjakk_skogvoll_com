@@ -1,7 +1,7 @@
 // Valgene i lista over åpninger: ett navn og ett merke for hver. repertoar/valg.json sier hvilke trekk som
 // fører til hvert valg. Den lengste begynnelsen som passer, vinner, og en tom begynnelse tar resten. Linjene
 // ligger fortsatt i PGN-filene, så framgangen er den samme uansett hvor du øver på et trekk.
-import { trekknapp } from './stillingsvindu.js?v=20261230-111307';
+import { trekknapp } from './stillingsvindu.js?v=20261230-112224';
 
 let valgene = [];
 const eneste = new Map(); // trekkene så langt → valget, eller null når flere valg er mulige
@@ -53,10 +53,16 @@ export function lagValg(linjer, trær) {
   return valgene.map((v) => ({ ...v, rot: beskjær(trær[v.side], v), linjer: linjer.filter((l) => valgFor(l) === v) })).filter((v) => v.rot && v.linjer.length);
 }
 
+// Hold over merket for å se hvorfor det er akkurat den tegningen.
 export function merke(valg, størrelse) {
   const bilde = document.createElement('img');
-  Object.assign(bilde, { src: `merker/${valg.merke}.svg`, alt: '', width: størrelse, height: størrelse, className: 'merke' });
-  return bilde;
+  // De små merkene følger med trekkene. Der er navnet nok for en skjermleser.
+  Object.assign(bilde, { src: `merker/${valg.merke}.svg`, alt: størrelse < 56 ? '' : valg.hvorfor, width: størrelse, height: størrelse });
+  const ramme = document.createElement('span');
+  ramme.className = 'merke';
+  ramme.dataset.tips = valg.hvorfor;
+  ramme.append(bilde);
+  return ramme;
 }
 
 // Trekkene som kjennetegner valget, som knapper som viser stillingen. I «vis» står hvert trekk i krøllparentes

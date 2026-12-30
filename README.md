@@ -19,11 +19,12 @@ Hver stilling skal ha ett svar fra oss, også når den nås på flere måter. Mo
 Lista på sida viser ikke filene, men åpningene slik vi kjenner dem igjen. De står i `repertoar/valg.json`, de vi møter oftest først:
 
 ```json
-{ "id": "siciliansk", "farge": "hvit", "navn": "Siciliansk", "merke": "vulkan", "trekk": ["e4 c5"] }
+{ "id": "siciliansk", "farge": "hvit", "navn": "Siciliansk", "merke": "vulkan", "hvorfor": "En vulkan, for Etna ligger på Sicilia.", "trekk": ["e4 c5"] }
 ```
 
 - `trekk` er begynnelsene som hører til valget. Den lengste som passer, vinner. En tom begynnelse (`""`) tar alt som er til overs.
 - `merke` er en tegning i `merker/`: flagg når åpningen er oppkalt etter et land, ellers en ting som er lett å huske.
+- `hvorfor` sier hvorfor merket er som det er. Det vises når du holder over merket, så skriv hva tegningen er og hva den har med åpningen å gjøre.
 - `vis` er teksten under navnet, når trekkene selv ikke sier nok. Skriv hvert trekk i krøllparentes med hele veien dit, som `{e4 d6}`. Da vises `d6`, og stillingen kommer fram når du holder over.
 - En åpning får sitt eget valg når vi møter den i minst omtrent 3 % av partiene. Færre valg er lettere å huske.
 - Framgangen følger stillingen, ikke valget. Den går ikke tapt om du flytter på dem. Felles trekk, som 1. e4, telles i flere valg.

@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2026-12-30: Hold over merket til en åpning for å se hvorfor det er akkurat den tegningen, for eksempel hvorfor Caro-Kann er en kaffekanne.
 - 2026-12-30: Åpningsrepertoaret har fått med vanlige feil av motstanderen, valgt fra partier på Lichess og chess.com og kontrollert med Stockfish. Rundt 220 nye stillinger viser hvordan vi svarer, og hva feilen svekker. I læremodus står feilene med `?` foran, også de som var der fra før. `sjekk_repertoar.py` passer på at våre egne trekk aldri er merket.
 - 2026-12-30: Alle sluttspillguidene begynner med utgangspunktet: en kort beskrivelse, så brettet, og så målet med sitt brett. Hold over ord som «en løper mer», eller trykk på dem, for å få ring rundt brikken på brettet.
 - 2026-12-30: Metaforene i 37 sluttspillguider er tegnet som bilder på brettet, for eksempel målebånd rundt kvadratet, miner, murer, lenker, gafler og grillspidd. Hold over uttrykket, eller trykk på det, for å se bildet.

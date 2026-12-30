@@ -2,9 +2,27 @@
  "fra": "2026-12-01T00:00:00+01:00",
  "spillere": {
   "Vidar": {
-   "partier": 13,
-   "riktige": 14,
+   "partier": 17,
+   "riktige": 25,
    "feil": [
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nc3 Nf6 Bc4",
+     "riktig": "Nc6",
+     "spilt": "Bc5",
+     "tid": 1798585975,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3",
+     "riktig": "Nc6",
+     "spilt": "d5",
+     "tid": 1798582036,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
     {
      "fil": "italiensk.pgn",
      "linje": "e4 e5 Nf3 Nc6 Bc4 Bc5",
@@ -116,9 +134,18 @@
    ]
   },
   "Daniel": {
-   "partier": 152,
-   "riktige": 187,
+   "partier": 153,
+   "riktige": 190,
    "feil": [
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4",
+     "riktig": "Nf6",
+     "spilt": "b5",
+     "tid": 1798583575,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
     {
      "fil": "italiensk.pgn",
      "linje": "",

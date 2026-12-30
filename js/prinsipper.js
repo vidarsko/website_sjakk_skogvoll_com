@@ -3,9 +3,9 @@
 // i data-fen. data-tegn er piler og ringer, og data-side="b" snur brettet. En plan har veien fram til stillingen i
 // data-fra og planen i data-trekk. Den viser målet først, og trekkene under går fra stillingen og dit.
 import { Chess } from '../vendor/chess.js';
-import { $ } from './brett.js?v=20261230-122715';
-import { tegnBrett } from './figurer.js?v=20261230-122715';
-import { figurbrett } from './minibrett.js?v=20261230-122715';
+import { $ } from './brett.js?v=20261230-123141';
+import { tegnBrett } from './figurer.js?v=20261230-123141';
+import { figurbrett } from './minibrett.js?v=20261230-123141';
 
 export const PRINSIPPER = { sentrum: 'Hold sentrum', brikkene: 'Få ut brikkene', kongen: 'Kongen i sikkerhet', gratis: 'Ikke gi bort noe', utfordre: 'Utfordre sentrum' };
 

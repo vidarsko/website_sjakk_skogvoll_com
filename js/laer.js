@@ -2,10 +2,10 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261230-122715';
-import { visIdeer, fjernLapper } from './lapper.js?v=20261230-122715';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-122715';
-import { kjent, avgjort, merke, skjemamerke } from './valg.js?v=20261230-122715';
+import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261230-123141';
+import { visIdeer, fjernLapper } from './lapper.js?v=20261230-123141';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-123141';
+import { kjent, avgjort, merke, skjemamerke } from './valg.js?v=20261230-123141';
 
 const MULIG = { class: 'arrow-mulig' };
 

@@ -1,17 +1,17 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-122715';
-import * as framgang from './framgang.js?v=20261230-122715';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-122715';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-122715';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-122715';
-import { minibrett } from './minibrett.js?v=20261230-122715';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-122715';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-122715';
-import { åpneLære, lukkLære } from './laer.js?v=20261230-122715';
-import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-122715';
-import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-122715';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-123141';
+import * as framgang from './framgang.js?v=20261230-123141';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-123141';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-123141';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-123141';
+import { minibrett } from './minibrett.js?v=20261230-123141';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-123141';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-123141';
+import { åpneLære, lukkLære } from './laer.js?v=20261230-123141';
+import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-123141';
+import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-123141';
 
 const PER_ØKT = 10;
 const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
@@ -256,6 +256,8 @@ async function tegnStilling(ny = false) {
   økt.klar = false;
   økt.ser = null;
   økt.avspilling = null;
+  økt.venter = false;
+  økt.ønsket = null;
   $('trekkliste').replaceChildren();
   $('neste').hidden = true;
   ryddBrettet();
@@ -278,12 +280,13 @@ async function tegnStilling(ny = false) {
 }
 
 // Viser hvordan stillingen har oppstått, trekk for trekk. økt.i står der økta er hele tida, så du kan gå til
-// læremodus eller Lichess imens. Et trykk på brettet eller en piltast hopper til stillingen.
+// læremodus eller Lichess imens. Et trykk på brettet eller pil høyre hopper til stillingen, og blar du tilbake,
+// stopper den der. avspilling.n er hvor mange trekk som er vist.
 // Svarer false når du har gått videre til noe annet før den er ferdig.
 async function spillAv() {
   const denne = økt;
   const { linje, i } = økt;
-  const avspilling = økt.avspilling = { hopp: false };
+  const avspilling = økt.avspilling = { hopp: false, n: 0 };
   const gyldig = () => økt === denne && økt.avspilling === avspilling;
   brett.setPosition(START, false);
   si('Slik oppsto stillingen.', '');
@@ -295,6 +298,8 @@ async function spillAv() {
     noter(linje[n]);
     merkTrekk(linje[n]);
     visLinje(n + 1);
+    avspilling.n = n + 1;
+    tegnBla();
     await brett.setPosition(linje[n].fen, !avspilling.hopp);
     if (!avspilling.hopp) await vent(AVSPILLING.mellom);
   }
@@ -304,6 +309,20 @@ async function spillAv() {
 }
 const hoppOver = () => { if (økt?.avspilling) økt.avspilling.hopp = true; };
 $('brett').addEventListener('pointerdown', hoppOver);
+
+// Blar du tilbake før det er din tur, gjøres resten av trekkene ferdig uten å vises, også motstanderens siste.
+// Da er økta klar til svar, og brettet viser trekket du ba om.
+function stopp(til) {
+  const { linje, i, avspilling } = økt;
+  økt.avspilling = null;
+  økt.venter = false;
+  if (avspilling) linje.slice(avspilling.n, i).forEach(noter);
+  for (; !vårTur(); økt.i += 1) noter(linje[økt.i]);
+  økt.klar = true;
+  spør();
+  bla(til);
+}
+
 
 function visFramdrift() {
   $('framdrift').max = økt.antall;
@@ -354,9 +373,11 @@ async function videre() {
   const gyldig = () => økt === denne && økt.linje === linje && økt.i === i;
   if (linje[i].tur !== linje.rep.side) {
     økt.klar = false;
+    økt.venter = true; // motstanderen skal trekke, men du kan bla så lenge
     tegnBla();
     await vent(400);
     if (!gyldig()) return;
+    økt.venter = false;
     await spill(linje[i]);
     if (økt !== denne || økt.linje !== linje) return;
     spør();
@@ -365,6 +386,9 @@ async function videre() {
   taImotTrekk();
   økt.klar = true;
   tegnBla();
+  const { ønsket } = økt;
+  økt.ønsket = null;
+  if (ønsket !== null) bla(ønsket);
 }
 
 function taImotTrekk() {
@@ -455,7 +479,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-122715#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-123141#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
@@ -467,6 +491,7 @@ function fortsett() {
   økt.gjort = null;
   nyttTrekk();
   $('neste').hidden = true;
+  økt.ønsket = null;
   ryddBrettet();
   if (!økt.linje[økt.i]) return nyLinje();
   spør();
@@ -533,8 +558,10 @@ function giOpp() {
 // økt.ser er hvor mange trekk som vises når du har bladd tilbake, og null når brettet står der du er. Å bla
 // er ikke hjelp, for det viser bare trekk som er spilt. Det er det når trusler og ideer er på. økt.klar er sann når ingen brikker er på vei.
 function bla(til) {
-  hoppOver();
-  if (!økt?.klar) return;
+  if (!økt) return;
+  if (økt.avspilling && til >= økt.avspilling.n) return hoppOver();
+  if (økt.avspilling || økt.venter) return stopp(til);
+  if (!økt.klar) { if (!økt.gjort) økt.ønsket = til; return; } // brikka er på vei, så vi blar når den er framme
   const { linje, i } = økt;
   til = Math.max(0, Math.min(til, i));
   if (til === (økt.ser ?? i)) return;
@@ -570,19 +597,37 @@ function tilNå() {
   taImotTrekk();
 }
 
+// Hvor mange trekk brettet viser nå.
+const viser = () => økt.avspilling?.n ?? økt.ser ?? økt.i;
+
 function tegnBla() {
-  const ser = økt.ser ?? økt.i;
+  const ser = viser();
+  const kan = økt.klar || økt.avspilling || økt.venter;
   const celler = $('trekkliste').querySelectorAll('button');
   celler.forEach((k, n) => { if (n === ser - 1) k.setAttribute('aria-current', 'step'); else k.removeAttribute('aria-current'); });
-  if (økt.ser !== null) celler[Math.max(ser - 1, 0)]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  $('blaførst').disabled = $('blatilbake').disabled = !økt.klar || !ser;
-  $('blafram').disabled = !økt.klar || ser === økt.i;
+  // Bare partiskjemaet ruller, ikke sida, så brettet står i ro på mobil.
+  const kolonne = økt.ser !== null && celler[Math.max(ser - 1, 0)]?.parentElement;
+  if (kolonne) {
+    const liste = $('trekkliste'), a = kolonne.getBoundingClientRect(), b = liste.getBoundingClientRect();
+    liste.scrollLeft += Math.min(0, a.left - b.left) + Math.max(0, a.right - b.right);
+  }
+  $('blaførst').disabled = $('blatilbake').disabled = !kan || !ser;
+  $('blafram').disabled = !kan || ser === økt.i;
 }
 
 $('blaførst').onclick = () => bla(0);
-$('blatilbake').onclick = () => bla((økt.ser ?? økt.i) - 1);
-$('blafram').onclick = () => bla((økt.ser ?? økt.i) + 1);
-piltaster(() => økt, () => bla((økt.ser ?? økt.i) - 1), () => bla((økt.ser ?? økt.i) + 1));
+$('blatilbake').onclick = () => bla(viser() - 1);
+$('blafram').onclick = () => bla(viser() + 1);
+piltaster(() => økt, () => bla(viser() - 1), () => bla(viser() + 1));
+
+// På smale skjermer står knappene rett under brettet, på linje med spørsmålet, så du slipper å rulle ned til dem.
+const smal = matchMedia('(max-width: 760px)');
+const blaknapper = $('blaførst').parentElement;
+const skjema = blaknapper.parentElement;
+blaknapper.id = 'blaknapper';
+const plasserBla = () => (smal.matches ? $('spillside').querySelector('.beskjed').before(blaknapper) : skjema.append(blaknapper));
+smal.addEventListener('change', plasserBla);
+plasserBla();
 
 // Ser du på stillingen et annet sted før du har svart, teller ikke svaret som husket.
 function forlat() {

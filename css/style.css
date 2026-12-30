@@ -167,6 +167,7 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 .sluttspill-guider a { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; color: var(--lenke); text-underline-offset: 3px; }
 .sluttspill-kode { flex: none; font-variant-numeric: tabular-nums; }
 .sluttspill-hake { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--dempet); cursor: pointer; }
+.sluttspill-hake.knapp { display: inline-flex; align-items: center; gap: 8px; width: auto; padding: 0 16px 0 12px; border: 1px solid var(--kant); color: inherit; }
 .sluttspill-hake svg { width: 20px; height: 20px; opacity: .6; }
 .sluttspill-hake circle, .sluttspill-hake path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .sluttspill-hake:hover svg, .sluttspill-hake:focus-visible svg, .sluttspill-hake[aria-pressed="true"] svg { opacity: 1; }

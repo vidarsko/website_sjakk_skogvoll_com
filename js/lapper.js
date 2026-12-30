@@ -1,6 +1,6 @@
 // Lappene på brettet: korte tekster ved pilene, så ingen må lete etter forklaringen et annet sted.
 // Utdypingen står i lista ved siden av. Et trykk lukker en lapp til en prikk, og et nytt trykk åpner den.
-import { $, hentBrett } from './brett.js?v=20261230-095459';
+import { $, hentBrett } from './brett.js?v=20261230-102253';
 
 const PIL = { trussel: { class: 'arrow-trussel' }, idé: { class: 'arrow-idé' }, prøvd: { class: 'arrow-prøvd' } };
 const RING = { trussel: { class: 'marker-trussel', slice: 'markerCircle' }, idé: { class: 'marker-idé', slice: 'markerCircle' } };

@@ -152,7 +152,9 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 .sluttspill-mestring::-moz-progress-bar { border-radius: 2px; background: var(--riktig); }
 .sluttspill-figur { width: clamp(44px, 14vw, 72px); }
 .sluttspill-brikker { display: flex; align-items: center; }
-.sluttspill-brikker > span { display: flex; align-items: center; }
+.sluttspill-brikker > span { display: flex; align-items: center; min-width: 0; }
+.sluttspill-brikker > .sluttspill-gruppekode, .sluttspill-mot { flex: none; }
+.sluttspill-brikker svg { min-width: 0; }
 .sluttspill-brikker svg, .sluttspill-mot { width: clamp(32px, 9vw, 42px); height: clamp(32px, 9vw, 42px); }
 .sluttspill-mot { display: grid; place-items: center; }
 .sluttspill-gruppekode { margin-right: 6px; font-size: 16px; }

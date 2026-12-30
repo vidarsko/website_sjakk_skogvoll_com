@@ -2,9 +2,9 @@
 // Artiklene ligger i prinsipper/. En <figure> har trekkene fram til stillingen i data-trekk, eller en stilling
 // i data-fen. data-tegn er piler og ringer, og data-side="b" snur brettet.
 import { Chess } from '../vendor/chess.js';
-import { $ } from './brett.js?v=20261230-095459';
-import { tegnBrett } from './figurer.js?v=20261230-095459';
-import { figurbrett } from './minibrett.js?v=20261230-095459';
+import { $ } from './brett.js?v=20261230-102253';
+import { tegnBrett } from './figurer.js?v=20261230-102253';
+import { figurbrett } from './minibrett.js?v=20261230-102253';
 
 export const PRINSIPPER = { sentrum: 'Hold sentrum', brikkene: 'Få ut brikkene', kongen: 'Kongen i sikkerhet', gratis: 'Ikke gi bort noe', utfordre: 'Utfordre sentrum' };
 

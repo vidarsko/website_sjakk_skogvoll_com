@@ -6,13 +6,29 @@ Nettsida til sjakklubben, på [sjakk.skogvoll.com](https://sjakk.skogvoll.com). 
 
 1. Lag åpningen som en studie på Lichess, med varianter og kommentarer. Kommentaren til et trekk vises når trekket er spilt.
 2. Eksporter studien som PGN, og legg fila i `repertoar/`.
-3. Legg til en linje i `repertoar/index.json`. `farge` er den du spiller: `hvit` eller `svart`. Lista viser stillingen etter tre trekk fra hver side. Skal den vise en tidligere stilling, setter du `kjennetegn` til antall trekk.
+3. Legg til en linje i `repertoar/index.json`. `farge` er den du spiller: `hvit` eller `svart`. Vil du at den skal være et eget valg i lista, legger du den til i `repertoar/valg.json` også (se under). Ellers havner den under «Sjeldne».
 
 ```json
 { "fil": "italiensk.pgn", "navn": "Italiensk", "farge": "hvit" }
 ```
 
 Hver stilling skal ha ett svar fra oss, også når den nås på flere måter. Motstanderen kan ha så mange varianter som helst. I hovedlinjene øver vi gjerne på seks til åtte egne trekk, til brikkene er ute og kongen er i ly. I andre åpninger holder det ofte med fire eller fem. Følg en felle langt nok til at vi ser hvorfor den virker.
+
+### Valgene i lista
+
+Lista på sida viser ikke filene, men åpningene slik vi kjenner dem igjen. De står i `repertoar/valg.json`, de vi møter oftest først:
+
+```json
+{ "id": "siciliansk", "farge": "hvit", "navn": "Siciliansk", "merke": "vulkan", "trekk": ["e4 c5"] }
+```
+
+- `trekk` er begynnelsene som hører til valget. Den lengste som passer, vinner. En tom begynnelse (`""`) tar alt som er til overs.
+- `merke` er en tegning i `merker/`: flagg når åpningen er oppkalt etter et land, ellers en ting som er lett å huske.
+- `vis` er teksten under navnet, når trekkene selv ikke sier nok. Skriv hvert trekk i krøllparentes med hele veien dit, som `{e4 d6}`. Da vises `d6`, og stillingen kommer fram når du holder over.
+- En åpning får sitt eget valg når vi møter den i minst omtrent 3 % av partiene. Færre valg er lettere å huske.
+- Framgangen følger stillingen, ikke valget. Den går ikke tapt om du flytter på dem. Felles trekk, som 1. e4, telles i flere valg.
+
+Navnet i lista åpner en artikkel om åpningen, `apninger/<id>.html`. Den er bygd som artiklene om prinsippene: hva vi vil, planen vår, hva vi må passe på, og brett med linjer fra repertoaret. Et nytt valg må ha en artikkel. `sjekk_repertoar.py` sier fra om den mangler, om et brett viser trekk vi ikke spiller, og om en lenke til læremodus ikke virker.
 
 ### Trusler og ideer
 
@@ -39,7 +55,7 @@ Alle åpningene er skrevet slik.
 Når du spiller et annet trekk i treningsmodus, får du en forklaring og et hint om planen. Flere trekk kan være gode. Forklar i så fall hva vi får igjen for vårt valg. Hintet skal hjelpe spilleren å se det samme på brettet selv.
 
 - `verktoy/lag_feiltrekk.py` vurderer alle feiltrekk med Stockfish, lager en forklaring etter faste regler og skriver `repertoar/feiltrekk/<åpning>.json`. Kjør det på nytt når en åpning er endret. Det regner bare ut stillinger som er nye eller endret, `--alt` tar alt på nytt. Finner reglene ingen god grunn, sier teksten bare hvor godt trekket er.
-- `verktoy/sjekk_repertoar.py` sjekker at hver stilling har ett svar, prinsipp, hint og feiltrekktekster, at tegningene stemmer med brettet, og at eksemplene i prinsippartiklene følger repertoaret. Med `--motor` sammenlignes trekkene våre også med Stockfish. `FEIL` må rettes, `SE PÅ` må vurderes.
+- `verktoy/sjekk_repertoar.py` sjekker at hver stilling har ett svar, prinsipp, hint og feiltrekktekster, at tegningene stemmer med brettet, og at eksemplene i artiklene om prinsippene og åpningene følger repertoaret. Med `--motor` sammenlignes trekkene våre også med Stockfish. `FEIL` må rettes, `SE PÅ` må vurderes.
 - De vanligste skrives for hånd i `repertoar/feiltrekk/tekster.json`, og går foran. Hver stilling har `hint` og `trekk`, og hvert trekk er `[prinsipp, tekst]` eller `[prinsipp, tekst, pil, lapp]`. Prinsippet er `S` (hold sentrum), `U` (utfordre sentrum), `B` (få ut brikkene), `K` (kongen i sikkerhet) eller `G` (ikke gi bort noe).
 - Skriv to til fire korte setninger. Si hvorfor, ikke bare at trekket er dårlig, og kall det ikke dårligere enn det er. Verken tekst eller hint skal røpe det riktige trekket.
 

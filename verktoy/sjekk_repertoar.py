@@ -122,9 +122,36 @@ def sjekk_feiltekster(navn, stillinger, tekster):
                 meld("FEIL", sted, san, "har feil form, eller trekket eller svaret er ulovlig")
 
 
+def valgenes_stillinger():
+    """Trekkene læremodus kan åpne for hvert valg i lista: {id: {"e4 e5", ...}}. Samme regel som i js/valg.js."""
+    valgene = json.loads((ROT / "repertoar" / "valg.json").read_text(encoding="utf-8"))
+    ut = {v["id"]: set() for v in valgene}
+    for r in json.loads((ROT / "repertoar" / "index.json").read_text(encoding="utf-8")):
+        mulige = [(b, v["id"]) for v in valgene if v["farge"] == r["farge"] for b in v["trekk"]]
+        with open(ROT / "repertoar" / r["fil"], encoding="utf-8") as f:
+            while parti := chess.pgn.read_game(f):
+                stabel = [(parti, "")]
+                while stabel:
+                    node, trekk = stabel.pop()
+                    stabel += [(v, f"{trekk} {v.san()}".strip()) for v in node.variations]
+                    if not node.variations:
+                        id_ = max((m for m in mulige if f"{trekk} ".startswith(f"{m[0]} ".lstrip())), key=lambda m: len(m[0]))[1]
+                        san = trekk.split()
+                        ut[id_] |= {" ".join(san[:n]) for n in range(len(san) + 1)}
+    return ut
+
+
 def sjekk_artikler(bøker):
-    for fil in sorted((ROT / "prinsipper").glob("*.html")):
-        for figur in re.findall(r"<figure([^>]*)>", fil.read_text(encoding="utf-8")):
+    valg = valgenes_stillinger()
+    for id_ in valg:
+        if not (ROT / "apninger" / f"{id_}.html").exists():
+            meld("FEIL", f"apninger/{id_}.html mangler")
+    for fil in [f for mappe in ("prinsipper", "apninger") for f in sorted((ROT / mappe).glob("*.html"))]:
+        tekst, sted = fil.read_text(encoding="utf-8"), f"{fil.parent.name}/{fil.name}:"
+        for id_, trekk in re.findall(r'href="#([^"/]+)/laer/([^"]*)"', tekst):
+            if trekk.replace(",", " ") not in valg.get(id_, ()):
+                meld("FEIL", sted, f"lenka #{id_}/laer/{trekk} finnes ikke i læremodus")
+        for figur in re.findall(r"<figure([^>]*)>", tekst):
             trekk = re.search(r'data-trekk="([^"]*)"', figur)
             if not trekk:
                 continue
@@ -134,7 +161,16 @@ def sjekk_artikler(bøker):
                 igjen = [b for b in igjen if san in b.get(nøkkel(brett), ())]
                 brett.push_san(san)
             if not igjen:
-                meld("FEIL", f"prinsipper/{fil.name}:", trekk[1], "er ikke i repertoaret")
+                meld("FEIL", sted, trekk[1], "er ikke i repertoaret")
+            side = 'data-side="b"' not in figur
+            tegn = re.search(r'data-tegn="([^"]*)"', figur)
+            for farge, fra, til in re.findall(r"([GR])([a-h][1-8])([a-h][1-8])", tegn[1] if tegn else ""):
+                felt = chess.parse_square(fra)
+                brikke = brett.piece_at(felt)
+                if not brikke or (brikke.color == side) != (farge == "G"):
+                    meld("FEIL", sted, f"pila {farge}{fra}{til} har feil farge eller tom rute:", trekk[1])
+                elif not kan_gå(brett, felt, chess.parse_square(til)):
+                    meld("SE PÅ", sted, f"{fra}{til} går ikke nå:", trekk[1])
 
 
 def vurder(oppgave):

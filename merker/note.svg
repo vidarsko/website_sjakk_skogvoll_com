@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><g id="form" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="29" cy="78" rx="14" ry="10" transform="rotate(-18 29 78)" fill="#c2578f"/><ellipse cx="71" cy="69" rx="14" ry="10" transform="rotate(-18 71 69)" fill="#c2578f"/><path d="M33 25L84 12V68H76V33L41 42V78H33Z" fill="#c2578f"/></g></defs>
+<use href="#form" stroke="#fff" stroke-width="11"/>
+<use href="#form" stroke="#2a1522" stroke-width="3.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M39 30L78 20" stroke="#e79cc4" stroke-width="3"/></g>
+</svg>

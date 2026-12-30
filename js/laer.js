@@ -2,9 +2,10 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261230-075157';
-import { visIdeer, fjernLapper } from './lapper.js?v=20261230-075157';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-075157';
+import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261230-093754';
+import { visIdeer, fjernLapper } from './lapper.js?v=20261230-093754';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-093754';
+import { kjent, merke } from './valg.js?v=20261230-093754';
 
 const MULIG = { class: 'arrow-mulig' };
 
@@ -105,6 +106,9 @@ function tegn() {
     ($('sti').querySelector('[aria-current]') ?? $('sti').firstElementChild)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, $('ettilbake'));
   $('lærnavn').textContent = sti.findLast((t) => t.navn)?.navn ?? (sti.length ? `${nummer(node)} ${node.san}` : 'Startstillingen');
+  // Har du valgt en åpning, står merket i tittelen. Med alle åpningene kommer det når linja er gitt.
+  const valg = rep.id === 'alle' && kjent(rep.side, sti);
+  if (valg) $('lærnavn').prepend(merke(valg, 36));
   $('lærprinsipp').textContent = node.prinsipp ?? '';
   $('lærforklaring').textContent = node.kommentar || (sti.length ? '' : 'Trykk på et trekk i menyen, eller flytt brikkene på brettet.');
   tegnBrettet();
@@ -117,7 +121,8 @@ function tegn() {
     const li = document.createElement('li');
     const trekk = document.createElement('b');
     trekk.textContent = t.san;
-    li.append(knapp(t.navn ? [trekk, t.navn] : [trekk], () => gå(t)));
+    const nytt = rep.id === 'alle' && !valg && kjent(rep.side, [...sti, t]);
+    li.append(knapp([...(nytt ? [merke(nytt, 24)] : []), trekk, ...(t.navn ? [t.navn] : nytt ? [nytt.navn] : [])], () => gå(t)));
     return li;
   })), $('ettilbake'));
 }

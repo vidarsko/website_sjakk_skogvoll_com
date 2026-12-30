@@ -1,7 +1,8 @@
 // Åpningsfeil: hvor vi gikk ut av repertoaret i våre egne partier. verktoy/finn_apningsfeil.py finner dem hver
 // uke. Figurene under prinsippene er inngangen, og bak hver av dem ligger partiene til den spilleren. Selve
 // gjennomgangen er treningsmodus i app.js, med ett parti for hver linje.
-import { $ } from './brett.js?v=20261230-075157';
+import { $ } from './brett.js?v=20261230-093754';
+import { kjent, merke } from './valg.js?v=20261230-093754';
 
 const FIL = 'data/apningsfeil.json';
 const RÅ = `https://raw.githubusercontent.com/vidarsko/website_sjakk_skogvoll_com/main/${FIL}`;
@@ -110,7 +111,13 @@ async function slåOpp({ spiller, tid }) {
 }
 
 const nummer = (linje) => { const [, tur, , , , nr] = linje.at(-1).forelder.fen.split(' '); return `${nr}${tur === 'w' ? '. ' : '...'}`; };
-const åpningen = (linje) => linje.findLast((t) => t.navn)?.navn ?? linje.rep.navn;
+const åpningen = (linje) => linje.findLast((t) => t.navn)?.navn ?? (linje.length > 1 ? `Mot 1. ${linje[0].san}` : 'Første trekk');
+
+// Gikk vi ut før linja var gitt, har partiet ikke noe merke.
+function merket(linje, størrelse) {
+  const valg = kjent(linje.rep.side, linje.slice(0, -1));
+  return valg ? [merke(valg, størrelse)] : [];
+}
 
 export function tegnParti(linje) {
   const { parti } = linje;
@@ -118,7 +125,7 @@ export function tegnParti(linje) {
   $('partimot').textContent = '';
   $('partinår').textContent = `${dato(t, { weekday: 'long', day: 'numeric', month: 'long' })} kl. ${klokka(t)}`;
   $('partiom').textContent = `${linje.rep.side === 'w' ? 'Hvit' : 'Svart'}, ${TIDSKONTROLL[parti.kontroll] ?? parti.kontroll}, ${parti.resultat}`;
-  $('partispilt').textContent = `${parti.spiller.navn} spilte ${nummer(linje)}${parti.spilt}`;
+  $('partispilt').replaceChildren(...merket(linje, 36), `${parti.spiller.navn} spilte ${nummer(linje)}${parti.spilt}`);
   $('partilenke').hidden = true;
   slåOpp(parti).then((mot) => {
     if (!mot || $('feilmeny').querySelector('[aria-current]')?.dataset.tid !== String(parti.tid)) return;
@@ -141,7 +148,7 @@ export function tegnFeilmeny(rep, valgt, rettet, velg) {
     const k = el('button');
     const mot = el('span', åpningen(linje));
     k.dataset.tid = parti.tid;
-    k.append(el('b', nummer(linje) + parti.spilt), mot, rettet.has(linje) ? el('small', 'Rettet', 'rettet') : el('small', dato(parti.tid * 1000, { day: 'numeric', month: 'short' })));
+    k.append(...(merket(linje, 24).length ? merket(linje, 24) : [el('i', '', 'merke')]), el('b', nummer(linje) + parti.spilt), mot, rettet.has(linje) ? el('small', 'Rettet', 'rettet') : el('small', dato(parti.tid * 1000, { day: 'numeric', month: 'short' })));
     if (linje === valgt) k.setAttribute('aria-current', 'true');
     k.onclick = () => velg(linje);
     slåOpp(parti).then((m) => { if (m) mot.textContent = `mot ${m.navn}`; });

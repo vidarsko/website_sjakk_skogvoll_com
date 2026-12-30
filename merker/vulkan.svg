@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><g id="form" stroke-linejoin="round" stroke-linecap="round"><path d="M8 88L36 42Q50 48 64 42L92 88Z" fill="#8a5a4a"/><path d="M50 42Q36 30 43 14Q48 22 52 6Q66 24 56 42Z" fill="#ffb02e"/><path d="M36 42Q50 49 64 42L68 50Q64 64 60 56Q56 48 53 62Q49 76 45 60Q42 50 38 58Q34 60 33 48Z" fill="#ee5a2a"/></g></defs>
+<use href="#form" stroke="#fff" stroke-width="11"/>
+<use href="#form" stroke="#2a1522" stroke-width="3.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 80L30 66M74 82L68 70" stroke="#6b4237" stroke-width="3"/><circle cx="26" cy="26" r="4" fill="#ee5a2a"/><circle cx="75" cy="22" r="4.5" fill="#ee5a2a"/></g>
+</svg>

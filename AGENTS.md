@@ -18,6 +18,18 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 - Endringer pushes rett til `main`, uten pull request.
 - Skriv en linje øverst i [CHANGELOG.md](CHANGELOG.md) når noe endres for dem som bruker sida.
 
+## Sluttspill
+
+- Én guide svarer på ett spørsmål: hvordan vinne eller hvordan sikre remis i et bestemt oppsett. Skill mellom oppsett som krever ulike planer, for eksempel sentrumsbonde og randbonde. Legg kortene fra enklest til vanskeligst.
+- Samle guidene etter hvilke brikker som er igjen. Vis store brikkesymboler i en sammenleggbar overskrift, med angriperens brikker først, og et nærbilde av oppsettet på 3D-brettet. Under hver brikkegruppe står «Hvordan vinne» og «Hvordan holde remis» som vanlige underoverskrifter der det finnes guider. List opp variantene under riktig mål, for eksempel «Sentrumsbonde» og «Randbonde». Bruk den selvtegnede SVG-pokalen fra `ikoner.svg` ved «Hvordan vinne». Gi hver lenke et lesbart navn som sier både målet og oppsettet.
+- Vis brikkene som symboler over overskriften i guiden, i samme rekkefølge som på kortet.
+- Brikkegruppene har faste bokstaver fra A og oppover. I guidekodene betyr `.1` vinst og `.2` remis. Selve underoverskriftene viser bare målet med ord. Gi hver guide et fast nummer innenfor underoverskriften, som `A.1.1` for vinst med sentrumsbonde. Bruk samme kode i lista og i guideoverskriften. Behold kodene når nye guider legges til.
+- Hver guide har en avhuking for «mestret» til venstre, med grå hake som blir grønn og lagres i nettleseren. Hver brikkegruppe har en framdriftsbar i overskriften. Vis antall som skjermlesertekst.
+- **Lær spilleren å finne trekket.** Vis først hva spilleren prøver å oppnå på brettet. Bruk gjerne en enkel figur av stillingen vi vil nå eller hindre. Forklar så hva spilleren skal se etter når motstanderen trekker, og hvilket svar som virker da. Bruk det svaret til å utlede trekket vi må spille nå. Spør for eksempel: «Hvor må kongen stå nå for å kunne ta opposisjonen hvis motstanderen går til en av sidene?»
+- **La brettet vise forskjellen.** Marker feltene som avgjør, og bruk korte, interaktive eksempler til å vise at regelen virker. Vis begge svarene når motstanderen har to naturlige valg og forskjellen forklarer trekket. Bruk teksten til å si hva spilleren skal legge merke til og hvorfor det avgjør. Ta med fallgruver som endrer valget, som patt når bonden nærmer seg forvandling. Før du kaller guiden ferdig, sjekk at spilleren kan bruke prinsippet til å finne et trekk i en lignende stilling.
+- Bruk fargerike metaforer der de gjør planen lettere å se. Velg gjerne et etablert uttrykk og forklar også konkret hva brikkene gjør. Når du holder over uttrykket eller fokuserer på det med tastaturet, skal metaforen vises i brettet. Et trykk skal virke på mobil. «Legger en rød løper» viser veien kongen sikrer for bonden. Legg knappen med `data-metafor` i figurteksten. Tegnformatet er som for `data-tegn`, med `L` for løperen, for eksempel `Le6e8`.
+- Bruk guiden som læremodus. Avslutt med en kontrollert øvingsstilling på Lichess som passer målet. For maskinspill velges nivå 8 i Lichess-dialogen. Bruk gjerne de la Villas sluttspillbok som faglig bakgrunn og skriv forklaringer og velg eksempler selv. Bokreferansen hører ikke hjemme på nettsiden.
+
 ## Hva som ligger hvor
 
 | Fil | Hva den gjør |
@@ -25,8 +37,12 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 | `index.html`, `js/app.js` | Forsida, listene for hver fase, og treningsmodus for åpningene |
 | `js/laer.js` | Læremodus for åpningene |
 | `js/pgn.js`, `repertoar/` | Leser åpningene, som er PGN-filer |
+| `js/valg.js`, `repertoar/valg.json`, `merker/` | Åpningene du velger mellom i lista, og merket til hver. Merket vises også i læremodus, treningsmodus og åpningsfeilene, men aldri før trekkene har avgjort linja |
+| `js/stillingsvindu.js` | Minibrettet når du holder over et trekk i lista |
 | `js/lapper.js` | Lappene og pilene på brettet: ideer, trusler og feiltrekk |
 | `js/prinsipper.js`, `prinsipper/` | Knappene med prinsippene under Åpningsspill, og artiklene |
+| `apninger/` | Artikkelen om hver åpning, én fil for hver `id` i `repertoar/valg.json` |
+| `sluttspill/` | Sluttspillguidene, med samme interaktive brett som prinsippartiklene |
 | `js/knapperad.js` | Knappene over brettet, like i begge moduser |
 | `repertoar/feiltrekk/` | Hva som er galt med trekkene vi ikke spiller. `tekster.json` skrives for hånd, resten lages av `verktoy/lag_feiltrekk.py` |
 | `taktikk.html`, `js/taktikk.js` | Taktikksida og treningsmodus for taktikk |

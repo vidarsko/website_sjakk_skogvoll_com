@@ -135,20 +135,61 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 #prinsipper a { display: grid; align-content: start; gap: 10px; padding: 12px 8px; border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); color: var(--tekst); font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; transition: border-color var(--mykt); }
 #prinsipper a:hover { border-color: var(--tekst); } #prinsipper a:active { background: var(--tone); }
 #sluttspill-liste { display: grid; gap: 12px; max-width: 640px; padding: 0; list-style: none; }
-#sluttspill-liste a { display: grid; grid-template-columns: clamp(90px, 24vw, 128px) 1fr; align-items: center; gap: 16px; padding: 8px 16px; border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); color: var(--tekst); font-size: 18px; font-weight: 700; line-height: 1.25; text-decoration: none; }
-#sluttspill-liste a:hover { border-color: var(--tekst); }
-#sluttspill-liste a:active { background: var(--tone); }
+#sluttspill-liste details { border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); }
+#sluttspill-liste summary { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 6px 14px; list-style: none; cursor: pointer; }
+#sluttspill-liste summary::-webkit-details-marker { display: none; }
+#sluttspill-liste summary:hover { background: var(--tone); }
+#sluttspill-liste summary::after { content: ""; width: 7px; height: 7px; border: solid var(--dempet); border-width: 0 2px 2px 0; rotate: -45deg; }
+#sluttspill-liste details[open] summary::after { rotate: 45deg; }
+#sluttspill-liste h2 { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; }
+.sluttspill-mestring { grid-column: 1 / -1; display: block; appearance: none; width: 100%; height: 5px; border: 0; border-radius: 2px; background: var(--linje); color: var(--riktig); }
+.sluttspill-mestring::-webkit-progress-bar { border-radius: 2px; background: var(--linje); }
+.sluttspill-mestring::-webkit-progress-value { border-radius: 2px; background: var(--riktig); }
+.sluttspill-mestring::-moz-progress-bar { border-radius: 2px; background: var(--riktig); }
+.sluttspill-figur { width: clamp(44px, 14vw, 72px); }
+.sluttspill-brikker { display: flex; align-items: center; }
+.sluttspill-brikker > span { display: flex; align-items: center; }
+.sluttspill-brikker svg, .sluttspill-mot { width: clamp(32px, 9vw, 42px); height: clamp(32px, 9vw, 42px); }
+.sluttspill-mot { display: grid; place-items: center; }
+.sluttspill-gruppekode { margin-right: 6px; font-size: 16px; }
+@media (max-width: 380px) {
+  #sluttspill-liste summary .sluttspill-brikker svg { width: 26px; }
+  #sluttspill-liste summary .sluttspill-mot { width: 22px; }
+}
+#artikkelbrikker { margin: 4px 0 8px; }
+#artikkelbrikker .sluttspill-mot { width: 24px; }
+.sluttspill-mot { color: var(--dempet); font-size: 14px; font-weight: 600; }
+.sluttspill-guider { display: grid; gap: 12px; padding: 12px 14px 14px; border-top: 1px solid var(--linje); }
+.sluttspill-guider h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.sluttspill-guider h3 .ikon { width: 16px; height: 16px; }
+.sluttspill-guider ul { list-style: none; padding: 0; margin: 0; }
+.sluttspill-guider li { display: flex; align-items: center; }
+.sluttspill-guider a { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; color: var(--lenke); text-underline-offset: 3px; }
+.sluttspill-kode { flex: none; font-variant-numeric: tabular-nums; }
+.sluttspill-hake { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--dempet); cursor: pointer; }
+.sluttspill-hake svg { width: 20px; height: 20px; opacity: .6; }
+.sluttspill-hake circle, .sluttspill-hake path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sluttspill-hake:hover svg, .sluttspill-hake:focus-visible svg, .sluttspill-hake[aria-pressed="true"] svg { opacity: 1; }
+.sluttspill-hake[aria-pressed="true"] circle { fill: var(--riktig); stroke: var(--riktig); }
+.sluttspill-hake[aria-pressed="true"] path { stroke: var(--flate); }
 .artikkel a.primær { color: var(--på-fylt); text-decoration: none; }
-.artikkel { max-width: 640px; } .artikkel p { margin-bottom: 14px; font-size: 17px; line-height: 1.6; } .artikkel > p:first-child { font-size: 20px; line-height: 1.5; margin-bottom: 20px; }
+.artikkel { max-width: 640px; } .artikkel p { margin-bottom: 14px; font-size: 17px; line-height: 1.6; } .artikkel > p:first-of-type { font-size: 20px; line-height: 1.5; margin-bottom: 20px; }
 .artikkel h2 { margin: 36px 0 8px; } .artikkel ul { margin: 0 0 14px; padding-left: 20px; font-size: 17px; line-height: 1.6; } .artikkel li { margin-bottom: 6px; } .artikkel a { color: var(--lenke); text-underline-offset: 3px; }
 .artikkel figure { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 24px; margin: 20px 0 24px; } .artikkel figcaption { font-size: 16px; } .artikkel figcaption .notasjon { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0 0 8px; color: var(--dempet); font-size: 15px; } .notasjon span { white-space: nowrap; }
 .notasjon button { min-height: 32px; padding: 0 5px; border: 0; border-radius: var(--hjørne); background: none; color: var(--tekst); font-weight: 600; cursor: pointer; } .notasjon button[aria-pressed="true"] { background: var(--tone); box-shadow: inset 0 -2px 0 var(--lenke); }
 .figurbrett .siste { fill: var(--smør); opacity: .55; }
+.figurbrett .løper-skygge { fill: var(--ramme); opacity: .35; }
+.figurbrett .løper-stoff { fill: var(--tegn-trussel); }
+.figurbrett .løper-rull { fill: color-mix(in srgb, var(--tegn-trussel) 76%, var(--feil)); stroke: var(--ramme); stroke-width: 1; }
+.figurbrett .løper-ende { fill: var(--tegn-trussel); stroke: var(--smør); stroke-width: 1; }
+.figurbrett .løper .løper-kant { fill: none; stroke: var(--smør); stroke-width: 1.4; stroke-linecap: round; }
+.artikkel .metafor { border: 0; padding: 0; background: none; color: var(--lenke); font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.artikkel .metafor:hover, .artikkel .metafor[aria-pressed="true"] { text-decoration-style: solid; }
 .artikkel .spør { margin: 36px 0 28px; font-weight: 700; }
 .figurbrett { display: block; width: 100%; } .figurbrett .lys { fill: var(--rute-lys); } .figurbrett .mørk { fill: var(--rute-mørk); } .figurbrett .ramme { fill: none; stroke: var(--ramme); stroke-width: 2; } .figurbrett text { fill: var(--dempet); font-size: 13px; font-weight: 600; text-anchor: middle; }
 .figurbrett .idé { stroke: var(--tegn-idé); } .figurbrett .trussel { stroke: var(--tegn-trussel); } .figurbrett path { fill: none; stroke-width: 7; opacity: .9; } .figurbrett path.trussel { stroke-dasharray: 11 6; } .figurbrett polygon { stroke: none; opacity: .9; } .figurbrett polygon.idé { fill: var(--tegn-idé); } .figurbrett polygon.trussel { fill: var(--tegn-trussel); } .figurbrett circle { fill: none; stroke-width: 4; }
 
-/* ---------- Partiene våre og dybden ---------- */
+/* ---------- Partiene våre ---------- */
 #feildel { margin-bottom: 40px; } #feilsiden { color: var(--dempet); font-size: 15px; }
 #feilspillere { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin: 4px 0 24px; padding: 0; list-style: none; }
 #feilspillere li > * { position: relative; display: grid; justify-items: start; color: inherit; text-decoration: none; } #feilspillere img { display: block; width: 140px; height: auto; margin: 0 0 6px -14px; } #feilspillere b { font-size: 18px; font-weight: 700; line-height: 1.3; } #feilspillere span { color: var(--dempet); font-size: 15px; }
@@ -156,15 +197,7 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 /* Rød til og med 40 %, så oransje og gul, og grønn når alt er riktig. Tallet under sier det samme. */
 .feilbar { display: block; width: 100%; height: 12px; margin: 6px 0; border-radius: 2px; background: var(--linje); overflow: hidden; } .feilbar i { display: block; height: 100%; background: oklch(.66 .17 var(--fargetone)); }
 #åpningstittel { margin-bottom: 4px; }
-.dybde { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 0 16px; line-height: 32px; } #dybdevalg { margin-bottom: 20px; } .dybde label { font-weight: 700; }
-.dybde > div { position: relative; padding-top: 18px; } .dybde output { min-width: 74px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* Dybden følger håndtaket. */
-.dybde b { position: absolute; top: 0; left: calc(12px + var(--del) * (100% - 24px)); translate: -50%; font-weight: 800; line-height: 20px; pointer-events: none; }
-.dybde input { display: block; width: 100%; height: 32px; margin: 0; background: none; cursor: pointer; appearance: none; }
-.dybde input::-webkit-slider-runnable-track { height: 6px; border-radius: 2px; background: linear-gradient(to right, var(--lenke) calc(var(--del) * 100%), var(--linje) 0); } .dybde input::-moz-range-track { height: 6px; border-radius: 2px; background: linear-gradient(to right, var(--lenke) calc(var(--del) * 100%), var(--linje) 0); }
-.dybde input::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9px; border: 0; border-radius: 50%; background: var(--fylt); appearance: none; } .dybde input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--fylt); }
-/* I treningsmodus står den over valgene til høyre, på linje med lenka tilbake, så brettet ikke flyttes ned. */
-.overside { position: relative; display: flex; flex: 1; justify-content: flex-end; } #øvedybde { position: absolute; right: 0; bottom: 100%; left: 0; } #øvedybde > div { padding-top: 12px; } #øvedybde b { font-size: 14px; line-height: 16px; }
+.overside { display: flex; flex: 1; justify-content: flex-end; }
 
 /* Partiene våre i treningsmodus: hva vi spilte og når, forklaringen, og menyen med partiene. */
 .parti { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--linje); } .parti p { display: flex; flex-wrap: wrap; gap: 0 14px; color: var(--dempet); font-size: 15px; } .parti b { flex-basis: 100%; color: var(--tekst); } .parti b:empty { display: none; } .parti a { color: var(--lenke); text-underline-offset: 3px; } #partinår::first-letter { text-transform: uppercase; }
@@ -175,14 +208,24 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 
 /* ---------- Rader ---------- */
 #liste section + section { margin-top: 32px; }
-/* Alle åpninger går over hele bredden. Under står hvit og svart i hver sin kolonne. */
-@media (min-width: 761px) { #liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 32px; } #liste section:first-child { grid-column: 1 / -1; } #liste section + section { margin-top: 0; } #liste section + section .rad { grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; padding: 16px 0; } #liste section + section .radvalg { grid-column: 1 / -1; } #liste section + section .radvalg .knapp { flex: 1; } } #liste section:first-child .liste { border-top: 1px solid var(--tekst); }
+/* Alle åpninger står øverst på sida, over prinsippene. Hvit og svart har hver sin kolonne nederst. */
+@media (min-width: 761px) { #liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 32px; } #liste section + section { margin-top: 0; } } #alleliste { margin-bottom: 40px; border-top: 1px solid var(--tekst); }
 .smal h1 { margin-bottom: 20px; }
 .liste { list-style: none; margin: 0; padding: 0; } #liste h2 { padding-bottom: 10px; border-bottom: 1px solid var(--tekst); } #liste h2 + .liste, .liste + .liste { border-top: 0; } #taktikkliste { border-top: 1px solid var(--tekst); }
 .rad { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--linje); }
 .rad .minibrett { width: 80px; height: 80px; }
 .rad h3 { font-size: 18px; line-height: 1.3; } .rad p { color: var(--dempet); font-size: 15px; } .rad p.feil { color: var(--feil); }
 .rad .notasjon { color: var(--tekst); margin: 2px 0 4px; }
+/* Trekkene i lista viser stillingen i et lite brett når du holder over eller trykker. */
+.notasjon span { white-space: nowrap; } .rad .trekk { min-height: 0; margin: -5px -3px; padding: 5px 3px; font-weight: inherit; border: 0; border-radius: var(--hjørne); background: none; line-height: inherit; cursor: pointer; text-decoration: underline dotted var(--kant); text-underline-offset: 4px; transition: background-color var(--mykt); } .rad .trekk:hover, .rad .trekk[aria-expanded="true"] { background: var(--tone); text-decoration-color: currentColor; }
+.stillingsvindu { position: fixed; z-index: 20; width: 248px; padding: 10px 10px 6px; border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); box-shadow: 0 8px 24px rgb(0 0 0 / .28); pointer-events: none; }
+/* Merkene: ett for hver åpning i lista. Knappene står i samme rad, så hele repertoaret kan ses under ett. */
+.merke { display: block; flex: none; } .rad:has(> a > .merke) { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 14px; padding: 10px 0; } .rad:has(> a > .merke) .radvalg { grid-column: auto; gap: 6px; } .rad:has(> a > .merke) .knapp { flex: none; min-width: 52px; padding: 0 12px; }
+.rad h3 a { color: inherit; text-decoration: underline var(--kant); text-decoration-thickness: 1px; text-underline-offset: 4px; } .rad h3 a:hover { text-decoration-color: currentColor; }
+#artikkeltittel:has(.merke) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; } #artikkeltittel small { color: var(--dempet); font-size: 17px; font-weight: 400; } #artikkelvalg:not([hidden]) { margin: 14px 0 24px; }
+.overbrett h1:has(.merke), #lærnavn:has(.merke), #partispilt { display: flex; align-items: center; gap: 10px; }
+.linjenavn { display: flex; align-items: center; gap: 8px; min-height: 36px; margin-bottom: 8px; color: var(--dempet); font-size: 15px; } .linjenavn b { color: var(--tekst); font-size: 16px; }
+.trekkvalg button:has(.merke) { align-items: center; padding-block: 4px; } .meny button:has(.merke) { grid-template-columns: 24px 68px minmax(0, 1fr) auto; }
 /* Lys er lært, mørk er mestret, og tomt er det som gjenstår. */
 .bar { position: relative; width: min(100%, 280px); height: 8px; margin: 10px 0 4px; border-radius: 2px; background: var(--linje); }
 .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--lenke); } .bar .lært { opacity: .45; }
@@ -278,7 +321,7 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
   #prinsipper { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } #prinsipper a { grid-column: span 2; padding: 10px 6px; font-size: 14px; } #prinsipper a:nth-child(n + 4) { grid-column: span 3; } #prinsipper a:nth-child(n + 4) .figur { width: 110px; margin: 0 auto; }
   .ratinghode { display: block; } .filtre { flex-direction: column; margin-top: 4px; } .graf, .tabell { height: 280px; }
   .rad { grid-template-columns: auto minmax(0, 1fr); gap: 14px 16px; } .radvalg { grid-column: 1 / -1; gap: 8px; } .radvalg .knapp { flex: 1; }
-  .topp { flex-wrap: wrap; align-items: center; margin-bottom: 12px; gap: 0 12px; } .topp > :first-child { flex: 1; } .veier, .overside { display: contents; } #øvedybde { position: static; order: 3; flex: 1 1 100%; margin-left: -28px; } #øvevalg { order: 1; }
+  .topp { flex-wrap: wrap; align-items: center; margin-bottom: 12px; gap: 0 12px; } .topp > :first-child { flex: 1; } .veier, .overside { display: contents; } #øvevalg { order: 1; }
   .tilbake { margin-top: 0; }
   /* Tilbakepila står på linje med tittelen, så brettet og svaret får plass på skjermen. */
   #øving .inni { position: relative; } #øving .tilbake { position: absolute; top: 6px; left: 6px; width: 44px; margin: 0; padding: 0; justify-content: center; font-size: 0; } #øving .topp { padding: 6px 0 0 28px; align-items: flex-start; } #øving h1 { line-height: 28px; font-size: 22px; padding: 8px 0; } #øvevalg { margin-left: -28px; } #taktikkide { margin: 0 0 8px -28px; }

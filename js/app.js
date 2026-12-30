@@ -1,21 +1,23 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-075157';
-import * as framgang from './framgang.js?v=20261230-075157';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-075157';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-075157';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-075157';
-import { minibrett } from './minibrett.js?v=20261230-075157';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-075157';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-075157';
-import { åpneLære, lukkLære } from './laer.js?v=20261230-075157';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-093754';
+import * as framgang from './framgang.js?v=20261230-093754';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-093754';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-093754';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-093754';
+import { minibrett } from './minibrett.js?v=20261230-093754';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-093754';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-093754';
+import { åpneLære, lukkLære } from './laer.js?v=20261230-093754';
+import { hentValg, lagValg, kjent, merke, notasjon } from './valg.js?v=20261230-093754';
 
 const PER_ØKT = 10;
 const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
 
 let repertoarer = [];
 let alle = null; // alle åpningene samlet
+let valgene = []; // det du velger mellom i lista, som italiensk og siciliansk
 let brett = null;
 let økt = null; // { rep, modus, adresse, kø, linje, i, bommet, hjulpet, gjort, talt, ferdige, antall, visFasit, visIdeer }
 let pauset = null; // økta du forlot for å se på stillingen i læremodus
@@ -63,76 +65,7 @@ const tell = (hva, rep) => window.tellHendelse?.(`${hva}/${rep.id}`);
 const kortId = (rep, t) => `${rep.fil}|${nøkkel(t.forelder.fen)}`;
 const egne = (rep, linje) => linje.filter((t) => t.tur === rep.side);
 const klar = (linje) => egne(linje.rep, linje).some((t) => framgang.skalØves(kortId(linje.rep, t)));
-const kortene = (rep) => [...new Set(innen(rep).flatMap((l) => egne(l.rep, l).map((t) => kortId(l.rep, t))))];
-
-// ---------- Dybden ----------
-
-// Hvor mange av våre egne trekk inn i hver linje vi øver. Barene og treningsmodus følger den, læremodus viser
-// alltid alt. Står den helt til høyre, lagres ingenting, så nye og lengre linjer kommer med av seg selv.
-const DYBDELAGER = 'sjakk-dybde';
-let grense = Infinity;
-try { grense = Number(localStorage.getItem(DYBDELAGER)) || Infinity; } catch { /* sperret lager */ }
-
-// Linjene kuttet etter det siste trekket vårt som er innenfor dybden. Linjer som da blir like, blir én.
-function innen(rep) {
-  if (grense === Infinity) return rep.linjer;
-  if (rep.kuttet?.grense !== grense) {
-    const ut = new Map();
-    for (const l of rep.linjer) {
-      const siste = egne(l.rep, l)[grense - 1];
-      const bit = siste ? l.slice(0, l.indexOf(siste) + 1) : [...l];
-      bit.rep = l.rep;
-      const id = `${l.rep.id} ${bit.map((t) => t.san).join(' ')}`;
-      if (!ut.has(id)) ut.set(id, bit);
-    }
-    rep.kuttet = { grense, linjer: [...ut.values()] };
-  }
-  return rep.kuttet.linjer;
-}
-
-// Glidebryteren står både over lista og i treningsmodus. Tallet over håndtaket er dybden, og tallet til høyre
-// er hvor mange trekk det er å lære i åpningen du ser på.
-function tegnDybde(velger, rep) {
-  const spake = velger.querySelector('input');
-  const dypest = Math.max(...alle.linjer.map((l) => egne(l.rep, l).length));
-  spake.max = dypest;
-  spake.value = Math.min(grense, dypest);
-  const nå = Number(spake.value);
-  const antall = kortene(rep).length;
-  velger.querySelector('b').textContent = nå;
-  velger.querySelector('output').textContent = `${antall} trekk`;
-  velger.style.setProperty('--del', (nå - 1) / Math.max(dypest - 1, 1));
-  spake.setAttribute('aria-valuetext', `${nå} av ${dypest} trekk inn i hver linje, ${antall} trekk å lære`);
-  velger.hidden = false;
-}
-
-function settDybde(spake) {
-  grense = spake.value === spake.max ? Infinity : Number(spake.value);
-  try { if (grense === Infinity) localStorage.removeItem(DYBDELAGER); else localStorage.setItem(DYBDELAGER, grense); } catch { /* sperret lager */ }
-}
-
-$('dybde').oninput = (h) => { settDybde(h.target); tegnDybde($('dybdevalg'), alle); tegnListe(); };
-// I treningsmodus begynner en ny økt når du slipper håndtaket. Det du har svart, er allerede lagret.
-$('øvedybdespake').oninput = (h) => { settDybde(h.target); tegnDybde($('øvedybde'), økt.rep); };
-$('øvedybdespake').onchange = () => { if (økt) nyØkt(økt.rep, økt.modus, økt.adresse); };
-// Etter et drag med mus eller finger skal piltastene bla i trekkene igjen.
-$('øvedybdespake').onpointerup = (h) => { const spake = h.target; setTimeout(() => spake.blur()); };
-
-// Stillingen der motstanderen først har flere svar: åpningen slik den kjennes igjen.
-function kjennetegn(rep) {
-  let n = rep.rot;
-  for (let i = 0; i < (rep.kjennetegn ?? 6) && n.barn[0]; i += 1) n = n.barn[0];
-  return n.fen;
-}
-
-// Åpningen med ord spillere kjenner: trekkene fram til stillingen på brettet, eller førstetrekkene når det er flere.
-function notasjon(rep) {
-  if (rep.rot.barn.length > 1) return `1. ${rep.rot.barn.map((t) => t.san).join(', ')}`;
-  const ut = [];
-  for (let n = rep.rot.barn[0]; n && ut.length < (rep.kjennetegn ?? 6); n = n.barn[0]) ut.push((n.tur === 'w' ? `${ut.length / 2 + 1}.\u00a0` : '') + n.san);
-  // Litt større luft mellom trekkparene enn inni dem.
-  return ut.map((t, i) => (i ? (i % 2 ? '\u00a0' : '\u2002') : '') + t).join('');
-}
+const kortene = (rep) => [...new Set(rep.linjer.flatMap((l) => egne(l.rep, l).map((t) => kortId(l.rep, t))))];
 
 // Hvor mye av åpningen du har lært og mestret. Tallene vises når du peker på eller trykker på baren.
 function bar(rep) {
@@ -154,12 +87,45 @@ function bar(rep) {
   return el;
 }
 
+// Lenka til artikkelen om åpningen.
+function tilÅpning(rep, innhold) {
+  const a = document.createElement('a');
+  a.href = `#${rep.id}`;
+  a.append(innhold);
+  return a;
+}
+
+const lærOgØv = (rep) => [['Lær', 'laer'], ['Øv', 'ov']].map(([ord, vei]) => {
+  const a = document.createElement('a');
+  a.className = 'knapp';
+  a.href = `#${rep.id}/${vei}`;
+  a.textContent = ord;
+  a.setAttribute('aria-label', `${ord}: ${rep.navn}`);
+  return a;
+});
+
+function åpneÅpning(rep) {
+  const farge = rep.side === 'b' ? 'som svart' : 'som hvit';
+  const neste = valgene[(valgene.indexOf(rep) + 1) % valgene.length];
+  const liten = document.createElement('small');
+  liten.textContent = farge;
+  vis('artikkel', `${rep.navn} ${farge}`);
+  return åpneArtikkel({
+    fil: `apninger/${rep.id}.html`,
+    navn: rep.navn,
+    tittel: [merke(rep, 56), `${rep.navn} `, liten],
+    valg: lærOgØv(rep),
+    tilbake: { href: '#apning', navn: FASER.apning },
+    neste: { navn: neste.navn, href: `#${neste.id}` },
+  });
+}
+
 function rad(rep) {
   const li = document.createElement('li');
   li.className = 'rad';
   const tekst = document.createElement('div');
   const navn = document.createElement('h3');
-  navn.textContent = rep.navn;
+  navn.append(rep.merke ? tilÅpning(rep, rep.navn) : rep.navn);
   tekst.append(navn);
   if (rep.feil) {
     const feil = document.createElement('p');
@@ -169,39 +135,32 @@ function rad(rep) {
     li.append(tekst);
     return li;
   }
-  if (rep.rot) {
+  if (rep.merke) {
     const trekk = document.createElement('p');
     trekk.className = 'notasjon';
-    trekk.textContent = notasjon(rep);
+    trekk.append(...notasjon(rep));
     tekst.append(trekk);
   }
   tekst.append(bar(rep));
   const valg = document.createElement('span');
   valg.className = 'radvalg';
-  for (const [ord, vei] of [['Lær', 'laer'], ['Øv', 'ov']]) {
-    const a = document.createElement('a');
-    a.className = 'knapp';
-    a.href = `#${rep.id}/${vei}`;
-    a.textContent = ord;
-    a.setAttribute('aria-label', `${ord}: ${rep.navn}`);
-    valg.append(a);
-  }
-  li.append(minibrett(rep.rot ? kjennetegn(rep) : START, rep.side), tekst, valg);
+  valg.append(...lærOgØv(rep));
+  const bilde = rep.merke ? tilÅpning(rep, merke(rep, 64)) : minibrett(START, rep.side);
+  if (rep.merke) { bilde.tabIndex = -1; bilde.ariaHidden = 'true'; } // navnet ved siden av er samme lenke
+  li.append(bilde, tekst, valg);
   return li;
 }
 
 function tegnListe() {
-  $('liste').replaceChildren(...[[null, [alle]], ['Som hvit', repertoarer.filter((r) => r.side === 'w')], ['Som svart', repertoarer.filter((r) => r.side === 'b')]].map(([tittel, reps]) => {
+  $('alleliste').replaceChildren(rad(alle));
+  $('liste').replaceChildren(...[['Som hvit', 'w'], ['Som svart', 'b']].map(([tittel, side]) => [tittel, [...valgene, ...repertoarer.filter((r) => r.feil)].filter((r) => r.side === side)]).map(([tittel, reps]) => {
     const gruppe = document.createElement('section');
     const ul = document.createElement('ul');
     ul.className = 'liste';
     ul.append(...reps.map(rad));
-    if (tittel) {
-      const h = document.createElement('h2');
-      h.textContent = tittel;
-      gruppe.append(h);
-    }
-    gruppe.append(ul);
+    const h = document.createElement('h2');
+    h.textContent = tittel;
+    gruppe.append(h, ul);
     return gruppe;
   }));
 }
@@ -218,7 +177,7 @@ function stokk(liste) {
 // Den begynner med motstanderens siste trekk.
 function stillinger(rep) {
   const ut = new Map();
-  for (const linje of innen(rep)) {
+  for (const linje of rep.linjer) {
     linje.forEach((t, i) => {
       const id = kortId(linje.rep, t);
       if (t.tur !== linje.rep.side || ut.has(id)) return;
@@ -234,10 +193,10 @@ function stillinger(rep) {
 
 // Først trekkene du er i ferd med å glemme, så nye fra de første trekkene og innover, og til slutt resten.
 function velg(rep, modus) {
-  if (rep.id === 'feil') return [...rep.linjer]; // alle partiene, det nyeste først, uansett dybde
+  if (rep.id === 'feil') return [...rep.linjer]; // alle partiene, det nyeste først
   if (modus === 'start') {
-    const linjer = innen(rep).filter(klar);
-    const fra = linjer.length ? linjer : innen(rep);
+    const linjer = rep.linjer.filter(klar);
+    const fra = linjer.length ? linjer : rep.linjer;
     return (rep.rot ? [...fra] : stokk(fra)).slice(0, PER_ØKT);
   }
   const s = stokk(stillinger(rep));
@@ -302,6 +261,7 @@ async function tegnStilling() {
   brett.setPosition(i ? linje[i - 1].fen : START, false);
   linje.slice(0, i).forEach(noter);
   if (i) merkTrekk(linje[i - 1]);
+  visLinje();
   if (økt.gjort) return etterTrekket(true);
   spør();
   videre();
@@ -313,9 +273,23 @@ function visFramdrift() {
   $('framdrift').value = økt.ferdige;
 }
 
+const nøyaktig = () => økt.linje.slice(0, økt.i).findLast((t) => t.navn)?.navn ?? '';
+
+// Merket for linja du er i, når du øver på alle åpningene. Har du valgt en, står merket i tittelen.
+function visLinje() {
+  $('linjenavn').hidden = økt.rep.id !== 'alle';
+  if (økt.rep.id !== 'alle') return;
+  const valg = kjent(økt.linje.rep.side, økt.linje.slice(0, økt.i));
+  const navn = nøyaktig();
+  const b = document.createElement('b');
+  b.textContent = valg?.navn ?? navn;
+  $('linjenavn').replaceChildren(...(valg ? [merke(valg, 36)] : []), b, valg && navn !== valg.navn ? navn : '');
+}
+
 function spør() {
   if (økt.linje.parti) return spørFeil();
-  si('Hva er riktig trekk?', økt.linje.slice(0, økt.i).findLast((t) => t.navn)?.navn ?? '');
+  visLinje();
+  si('Hva er riktig trekk?', økt.rep.id === 'alle' || nøyaktig() === økt.rep.navn ? '' : nøyaktig());
 }
 
 // I et av partiene våre står det hva vi spilte, og hvorfor det ikke er trekket vårt. Så får du prøve igjen.
@@ -444,7 +418,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-075157#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-093754#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
@@ -476,21 +450,32 @@ const autoPå = () => (økt.rep.id === 'feil' ? autoFeil : auto);
 function tegnKnapper() {
   const { gjort } = økt;
   const låst = gjort ? '' : 'gjør trekket først';
+  const blar = økt.ser !== null && økt.ser !== undefined;
   tegnBla();
   // Knappene gjelder stillingen du er i, så brettet går dit først om du har bladd tilbake.
   const herfra = (handling) => () => { tilNå(); handling(); };
   settKnapper({
     fasit: gjort ? { på: Boolean(økt.visFasit) } : { på: Boolean(økt.gittOpp), navn: 'Gi opp og vis trekket', låst: vårTur() ? '' : 'vent på motstanderen' },
-    ideer: { på: Boolean(økt.visIdeer), låst: låst || (gjort.hjelp ? '' : 'ikke skrevet ennå') },
+    ideer: blar ? { på: ideerPå } : { på: Boolean(økt.visIdeer), låst: låst || (gjort.hjelp ? '' : 'ikke skrevet ennå') },
     auto: { på: autoPå() },
   }, {
     fasit: herfra(() => (gjort ? bytt('visFasit') : giOpp())),
-    ideer: herfra(() => { bytt('visIdeer'); ideerPå = økt.visIdeer; }),
+    ideer: () => {
+      if (!blar) { bytt('visIdeer'); ideerPå = økt.visIdeer; return; }
+      ideerPå = !ideerPå;
+      if (gjort) økt.visIdeer = ideerPå && Boolean(gjort.hjelp);
+      tegnKnapper();
+      visIdeerHer();
+    },
     auto: () => { if (økt.rep.id === 'feil') autoFeil = !autoFeil; else auto = !auto; tegnKnapper(); if (økt.gjort) { if (autoPå() && !$('neste').hidden && (økt.linje[økt.i] || økt.kø.length)) fortsett(); else visNeste(); } },
     lær: () => {
       forlat();
       pauset = økt;
-      location.hash = `${økt.linje.rep.id}/laer/${økt.linje.slice(0, økt.i).map((t) => encodeURIComponent(t.san)).join(',')}`;
+      const sti = økt.linje.slice(0, økt.i);
+      // Den vanligste åpningen som har stillingen, når du ikke har valgt en selv.
+      const har = (v) => { let n = v.rot; for (const t of sti) n = n?.barn.find((b) => b.san === t.san); return n; };
+      const valg = økt.rep.merke ? økt.rep : valgene.find((v) => v.side === økt.linje.rep.side && har(v));
+      location.hash = `${valg.id}/laer/${sti.map((t) => encodeURIComponent(t.san)).join(',')}`;
     },
     lichess: () => { const nr = økt.ser ?? økt.i; forlat(); åpneLichess(økt.linje.slice(0, økt.i), nr, økt.linje.rep.side); },
   });
@@ -509,7 +494,7 @@ function giOpp() {
 // ---------- Bla i trekkene så langt ----------
 
 // økt.ser er hvor mange trekk som vises når du har bladd tilbake, og null når brettet står der du er. Å bla
-// er ikke hjelp, for det viser bare trekk som er spilt. økt.klar er sann når ingen brikker er på vei.
+// er ikke hjelp, for det viser bare trekk som er spilt. Det er det når trusler og ideer er på. økt.klar er sann når ingen brikker er på vei.
 function bla(til) {
   if (!økt?.klar) return;
   const { linje, i } = økt;
@@ -523,7 +508,16 @@ function bla(til) {
   brett.disableMoveInput();
   brett.setPosition(til ? linje[til - 1].fen : START, true);
   merkTrekk(linje[til - 1]);
-  tegnBla();
+  tegnKnapper();
+  visIdeerHer();
+}
+
+// Trusler og ideer følger med når du blar, så lenge knappen står på.
+function visIdeerHer() {
+  const t = økt.linje[økt.ser - 1];
+  if (!ideerPå || !t?.hjelp) return ryddBrettet();
+  if (!økt.gjort) økt.hjulpet = true; // planen kan peke på svaret
+  visIdeer(t.hjelp, t.fen, $('hjelp'));
 }
 
 function tilNå() {
@@ -533,7 +527,8 @@ function tilNå() {
   brett.setPosition(i ? linje[i - 1].fen : START, true);
   merkTrekk(linje[i - 1]);
   if (økt.gjort) return tegnSvar();
-  if (økt.gittOpp) giOpp(); else { tegnBla(); if (linje.parti && !økt.bommet) spørFeil(); }
+  ryddBrettet();
+  if (økt.gittOpp) giOpp(); else { tegnKnapper(); if (linje.parti && !økt.bommet) spørFeil(); }
   taImotTrekk();
 }
 
@@ -627,7 +622,7 @@ function noter(t) {
 
 // ---------- Oppstart ----------
 
-// Adressene: #apning, #midtspill og #sluttspill er fasene. #italiensk/laer er læremodus, og
+// Adressene: #apning, #midtspill og #sluttspill er fasene. #italiensk er artikkelen om åpningen, #italiensk/laer er læremodus, og
 // #italiensk/laer/e4,e5 åpner den i en bestemt stilling. #italiensk/ov/tilfeldig og #italiensk/ov/start
 // er treningsmodus. #prinsipp/sentrum er en artikkel. #feil/vidar er åpningsfeilene
 // i partiene til Vidar, og #feil/vidar/forrige er de fra før forrige samling. #alle er alle åpningene, og der velger læremodus farge: #alle/laer/hvit.
@@ -698,11 +693,14 @@ function rute() {
   if (id === 'sluttspill' && modus) {
     const lenke = [...$('sluttspill-liste').querySelectorAll('a')].find((a) => a.hash === `#sluttspill/${modus}`);
     if (!lenke) return erstatt('#sluttspill');
-    const navn = lenke.textContent.trim();
+    const gruppe = lenke.closest('details');
+    gruppe.open = true;
+    const navn = lenke.getAttribute('aria-label') ?? lenke.textContent.trim();
     vis('artikkel', navn);
     return åpneArtikkel({
       fil: `sluttspill/${modus}.html`,
       navn,
+      brikker: gruppe.querySelector('.sluttspill-brikker'),
       tilbake: { href: '#sluttspill', navn: FASER.sluttspill },
     });
   }
@@ -715,7 +713,6 @@ function rute() {
       listedybde = dybde;
       if (alle) {
         tegnÅpningsfeil(repertoarer);
-        tegnDybde($('dybdevalg'), alle);
         tegnListe();
       }
     }
@@ -725,21 +722,19 @@ function rute() {
     vis('artikkel', PRINSIPPER[modus]);
     return åpnePrinsipp(modus);
   }
-  const rep = id === 'feil' ? finnFeil(modus, slag, repertoarer) : id === 'alle' ? alle : repertoarer.find((r) => r.id === id && !r.feil);
+  const rep = id === 'feil' ? finnFeil(modus, slag, repertoarer) : id === 'alle' ? alle : valgene.find((r) => r.id === id);
   if (!rep && id === 'feil') return erstatt('#apning');
   if (!rep) return vis('forside');
-  // Eldre lenker peker på en side der man valgte modus. Nå ligger valget i lista.
   const feil = id === 'feil';
-  if (!feil && modus !== 'laer' && modus !== 'ov') return erstatt('#apning');
+  if (!feil && modus !== 'laer' && modus !== 'ov') return rep.merke ? åpneÅpning(rep) : erstatt('#apning');
   const lære = modus === 'laer';
   vis('øving', rep.navn);
-  $('tittel').textContent = rep.navn;
+  $('tittel').replaceChildren(...(rep.merke ? [merke(rep, 44)] : []), rep.navn);
   $('tilannen').textContent = lære ? 'Øv' : 'Lær';
   $('tilannen').href = `#${lære ? pauset?.adresse ?? `${rep.id}/ov` : `${rep.id}/laer`}`;
   $('tilannen').hidden = feil; // boka i knapperaden åpner stillingen i læremodus
   $('parti').hidden = $('feilvalg').hidden = !feil;
-  $('øvevalg').hidden = $('øvedybde').hidden = lære || feil;
-  if (!lære && !feil) tegnDybde($('øvedybde'), rep);
+  $('øvevalg').hidden = lære || feil;
   $('lærside').hidden = !lære;
   $('spillside').hidden = $('spillknapper').hidden = lære;
   $('lærknapper').hidden = !lære;
@@ -777,11 +772,12 @@ $('tema').onclick = () => {
 tegnPrinsipper();
 try {
   const oversikt = await (await fetch('repertoar/index.json', { cache: 'no-cache' })).json();
-  [repertoarer] = await Promise.all([Promise.all(oversikt.map(hent)), hentÅpningsfeil()]);
+  [repertoarer] = await Promise.all([Promise.all(oversikt.map(hent)), hentÅpningsfeil(), hentValg()]);
   alle = samle();
+  valgene = lagValg(alle.linjer, { w: alle.hvit.rot, b: alle.svart.rot });
   fetch('repertoar/feiltrekk/tekster.json', { cache: 'no-cache' }).then((s) => s.json()).then((f) => { feiltekster = f; }).catch(() => { /* standardtekstene holder */ });
 } catch {
-  $('liste').textContent = 'Repertoarene kunne ikke lastes. Sjekk at repertoar/index.json er gyldig.';
+  $('liste').textContent = 'Repertoarene kunne ikke lastes. Sjekk at repertoar/index.json og repertoar/valg.json er gyldige.';
 }
 addEventListener('hashchange', rute);
 rute();

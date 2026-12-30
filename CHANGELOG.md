@@ -1,5 +1,20 @@
 # Endringslogg
 
+- 2026-12-30: Underoverskriftene i sluttspill-lista viser bare målet. Gruppebokstaver og guidekoder står som før.
+- 2026-12-30: Sluttspillgruppene har fått bokstaver og guidene faste koder. For eksempel er A.1.1 vinst med sentrumsbonde og A.2.1 remis mot sentrumsbonde.
+- 2026-12-30: Sluttspill kan hukes av som mestret. Hver gruppe viser framdriften i en bar, og avhukingene lagres i nettleseren.
+- 2026-12-30: Sluttspill har nå 20 guider, fra bondekappløp og enkle matter til tårnsluttspillene Lucena og Philidor. De nye guidene begynner med en målfigur og avsluttes med en kontrollert Lichess-stilling.
+- 2026-12-30: Sluttspillguidene ligger under sammenleggbare overskrifter med brikkesymboler, sortert under «Hvordan vinne» og «Hvordan holde remis».
+- 2026-12-30: Sluttspill har fått guider for å holde remis mot en randbonde og sette matt med konge og tårn. Begge begynner med en målfigur og har en øvingsstilling på Lichess.
+- 2026-12-30: Glidebryteren for dybde er borte. Du øver alltid på hele linjene.
+- 2026-12-30: Trusler og ideer følger med når du blar tilbake i treningsmodus. Ser du dem før du har svart, teller ikke svaret som husket.
+- 2026-12-30: Vinst- og remisguiden for sentrumsbonden begynner med stillingen spilleren prøver å få til. Eksemplene viser hvordan målet avgjør neste trekk.
+- 2026-12-30: Brikkene i oppsettet vises over overskriften i sluttspillguidene.
+- 2026-12-30: Sentrumsbonden har fått en egen guide for å holde remis med svart, med brett vendt mot forsvareren og en øvingsstilling på Lichess. Den røde løperen i vinstguiden har skyggelagt stoff, frynser og en rull i enden.
+- 2026-12-30: Åpningene er delt opp slik vi møter dem, som siciliansk, fransk og London, og hver har fått et merke å huske den på. Merket følger med i læremodus, treningsmodus og åpningsfeilene. Hold over et trekk i lista, eller trykk på det, for å se stillingen. Åpningene står øverst, over prinsippene. Trykk på navnet for å lese hva åpningen går ut på, med planen vår, fellene og brett du kan spille gjennom.
+- 2026-12-30: Sluttspillkortet viser store brikker i to rader, med oppsett og mål ved siden av. «Legger en rød løper» i sentrumsbondeguiden viser bondens vei på brettet.
+- 2026-12-30: Sluttspillkortet viser oppsettet med brikkesymboler og angir at det er en sentrumsbonde.
+- 2026-12-30: Første sluttspillguide svarer på hvordan hvit vinner med en sentrumsbonde. Brettene viser veien rundt bonden, nøkkelfeltene, opposisjonen og forvandlingen.
 - 2026-12-30: Sluttspill har en liste fra enklest til vanskeligst. Først kommer konge og bonde mot konge, med nærbilde av de tre brikkene, interaktive eksempler på opposisjon, forvandling og matt, og en vinststilling å spille mot maskinen på Lichess.
 
 - 2026-12-30: Sida ber søkemotorer om ikke å ta den med, og KI-roboter og andre innsamlere om å holde seg unna.

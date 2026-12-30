@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><g id="form" stroke-linejoin="round" stroke-linecap="round"><path d="M50 7C67 7 71 22 69 34C82 45 84 64 77 81Q74 93 50 93T23 81C16 64 18 45 31 34C29 22 33 7 50 7Z" fill="#d8393b"/><circle cx="50" cy="29" r="14" fill="#f7cda9"/><ellipse cx="50" cy="67" rx="17" ry="19" fill="#ffcf5a"/></g></defs>
+<use href="#form" stroke="#fff" stroke-width="11"/>
+<use href="#form" stroke="#2a1522" stroke-width="3.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M36 27Q38 15 50 15T64 27Q56 26 50 18Q44 26 36 27Z" fill="#5b3d2a"/><circle cx="45" cy="30" r="1.8" fill="#2a1522"/><circle cx="55" cy="30" r="1.8" fill="#2a1522"/><path d="M46 36Q50 39 54 36" stroke="#2a1522" stroke-width="2.2"/><circle cx="50" cy="58" r="5" fill="#d8393b"/><circle cx="43" cy="65" r="5" fill="#d8393b"/><circle cx="57" cy="65" r="5" fill="#d8393b"/><circle cx="50" cy="64" r="3.5" fill="#fff"/><path d="M50 72V80M50 77L43 73M50 77L57 73" stroke="#1f9150" stroke-width="3"/><path d="M33 38Q50 50 67 38" stroke="#2a1522" stroke-width="3"/></g>
+</svg>

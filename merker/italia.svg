@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><g id="form" stroke-linejoin="round" stroke-linecap="round"><path d="M10 27C26 16 40 18 51 23S76 31 90 21V75C76 86 62 83 51 78S26 71 10 82Z" fill="#fff"/></g></defs>
+<use href="#form" stroke="#fff" stroke-width="11"/>
+<use href="#form" stroke="#2a1522" stroke-width="3.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><clipPath id="k"><path d="M10 27C26 16 40 18 51 23S76 31 90 21V75C76 86 62 83 51 78S26 71 10 82Z"/></clipPath><g clip-path="url(#k)" stroke="none"><rect x="0" y="0" width="37" height="100" fill="#1f9150"/><rect x="63" y="0" width="40" height="100" fill="#d8393b"/><path d="M30 10C40 14 46 20 52 23V79C44 76 38 73 30 72Z" fill="#000" opacity=".07"/></g><path d="M10 27C26 16 40 18 51 23S76 31 90 21V75C76 86 62 83 51 78S26 71 10 82Z" stroke="#2a1522" stroke-width="3.5"/></g>
+</svg>

@@ -3,6 +3,7 @@
 Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver på åpninger og taktikk her, og ser på sine egne partier. Tekst på sida er på norsk (bokmål).
 
 - **Repoet er offentlig, og alt på `main` er på nett etter et minutt eller to.** Ikke legg inn noe som ikke kan stå åpent.
+- **Sida skal være minst mulig finnbar.** Alle HTML-filer har `<meta name="robots">` med `noindex`, også nye. Ikke steng søkemotorene ute fra HTML-sidene i `robots.txt`, for da ser de ikke `noindex`.
 - **Rene filer, ingen byggesteg.** HTML, CSS og JavaScript-moduler. Biblioteker ligger i `vendor/` og endres ikke.
 - **Les [DESIGN.md](DESIGN.md) før du endrer utseendet.** Særlig: aldri emoji, ikoner er bare til knapper, og svar på de fire spørsmålene øverst der før du legger til noe nytt.
 - **Nye åpninger** legges til slik [README.md](README.md) viser. Ikke finn på trekk eller forklaringer uten å si fra om at de må sjekkes.

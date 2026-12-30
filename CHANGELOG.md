@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2026-12-30: Sida ber søkemotorer om ikke å ta den med, og KI-roboter og andre innsamlere om å holde seg unna.
 - 2026-12-29: Øvinga bruker nå alle fem prinsippene. «Utfordre sentrum» viser når vi bør angripe motstanderens bønder. Nye hint og forklaringer viser også når det lønner seg å gjøre unntak, som å flytte samme springer to ganger.
 - 2026-12-29: Utvidet de fire åpningene fra 170 til 452 øvingsstillinger. Hovedlinjene går lenger, og alle de nye stillingene har piler, hint og forklaringer på vanlige feiltrekk.
 - 2026-12-29: Du kan dra i «Dybde» for å velge hvor langt inn i linjene du vil øve, både over åpningene og mens du øver. Ved siden av står hvor mange trekk det er. Hvit og svart står i hver sin kolonne under «Alle åpninger». Under prinsippene står en figur av hver av oss, mer eller mindre mørbanka etter hvor mange åpningstrekk som var riktige i egne partier. Trykk på figuren for å gå gjennom partiene der vi gikk ut av repertoaret, se når og mot hvem det var, og finne det riktige trekket. Hodene står også i ratinggrafen. I læremodus vises alt motstanderen kan svare med grå piler, som øyet slår av og på.

@@ -106,7 +106,7 @@ Under prinsippene står det hvor mange av åpningstrekkene i partiene våre på 
 Alt vi kan øve på, har to moduser:
 
 - **Læremodus** er til når vi møtes og snakker sammen. For åpningene er det et brett og en meny med trekkene videre. Vi blar ved å flytte brikkene, trykke i menyen eller bruke piltastene, og ingenting blir rettet eller telt.
-- **Treningsmodus** er drill, alene. Du får en stilling og må finne trekket selv, også når det er nytt. «Tilfeldig» gir én stilling om gangen, og «Fra start» gir hele linjer. En økt er ti stillinger eller linjer.
+- **Treningsmodus** er drill, alene. Du får en stilling og må finne trekket selv, også når det er nytt. «Tilfeldig» gir én stilling om gangen, og «Fra start» gir hele linjer. Starter stillingen midt i en linje, spilles trekkene fram til den av først. Et trykk på brettet eller en piltast hopper over. En økt er ti stillinger eller linjer.
 
 Knapperaden over brettet er den samme i begge: riktig trekk, trusler og ideer, automatisk neste, åpne i læremodus og åpne i Lichess. Det som ikke gjelder, er låst. Under brettet står trekkene så langt. Der, eller med piltastene, blar du fram og tilbake uten at det påvirker svaret. Lenken til Lichess tar med hele linja, og åpner den på stillingen du ser på. I treningsmodus er ideene låst til trekket er gjort. Øyet er da «gi opp»: det viser trekket, og svaret teller ikke som husket. Åpner du stillingen i læremodus eller Lichess før du har svart, teller ikke svaret, og økta venter til du kommer tilbake.
 

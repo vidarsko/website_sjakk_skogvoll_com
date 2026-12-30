@@ -3,8 +3,8 @@
 import { Chess } from '../vendor/chess.js';
 import { COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { MARKER_TYPE } from '../vendor/cm-chessboard/src/extensions/markers/Markers.js';
-import * as framgang from './framgang.js?v=20261230-120445';
-import { $, vent, hentBrett, snu, heia, merkTrekk, piltaster } from './brett.js?v=20261230-120445';
+import * as framgang from './framgang.js?v=20261230-122715';
+import { $, vent, hentBrett, snu, heia, merkTrekk, piltaster } from './brett.js?v=20261230-122715';
 
 const PIL = { G: { class: 'arrow-idé' }, R: { class: 'arrow-trussel' } };
 const RING = { G: { ...MARKER_TYPE.circle, class: 'marker-idé' }, R: { ...MARKER_TYPE.circle, class: 'marker-trussel' } };

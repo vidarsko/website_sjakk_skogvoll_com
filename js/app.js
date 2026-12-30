@@ -1,20 +1,22 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-120445';
-import * as framgang from './framgang.js?v=20261230-120445';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-120445';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-120445';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-120445';
-import { minibrett } from './minibrett.js?v=20261230-120445';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-120445';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-120445';
-import { åpneLære, lukkLære } from './laer.js?v=20261230-120445';
-import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-120445';
-import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-120445';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-122715';
+import * as framgang from './framgang.js?v=20261230-122715';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-122715';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-122715';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-122715';
+import { minibrett } from './minibrett.js?v=20261230-122715';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-122715';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-122715';
+import { åpneLære, lukkLære } from './laer.js?v=20261230-122715';
+import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-122715';
+import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-122715';
 
 const PER_ØKT = 10;
 const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
+const AVSPILLING = { start: 300, mellom: 70 }; // pausene når trekkene fram til stillingen spilles av
+const roligBrett = matchMedia('(prefers-reduced-motion: reduce)');
 
 let repertoarer = [];
 let alle = null; // alle åpningene samlet
@@ -228,7 +230,7 @@ function nyLinje() {
   Object.assign(økt, { linje, i: linje.fra ?? 0, gjort: null, talt: false, bomILinja: false });
   nyttTrekk();
   hentFeil(linje.rep);
-  tegnStilling();
+  tegnStilling(true);
 }
 
 // Fra menyen: partiet du velger, og så de som er igjen etter det, og til slutt de før.
@@ -243,7 +245,8 @@ function velgParti(linje) {
 const tegnMeny = () => { if (økt.rep.id === 'feil') tegnFeilmeny(økt.rep, økt.linje, økt.rettet, velgParti); };
 
 // Setter opp brettet og partiskjemaet slik økta står nå. Brukes også når du kommer tilbake til en økt.
-async function tegnStilling() {
+// Er stillingen ny, og starter den midt i en linje, spilles trekkene fram til den av først.
+async function tegnStilling(ny = false) {
   const denne = økt;
   const { linje, i } = økt;
   const { side } = linje.rep;
@@ -252,6 +255,7 @@ async function tegnStilling() {
   if (linje.parti) tegnParti(linje);
   økt.klar = false;
   økt.ser = null;
+  økt.avspilling = null;
   $('trekkliste').replaceChildren();
   $('neste').hidden = true;
   ryddBrettet();
@@ -259,9 +263,13 @@ async function tegnStilling() {
   brett.removeMarkers();
   await snu(side === 'w' ? COLOR.white : COLOR.black);
   if (økt !== denne || økt.linje !== linje) return;
-  brett.setPosition(i ? linje[i - 1].fen : START, false);
-  linje.slice(0, i).forEach(noter);
-  if (i) merkTrekk(linje[i - 1]);
+  if (ny && i && !roligBrett.matches) {
+    if (!await spillAv()) return;
+  } else {
+    brett.setPosition(i ? linje[i - 1].fen : START, false);
+    linje.slice(0, i).forEach(noter);
+    if (i) merkTrekk(linje[i - 1]);
+  }
   visLinje();
   if (økt.gjort) return etterTrekket(true);
   spør();
@@ -269,19 +277,47 @@ async function tegnStilling() {
   if (økt.gittOpp) giOpp();
 }
 
+// Viser hvordan stillingen har oppstått, trekk for trekk. økt.i står der økta er hele tida, så du kan gå til
+// læremodus eller Lichess imens. Et trykk på brettet eller en piltast hopper til stillingen.
+// Svarer false når du har gått videre til noe annet før den er ferdig.
+async function spillAv() {
+  const denne = økt;
+  const { linje, i } = økt;
+  const avspilling = økt.avspilling = { hopp: false };
+  const gyldig = () => økt === denne && økt.avspilling === avspilling;
+  brett.setPosition(START, false);
+  si('Slik oppsto stillingen.', '');
+  visLinje(0);
+  tegnKnapper();
+  await vent(AVSPILLING.start);
+  for (let n = 0; n < i; n += 1) {
+    if (!gyldig()) return false;
+    noter(linje[n]);
+    merkTrekk(linje[n]);
+    visLinje(n + 1);
+    await brett.setPosition(linje[n].fen, !avspilling.hopp);
+    if (!avspilling.hopp) await vent(AVSPILLING.mellom);
+  }
+  if (!gyldig()) return false;
+  økt.avspilling = null;
+  return true;
+}
+const hoppOver = () => { if (økt?.avspilling) økt.avspilling.hopp = true; };
+$('brett').addEventListener('pointerdown', hoppOver);
+
 function visFramdrift() {
   $('framdrift').max = økt.antall;
   $('framdrift').value = økt.ferdige;
 }
 
-const nøyaktig = () => økt.linje.slice(0, økt.i).findLast((t) => t.navn)?.navn ?? '';
+const nøyaktig = (antall = økt.i) => økt.linje.slice(0, antall).findLast((t) => t.navn)?.navn ?? '';
 
 // Merket for linja du er i, når du øver på alle åpningene. Har du valgt en, står merket i tittelen.
-function visLinje() {
+function visLinje(antall = økt.i) {
   $('linjenavn').hidden = økt.rep.id !== 'alle';
   if (økt.rep.id !== 'alle') return;
-  const valg = kjent(økt.linje.rep.side, økt.linje.slice(0, økt.i));
-  const navn = nøyaktig();
+  const valg = kjent(økt.linje.rep.side, økt.linje.slice(0, antall));
+  const navn = nøyaktig(antall);
   const b = document.createElement('b');
   b.textContent = valg?.navn ?? navn;
   $('linjenavn').replaceChildren(...(valg ? [merke(valg, 36)] : []), b, valg && navn !== valg.navn ? navn : '');
@@ -419,7 +455,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-120445#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-122715#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
@@ -456,7 +492,7 @@ function tegnKnapper() {
   // Knappene gjelder stillingen du er i, så brettet går dit først om du har bladd tilbake.
   const herfra = (handling) => () => { tilNå(); handling(); };
   settKnapper({
-    fasit: gjort ? { på: Boolean(økt.visFasit) } : { på: Boolean(økt.gittOpp), navn: 'Gi opp og vis trekket', låst: vårTur() ? '' : 'vent på motstanderen' },
+    fasit: gjort ? { på: Boolean(økt.visFasit) } : { på: Boolean(økt.gittOpp), navn: 'Gi opp og vis trekket', låst: økt.avspilling ? 'vent på stillingen' : vårTur() ? '' : 'vent på motstanderen' },
     ideer: blar ? { på: ideerPå } : { på: Boolean(økt.visIdeer), låst: låst || (gjort.hjelp ? '' : 'ikke skrevet ennå') },
     auto: { på: autoPå() },
   }, {
@@ -497,6 +533,7 @@ function giOpp() {
 // økt.ser er hvor mange trekk som vises når du har bladd tilbake, og null når brettet står der du er. Å bla
 // er ikke hjelp, for det viser bare trekk som er spilt. Det er det når trusler og ideer er på. økt.klar er sann når ingen brikker er på vei.
 function bla(til) {
+  hoppOver();
   if (!økt?.klar) return;
   const { linje, i } = økt;
   til = Math.max(0, Math.min(til, i));

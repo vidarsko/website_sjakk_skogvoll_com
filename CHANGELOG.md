@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2026-12-30: Åpningsfeil du har rettet, blir husket i nettleseren. «Rett opp» på figuren viser hvor mange som er igjen, og gjennomgangen begynner på den første du ikke har rettet. Du kan fortsatt velge et rettet parti i menyen.
 - 2026-12-30: I treningsmodus for åpningene kan du bla tilbake også mens trekkene fram til stillingen spilles av. På mobil står knappene som blar, rett under brettet, så du slipper å rulle ned til dem.
 - 2026-12-30: Når en stilling i treningsmodus for åpningene starter midt i en linje, spilles trekkene fram til den av først, så du ser hvordan den har oppstått. Det gjelder åpningsfeilene også. Trykk på brettet eller pil høyre for å hoppe rett til stillingen. Er redusert bevegelse slått på i nettleseren, vises stillingen med en gang.
 - 2026-12-30: Artiklene om åpningene forteller hva vi håper å oppnå på sikt, og viser det på brettet, noen trekk etter at repertoaret slutter. Hold over ord som «c-linja» eller «springeren på a5», eller trykk på dem, for å se dem på brettet. Det gjelder oppsettet også.

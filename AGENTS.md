@@ -14,7 +14,7 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 - **Spør spilleren før partiene brukes.** `"taktikk": true` i `spillere.json` gjør at det en spiller overså, vises åpent på nett. Sett det bare når spilleren selv har sagt ja. Navn på motstandere og lenker til partier skal aldri lagres. I åpningsfeilene slår nettleseren dem opp hos chess.com når sida vises.
 - **Åpningsfeil og figurer** vises bare for den som selv har sagt ja, med `"apninger": true` og `"figur"` i `spillere.json`. Vidar, Daniel og Olav har sagt ja. Figuren til en som ikke har sagt ja, skal ikke ligge i repoet.
 - **Ikke endre `taktikk/egne.json`, `data/apningsfeil.json` eller `data/ratinger.json` for hånd.** Nattlige jobber på GitHub skriver dem og committer til `main`, så hent ned før du pusher.
-- **Framgangen** ligger i `localStorage` hos den enkelte, under nøkkelen `sjakk-framgang-v1`. Endres formatet, må gammel framgang tas vare på.
+- **Framgangen** ligger i `localStorage` hos den enkelte, under nøkkelen `sjakk-framgang-v1`. Åpningsfeil som er rettet, ligger under `sjakk-rettet-v1`. Endres formatet, må gammel framgang tas vare på.
 - **Kjør `python3 verktoy/ny_versjon.py` før du pusher endringer i `css/`, `js/` eller `ikoner.svg`.** Ellers kan nettleseren blande nye og gamle filer i ti minutter, og sida blir blank.
 - Endringer pushes rett til `main`, uten pull request.
 - Skriv en linje øverst i [CHANGELOG.md](CHANGELOG.md) når noe endres for dem som bruker sida.

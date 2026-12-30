@@ -1,17 +1,17 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-123141';
-import * as framgang from './framgang.js?v=20261230-123141';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-123141';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-123141';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-123141';
-import { minibrett } from './minibrett.js?v=20261230-123141';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-123141';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-123141';
-import { åpneLære, lukkLære } from './laer.js?v=20261230-123141';
-import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-123141';
-import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-123141';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-145536';
+import * as framgang from './framgang.js?v=20261230-145536';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-145536';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-145536';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-145536';
+import { minibrett } from './minibrett.js?v=20261230-145536';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-145536';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny, erRettet, lagreRettet } from './feil.js?v=20261230-145536';
+import { åpneLære, lukkLære } from './laer.js?v=20261230-145536';
+import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-145536';
+import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-145536';
 
 const PER_ØKT = 10;
 const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
@@ -194,9 +194,13 @@ function stillinger(rep) {
   return [...ut.values()];
 }
 
+// Feilene som er igjen. Er alle rettet, kan du gå gjennom dem på nytt.
+const urettet = (linjer) => (linjer.every(erRettet) ? [...linjer] : linjer.filter((l) => !erRettet(l)));
+const antallRettet = (rep) => rep.linjer.filter(erRettet).length;
+
 // Først trekkene du er i ferd med å glemme, så nye fra de første trekkene og innover, og til slutt resten.
 function velg(rep, modus) {
-  if (rep.id === 'feil') return [...rep.linjer]; // alle partiene, det nyeste først
+  if (rep.id === 'feil') return urettet(rep.linjer); // det nyeste først
   if (modus === 'start') {
     const linjer = rep.linjer.filter(klar);
     const fra = linjer.length ? linjer : rep.linjer;
@@ -217,7 +221,8 @@ function start(rep, modus, adresse) {
 function nyØkt(rep, modus, adresse) {
   brett = hentBrett();
   const kø = velg(rep, modus);
-  økt = { rep, modus, adresse, kø, ferdige: 0, antall: kø.length, rettet: new Set() };
+  const feil = rep.id === 'feil';
+  økt = { rep, modus, adresse, kø, ferdige: feil ? antallRettet(rep) : 0, antall: feil ? rep.linjer.length : kø.length };
   nyLinje();
 }
 
@@ -237,12 +242,12 @@ function nyLinje() {
 function velgParti(linje) {
   const { linjer } = økt.rep;
   const n = linjer.indexOf(linje);
-  økt.kø = [linje, ...[...linjer.slice(n + 1), ...linjer.slice(0, n)].filter((l) => !økt.rettet.has(l))];
+  økt.kø = [linje, ...urettet([...linjer.slice(n + 1), ...linjer.slice(0, n)])];
   økt.klokke = (økt.klokke ?? 0) + 1; // stopper den automatiske
   nyLinje();
 }
 
-const tegnMeny = () => { if (økt.rep.id === 'feil') tegnFeilmeny(økt.rep, økt.linje, økt.rettet, velgParti); };
+const tegnMeny = () => { if (økt.rep.id === 'feil') tegnFeilmeny(økt.rep, økt.linje, velgParti); };
 
 // Setter opp brettet og partiskjemaet slik økta står nå. Brukes også når du kommer tilbake til en økt.
 // Er stillingen ny, og starter den midt i en linje, spilles trekkene fram til den av først.
@@ -455,7 +460,7 @@ function etterTrekket(tilbake = false) {
   si(`${gjort.san} er riktig.`, gjort.kommentar, 'riktig', gjort.prinsipp);
   if (slutt && !økt.talt) {
     økt.talt = true;
-    if (linje.parti) { økt.rettet.add(linje); økt.ferdige = økt.rettet.size; tegnMeny(); } else {
+    if (linje.parti) { lagreRettet(linje); økt.ferdige = antallRettet(økt.rep); tegnMeny(); } else {
       if (økt.bomILinja) { økt.kø.push(linje); økt.antall += 1; }
       økt.ferdige += 1;
     }
@@ -479,7 +484,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-123141#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-145536#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });

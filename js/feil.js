@@ -1,8 +1,8 @@
 // Åpningsfeil: hvor vi gikk ut av repertoaret i våre egne partier. verktoy/finn_apningsfeil.py finner dem hver
 // uke. Figurene under prinsippene er inngangen, og bak hver av dem ligger partiene til den spilleren. Selve
 // gjennomgangen er treningsmodus i app.js, med ett parti for hver linje.
-import { $ } from './brett.js?v=20261230-123141';
-import { kjent, merke } from './valg.js?v=20261230-123141';
+import { $ } from './brett.js?v=20261230-145536';
+import { kjent, merke } from './valg.js?v=20261230-145536';
 
 const FIL = 'data/apningsfeil.json';
 const RÅ = `https://raw.githubusercontent.com/vidarsko/website_sjakk_skogvoll_com/main/${FIL}`;
@@ -23,6 +23,19 @@ const json = async (url, valg) => { const s = await fetch(url, valg); if (!s.ok)
 const dato = (t, form = { day: 'numeric', month: 'long' }) => new Date(t).toLocaleDateString('nb-NO', { timeZone: 'Europe/Oslo', ...form });
 const klokka = (t) => new Date(t).toLocaleTimeString('nb-NO', { timeZone: 'Europe/Oslo', hour: '2-digit', minute: '2-digit' });
 const adressen = (s) => s.navn.toLowerCase();
+
+// Feilene du har rettet, ligger i nettleseren din, som framgangen. De teller bare for deg, ikke for figuren.
+const LAGER = 'sjakk-rettet-v1';
+let rettede = {};
+const lesRettede = () => { try { rettede = { ...rettede, ...JSON.parse(localStorage.getItem(LAGER)) }; } catch { /* tomt eller sperret lager */ } };
+lesRettede();
+const feilId = ({ parti }) => `${parti.spiller.navn}/${parti.tid}/${parti.linje}`;
+export const erRettet = (linje) => feilId(linje) in rettede;
+export function lagreRettet(linje) {
+  lesRettede(); // en annen fane kan ha rettet noe imens
+  rettede[feilId(linje)] = Date.now();
+  try { localStorage.setItem(LAGER, JSON.stringify(rettede)); } catch { /* sperret lager */ }
+}
 
 // Den ukentlige jobben kan ikke starte en ny utlegging av sida, så på nett leses fila rett fra repoet.
 export async function hentÅpningsfeil() {
@@ -65,7 +78,9 @@ function figur(spiller, repertoarer) {
   const sum = r.riktige + r.feil.length;
   const prosent = sum ? (100 * r.riktige) / sum : 0;
   const nivå = sum < FÅ ? 0 : 1 + GRENSER.filter((g) => prosent >= g).length;
-  const nå = linjene(data, spiller, repertoarer).length;
+  const feil = linjene(data, spiller, repertoarer);
+  const nå = feil.length;
+  const igjen = feil.filter((l) => !erRettet(l)).length;
   const før = linjene(data.forrige, spiller, repertoarer).length;
   const inni = el(nå || før ? 'a' : 'div');
   if (nå || før) inni.href = `#feil/${encodeURIComponent(adressen(spiller))}${nå ? '' : '/forrige'}`;
@@ -80,7 +95,7 @@ function figur(spiller, repertoarer) {
   fyll.style.setProperty('--fargetone', 28 + 117 * Math.max(0, (prosent - 40) / 60));
   strek.append(fyll);
   inni.append(el('b', spiller.navn), strek, el('span', sum ? `${r.riktige} av ${sum} riktige` : 'Ingen partier ennå'));
-  if (nå || før) inni.append(el('span', nå ? `Rett opp ${nå} feil` : 'Se forrige samling', 'rett'));
+  if (nå || før) inni.append(el('span', nå ? (igjen ? `Rett opp ${igjen} feil` : 'Alle feil er rettet') : 'Se forrige samling', 'rett'));
   const li = el('li');
   li.append(inni);
   return li;
@@ -135,8 +150,8 @@ export function tegnParti(linje) {
   });
 }
 
-// Menyen med alle partiene. rettet er de du har svart riktig på i denne økta.
-export function tegnFeilmeny(rep, valgt, rettet, velg) {
+// Menyen med alle partiene, også de du har rettet.
+export function tegnFeilmeny(rep, valgt, velg) {
   $('feilperiode').hidden = !data.forrige?.spillere[rep.spiller.navn]?.feil.length;
   for (const a of $('feilperiode').children) {
     a.href = `#feil/${encodeURIComponent(adressen(rep.spiller))}${a.dataset.periode === 'nå' ? '' : '/forrige'}`;
@@ -148,7 +163,7 @@ export function tegnFeilmeny(rep, valgt, rettet, velg) {
     const k = el('button');
     const mot = el('span', åpningen(linje));
     k.dataset.tid = parti.tid;
-    k.append(...(merket(linje, 24).length ? merket(linje, 24) : [el('i', '', 'merke')]), el('b', nummer(linje) + parti.spilt), mot, rettet.has(linje) ? el('small', 'Rettet', 'rettet') : el('small', dato(parti.tid * 1000, { day: 'numeric', month: 'short' })));
+    k.append(...(merket(linje, 24).length ? merket(linje, 24) : [el('i', '', 'merke')]), el('b', nummer(linje) + parti.spilt), mot, erRettet(linje) ? el('small', 'Rettet', 'rettet') : el('small', dato(parti.tid * 1000, { day: 'numeric', month: 'short' })));
     if (linje === valgt) k.setAttribute('aria-current', 'true');
     k.onclick = () => velg(linje);
     slåOpp(parti).then((m) => { if (m) mot.textContent = `mot ${m.navn}`; });

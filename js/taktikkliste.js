@@ -1,6 +1,6 @@
 // Taktikklista på forsida.
-import { minibrett } from './minibrett.js?v=20261230-123141';
-import { hentValg, status } from './oppgaver.js?v=20261230-123141';
+import { minibrett } from './minibrett.js?v=20261230-145536';
+import { hentValg, status } from './oppgaver.js?v=20261230-145536';
 
 const liste = document.getElementById('taktikkliste');
 

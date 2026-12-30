@@ -1,7 +1,7 @@
 // Valgene i lista over åpninger: ett navn og ett merke for hver. repertoar/valg.json sier hvilke trekk som
 // fører til hvert valg. Den lengste begynnelsen som passer, vinner, og en tom begynnelse tar resten. Linjene
 // ligger fortsatt i PGN-filene, så framgangen er den samme uansett hvor du øver på et trekk.
-import { trekknapp } from './stillingsvindu.js?v=20261230-112224';
+import { trekknapp } from './stillingsvindu.js?v=20261230-114531';
 
 let valgene = [];
 const eneste = new Map(); // trekkene så langt → valget, eller null når flere valg er mulige
@@ -29,6 +29,9 @@ const valgFor = (linje) => finn(linje.rep.side, trekkene(linje));
 
 // Valget når trekkene så langt bare kan høre til ett av dem. Ellers null, så merket aldri røper noe.
 export const kjent = (side, trekk) => eneste.get(`${side} ${trekk.map((t) => t.san).join(' ')}`) ?? null;
+
+// Valget når det siste trekket er det som avgjør det, som d4 i skotsk. Ellers null.
+export const avgjort = (side, trekk) => (kjent(side, trekk.slice(0, -1)) ? null : kjent(side, trekk));
 
 // Treet med bare de linjene som hører til valget.
 function beskjær(node, valg, trekk = [], forelder = undefined) {
@@ -63,6 +66,18 @@ export function merke(valg, størrelse) {
   ramme.dataset.tips = valg.hvorfor;
   ramme.append(bilde);
   return ramme;
+}
+
+// Merket i partiskjemaet, ved trekket som avgjorde åpningen. Skjemaet ruller bortover og ville klippet
+// den vanlige boblen, så her viser nettleseren teksten selv.
+export function skjemamerke(side, trekk) {
+  const valg = avgjort(side, trekk);
+  if (!valg) return [];
+  const m = merke(valg, 20);
+  delete m.dataset.tips;
+  m.title = `${valg.navn}. ${valg.hvorfor}`;
+  m.firstChild.alt = valg.navn;
+  return [m];
 }
 
 // Trekkene som kjennetegner valget, som knapper som viser stillingen. I «vis» står hvert trekk i krøllparentes

@@ -2,10 +2,10 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261230-112224';
-import { visIdeer, fjernLapper } from './lapper.js?v=20261230-112224';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-112224';
-import { kjent, merke } from './valg.js?v=20261230-112224';
+import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261230-114531';
+import { visIdeer, fjernLapper } from './lapper.js?v=20261230-114531';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-114531';
+import { kjent, avgjort, merke, skjemamerke } from './valg.js?v=20261230-114531';
 
 const MULIG = { class: 'arrow-mulig' };
 
@@ -107,7 +107,7 @@ function tegn() {
         li.append(nr);
         kolonner.push(li);
       }
-      const k = knapp(navnPå(t), () => gå(t));
+      const k = knapp([...navnPå(t), ...skjemamerke(rep.side, stien(t))], () => gå(t));
       if (t === node) k.setAttribute('aria-current', 'step');
       kolonner.at(-1).append(k);
     }
@@ -132,7 +132,7 @@ function tegn() {
     const li = document.createElement('li');
     const trekk = document.createElement('b');
     trekk.append(...navnPå(t));
-    const nytt = rep.id === 'alle' && !valg && kjent(rep.side, [...sti, t]);
+    const nytt = avgjort(rep.side, [...sti, t]);
     li.append(knapp([...(nytt ? [merke(nytt, 24)] : []), trekk, ...(t.navn ? [t.navn] : nytt ? [nytt.navn] : [])], () => gå(t)));
     return li;
   })), $('ettilbake'));

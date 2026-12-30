@@ -286,6 +286,7 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 #trekkliste, #sti { display: flex; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
 .skjema li { flex: none; min-width: 60px; border-left: 1px solid var(--linje); } .skjema li > :first-child { padding-left: 8px; color: var(--dempet); font-size: 14px; }
 .skjema li > :not(:first-child) { justify-self: start; height: 28px; margin: 0 4px 0 2px; padding: 0 6px; border: 0; border-radius: 2px; background: none; font-size: 15px; font-weight: 700; line-height: 28px; white-space: nowrap; }
+.skjema .merke { display: inline-block; margin-left: 4px; vertical-align: -4px; }
 #sti button, #trekkliste button { cursor: pointer; transition: background-color var(--mykt); } #sti button:hover, #trekkliste button:hover { background: var(--tone); }
 #trekkliste li:last-child > span:last-child:not(:first-child), .skjema li button[aria-current], .skjema li button[aria-current]:hover { background: var(--smør); color: #24101E; }
 

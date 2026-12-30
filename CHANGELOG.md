@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2026-12-30: Artiklene om åpningene forteller hva vi håper å oppnå på sikt, og viser det på brettet, noen trekk etter at repertoaret slutter. Hold over ord som «c-linja» eller «springeren på a5», eller trykk på dem, for å se dem på brettet. Det gjelder oppsettet også.
 - 2026-12-30: Strategi under Midtspill, som prototyp: «Bondekjeden» i fransk, med en læreside og åtte stillinger der du skal finne planen. «Velg plan» gir alternativer, og sier hvorfor de andre er feil akkurat her. «Skjult plan» viser bare stillingen til du ber om svaret.
 - 2026-12-30: Merket til åpningen står i partiskjemaet ved trekket som avgjør den, som det skotske flagget ved d4. Det gjelder i læremodus, treningsmodus og åpningsfeilene.
 - 2026-12-30: Hold over merket til en åpning for å se hvorfor det er akkurat den tegningen, for eksempel hvorfor Caro-Kann er en kaffekanne.

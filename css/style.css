@@ -201,6 +201,7 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 .figurbrett .løper .løper-kant { fill: none; stroke: var(--smør); stroke-width: 1.4; stroke-linecap: round; }
 .artikkel .metafor { border: 0; padding: 0; background: none; color: var(--lenke); font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
 .artikkel .metafor:hover, .artikkel .metafor[aria-pressed="true"] { text-decoration-style: solid; }
+.artikkel section figure { margin-top: 12px; }
 .artikkel .spør { margin: 36px 0 28px; font-weight: 700; }
 .figurbrett { display: block; width: 100%; } .figurbrett .lys { fill: var(--rute-lys); } .figurbrett .mørk { fill: var(--rute-mørk); } .figurbrett .ramme { fill: none; stroke: var(--ramme); stroke-width: 2; } .figurbrett text { fill: var(--dempet); font-size: 13px; font-weight: 600; text-anchor: middle; }
 .figurbrett .idé { stroke: var(--tegn-idé); } .figurbrett .trussel { stroke: var(--tegn-trussel); } .figurbrett path { fill: none; stroke-width: 7; opacity: .9; } .figurbrett path.trussel { stroke-dasharray: 11 6; } .figurbrett polygon { stroke: none; opacity: .9; } .figurbrett polygon.idé { fill: var(--tegn-idé); } .figurbrett polygon.trussel { fill: var(--tegn-trussel); } .figurbrett circle { fill: none; stroke-width: 4; }

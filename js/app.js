@@ -1,17 +1,17 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-115249';
-import * as framgang from './framgang.js?v=20261230-115249';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-115249';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-115249';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-115249';
-import { minibrett } from './minibrett.js?v=20261230-115249';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-115249';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-115249';
-import { åpneLære, lukkLære } from './laer.js?v=20261230-115249';
-import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-115249';
-import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-115249';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-120445';
+import * as framgang from './framgang.js?v=20261230-120445';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-120445';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-120445';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-120445';
+import { minibrett } from './minibrett.js?v=20261230-120445';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-120445';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-120445';
+import { åpneLære, lukkLære } from './laer.js?v=20261230-120445';
+import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-120445';
+import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-120445';
 
 const PER_ØKT = 10;
 const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
@@ -419,7 +419,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-115249#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-120445#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });

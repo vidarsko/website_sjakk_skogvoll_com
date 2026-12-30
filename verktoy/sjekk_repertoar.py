@@ -146,8 +146,50 @@ def valgenes_stillinger():
     return ut
 
 
+def sjekk_tegn(sted, brett, tegn, side):
+    """Piler og ringer: G er vår brikke, og R er motstanderens."""
+    for farge, fra, til in re.findall(r"\b([GR])([a-h][1-8])([a-h][1-8])?", tegn):
+        brikke = brett.piece_at(chess.parse_square(fra))
+        if til and (not brikke or (brikke.color == side) != (farge == "G")):
+            meld("FEIL", sted, f"pila {farge}{fra}{til} har feil farge eller tom rute")
+        elif til and not kan_gå(brett, chess.parse_square(fra), chess.parse_square(til)):
+            meld("SE PÅ", sted, f"{fra}{til} går ikke nå")
+        elif brikke and (brikke.color == side) != (farge == "G"):
+            meld("FEIL", sted, f"ringen {farge}{fra} har feil farge")
+
+
+def sjekk_deler(sted, tekst):
+    """Delene der ordene peker på brettet. Gir planstillingene og svarene våre i dem til --motor."""
+    svar = []
+    for del_ in re.findall(r"<section[^>]*>(.*?)</section>", tekst, re.S):
+        figurer = re.findall(r"<figure([^>]*)>", del_)
+        if len(figurer) != 1:
+            meld("FEIL", sted, f"en del har {len(figurer)} brett, skal ha ett")
+            continue
+        a = dict(re.findall(r'data-(\w+)="([^"]*)"', figurer[0]))
+        side, brett, stillinger = a.get("side") != "b", chess.Board(), []
+        for san in a.get("fra", "").split():
+            brett.push_san(san)
+        stillinger.append(brett.copy())
+        for san in a["trekk"].split():
+            if "fra" in a and brett.turn == side:
+                svar.append((brett.fen(), [san], sted + " plan"))
+            brett.push_san(san)
+            stillinger.append(brett.copy())
+        for knapp in re.findall(r'data-metafor="([^"]*)"', del_):
+            for rute in knapp.split("|"):
+                nr, tegn = re.match(r"(\d+ )?(.*)", rute.strip()).groups()
+                n = int(nr) if nr else len(stillinger) - 1
+                if n >= len(stillinger) or (not n and "fra" not in a):
+                    meld("FEIL", sted, f"«{knapp}» viser et trekk som ikke finnes")
+                    continue
+                sjekk_tegn(f"{sted} «{knapp}»", stillinger[n], tegn, side)
+        sjekk_tegn(f"{sted} plan", brett, a.get("tegn", "") if "fra" in a else "", side)
+    return svar
+
+
 def sjekk_artikler(bøker):
-    valg = valgenes_stillinger()
+    valg, planer = valgenes_stillinger(), []
     for id_ in valg:
         if not (ROT / "apninger" / f"{id_}.html").exists():
             meld("FEIL", f"apninger/{id_}.html mangler")
@@ -156,8 +198,10 @@ def sjekk_artikler(bøker):
         for id_, trekk in re.findall(r'href="#([^"/]+)/laer/([^"]*)"', tekst):
             if trekk.replace(",", " ") not in valg.get(id_, ()):
                 meld("FEIL", sted, f"lenka #{id_}/laer/{trekk} finnes ikke i læremodus")
+        planer += sjekk_deler(sted, tekst)
         for figur in re.findall(r"<figure([^>]*)>", tekst):
-            trekk = re.search(r'data-trekk="([^"]*)"', figur)
+            # En plan går videre enn repertoaret, så der er det bare veien fram som må være med.
+            trekk = re.search(r'data-fra="([^"]*)"', figur) or re.search(r'data-trekk="([^"]*)"', figur)
             if not trekk:
                 continue
             igjen = [b for b in bøker]
@@ -167,6 +211,8 @@ def sjekk_artikler(bøker):
                 brett.push_san(san)
             if not igjen:
                 meld("FEIL", sted, trekk[1], "er ikke i repertoaret")
+            if "data-fra" in figur:
+                continue
             side = 'data-side="b"' not in figur
             tegn = re.search(r'data-tegn="([^"]*)"', figur)
             for farge, fra, til in re.findall(r"([GR])([a-h][1-8])([a-h][1-8])", tegn[1] if tegn else ""):
@@ -176,6 +222,7 @@ def sjekk_artikler(bøker):
                     meld("FEIL", sted, f"pila {farge}{fra}{til} har feil farge eller tom rute:", trekk[1])
                 elif not kan_gå(brett, felt, chess.parse_square(til)):
                     meld("SE PÅ", sted, f"{fra}{til} går ikke nå:", trekk[1])
+    return planer
 
 
 def vurder(oppgave):
@@ -204,7 +251,7 @@ def main():
         alle += stillinger.values()
         bøker.append(bok)
         print(r["fil"], len(stillinger), "stillinger å svare i")
-    sjekk_artikler(bøker)
+    alle += sjekk_artikler(bøker)
     if "--motor" in sys.argv:
         with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as gruppe:
             for ut in gruppe.map(vurder, alle):

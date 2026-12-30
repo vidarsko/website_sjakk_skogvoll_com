@@ -29,7 +29,13 @@ Lista på sida viser ikke filene, men åpningene slik vi kjenner dem igjen. De s
 - En åpning får sitt eget valg når vi møter den i minst omtrent 3 % av partiene. Færre valg er lettere å huske.
 - Framgangen følger stillingen, ikke valget. Den går ikke tapt om du flytter på dem. Felles trekk, som 1. e4, telles i flere valg.
 
-Navnet i lista åpner en artikkel om åpningen, `apninger/<id>.html`. Den er bygd som artiklene om prinsippene: hva vi vil, planen vår, hva vi må passe på, og brett med linjer fra repertoaret. Et nytt valg må ha en artikkel. `sjekk_repertoar.py` sier fra om den mangler, om et brett viser trekk vi ikke spiller, og om en lenke til læremodus ikke virker.
+Navnet i lista åpner en artikkel om åpningen, `apninger/<id>.html`. Den er bygd som artiklene om prinsippene: hva vi vil, oppsettet vårt, planen på sikt, hva vi må passe på, og brett med linjer fra repertoaret. Et nytt valg må ha en artikkel. `sjekk_repertoar.py` sier fra om den mangler, om et brett viser trekk vi ikke spiller, og om en lenke til læremodus ikke virker.
+
+«Oppsettet vårt» og «Planen på sikt» er hver sin `<section>` med tekst og ett brett. Ordene i teksten er knapper som viser stillingen på brettet: `data-metafor="4 Gc5d4"` er stillingen etter fire trekk, med en pil. Uten tall vises siste stilling. En knapp skal vise noe annet enn det brettet viser fra før.
+
+- Planen sier hva vi håper å oppnå, og hvorfor, ikke bare hvor brikkene skal. Brettet viser målet, og bildeteksten begynner med «Dit vil vi».
+- Planen går videre enn repertoaret. Veien fram til stillingen står i `data-fra` og må være i repertoaret. Trekkene videre står i `data-trekk`. De er et eksempel, ikke noe vi pugger.
+- Kjør `sjekk_repertoar.py --motor`. Den vurderer trekkene våre i planen også, og sjekker at pilene har riktig farge og ikke er stengt.
 
 ### Trusler og ideer
 

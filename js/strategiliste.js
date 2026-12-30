@@ -1,7 +1,7 @@
 // Strategilista under Midtspill.
 import { Chess } from '../vendor/chess.js';
-import { minibrett } from './minibrett.js?v=20261230-115249';
-import * as framgang from './framgang.js?v=20261230-115249';
+import { minibrett } from './minibrett.js?v=20261230-120445';
+import * as framgang from './framgang.js?v=20261230-120445';
 
 const TEMAER = ['bondekjeden'];
 const liste = document.getElementById('strategiliste');

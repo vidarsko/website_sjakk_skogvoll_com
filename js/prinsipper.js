@@ -1,10 +1,11 @@
 // Prinsippene våre: knappene øverst under Åpningsspill, og en artikkel til hvert.
 // Artiklene ligger i prinsipper/. En <figure> har trekkene fram til stillingen i data-trekk, eller en stilling
-// i data-fen. data-tegn er piler og ringer, og data-side="b" snur brettet.
+// i data-fen. data-tegn er piler og ringer, og data-side="b" snur brettet. En plan har veien fram til stillingen i
+// data-fra og planen i data-trekk. Den viser målet først, og trekkene under går fra stillingen og dit.
 import { Chess } from '../vendor/chess.js';
-import { $ } from './brett.js?v=20261230-115249';
-import { tegnBrett } from './figurer.js?v=20261230-115249';
-import { figurbrett } from './minibrett.js?v=20261230-115249';
+import { $ } from './brett.js?v=20261230-120445';
+import { tegnBrett } from './figurer.js?v=20261230-120445';
+import { figurbrett } from './minibrett.js?v=20261230-120445';
 
 export const PRINSIPPER = { sentrum: 'Hold sentrum', brikkene: 'Få ut brikkene', kongen: 'Kongen i sikkerhet', gratis: 'Ikke gi bort noe', utfordre: 'Utfordre sentrum' };
 
@@ -29,17 +30,19 @@ export function tegnPrinsipper() {
 // Trekkene under et eksempel er knapper. Hold over, eller bruk tab, for å se stillingen etter trekket. Et trykk
 // låser den, så det virker på mobil også, og et trykk til går tilbake til eksemplet. Pilene hører til slutten.
 function tegnFigur(figur) {
-  const { fen, trekk, tegn, starttegn, side = 'w' } = figur.dataset;
+  const { fen, fra, trekk, tegn, starttegn, side = 'w' } = figur.dataset;
   const spill = new Chess(fen || undefined, { skipValidation: true });
+  for (const san of fra?.split(' ') ?? []) spill.move(san);
+  const fraStilling = Boolean(fen || fra);
   const første = { fen: spill.fen(), siste: [] };
   const linje = trekk ? trekk.split(' ').map((san) => { const t = spill.move(san); return { san, fen: spill.fen(), siste: [t.from, t.to] }; }) : [];
-  if (fen || !trekk) linje.unshift(første);
+  if (fraStilling || !trekk) linje.unshift(første);
   const slutt = linje.length - 1;
   const p = document.createElement('p');
   p.className = 'notasjon';
   const start = fen ? 0 : slutt;
-  // I sluttspillguidene står teksten over brettet, og ordene der peker på brettet i samme del.
-  const metaforer = [...(figur.closest('.sluttspill-par section') ?? figur).querySelectorAll('[data-metafor]')];
+  // Står figuren i en del med tekst, peker ordene i hele delen på brettet. Derfor skal en del ha bare én figur.
+  const metaforer = [...(figur.closest('.artikkel section') ?? figur).querySelectorAll('[data-metafor]')];
   let låst = start;
   let låstMetafor = null;
   let spilles = null;
@@ -62,7 +65,7 @@ function tegnFigur(figur) {
     const ruter = metafor.dataset.metafor.split('|').map((rute) => {
       const [, nr, resten] = rute.trim().match(/^(\d+ )?(.*)$/);
       const deler = resten.split(' ');
-      return [Number(nr ?? start), deler.filter((d) => !d.includes(':')).join(','), deler.filter((d) => d.includes(':')).join(' ')];
+      return [nr ? Number(nr) - (fraStilling ? 0 : 1) : start, deler.filter((d) => !d.includes(':')).join(','), deler.filter((d) => d.includes(':')).join(' ')];
     });
     const spillAv = (n) => {
       tegnStilling(...ruter[n]);
@@ -102,7 +105,7 @@ function tegnFigur(figur) {
   const [, tur, , , , startnummer] = første.fen.split(' ');
   let nummer = Number(startnummer);
   let i = 0;
-  if (fen) p.append(knapper[i++]);
+  if (fraStilling) p.append(knapper[i++]);
   if (tur === 'b') {
     const svart = document.createElement('span');
     svart.append(`${nummer++}…`, knapper[i++]);

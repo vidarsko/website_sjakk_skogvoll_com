@@ -48,6 +48,8 @@ def sjekk_kommentar(sted, node, side):
     våre = brett.turn != side
     if not tekst:
         meld("FEIL", sted, "mangler kommentar")
+    if våre and node.nags & {2, 4}:
+        meld("FEIL", sted, "er vårt trekk, men er merket med ?")
     prinsipp = re.search(r"Prinsipp: ([^.]+)\.", tekst)
     if våre and (not prinsipp or prinsipp[1] not in PRINSIPPER.values()):
         meld("FEIL", sted, "mangler et av prinsippene våre")

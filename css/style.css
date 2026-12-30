@@ -289,6 +289,8 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 .trekkvalg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 .trekkvalg button { display: flex; align-items: baseline; gap: 6px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); color: var(--dempet); font-size: 14px; line-height: 22px; cursor: pointer; transition: border-color var(--mykt); }
 .trekkvalg b { color: var(--tekst); font-size: 16px; font-weight: 700; } .trekkvalg button:hover { border-color: var(--tekst); }
+/* Spørsmålstegnet foran en vanlig feil av motstanderen */
+.feiltegn { margin-right: 3px; color: var(--feil); font-style: normal; font-weight: 800; } [aria-current] > .feiltegn { color: inherit; }
 
 /* Trekkene så langt i taktikken, og menyen med stillinger */
 .sti { display: flex; flex-wrap: wrap; gap: 0 2px; min-height: 36px; margin-left: -6px; } .sti button { height: 36px; padding: 0 6px; border: 0; border-radius: var(--hjørne); background: none; color: var(--dempet); font-weight: 600; cursor: pointer; transition: background-color var(--mykt); } .sti button:hover { background: var(--tone); color: var(--tekst); } .sti button[aria-current] { color: var(--tekst); font-weight: 800; }

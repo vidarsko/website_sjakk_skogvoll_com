@@ -49,6 +49,7 @@ Fire spørsmål, i denne rekkefølgen:
 - **Merkene** (`merker/*.svg`) er tegninger av ting og flagg i samme strek som figurene av oss: mørk kontur, hvit kant utenfor, flate farger. De må kunne kjennes igjen på 24 piksler, og navnet står alltid ved siden av.
 - **Figurene av oss** er bønder med ansikt, fra mørbanka til flosshatt. De viser hvor mange åpningstrekk som var riktige, og tallet står alltid under. Baren går fra rød til grønn. Hodet alene står ved enden av linja i ratinggrafen.
 - **Alle åpninger** går over hele bredden øverst, så den er framhevet. Under står hvit og svart i hver sin kolonne.
+- **`?` foran et trekk** i læremodus er en vanlig feil av motstanderen. Det står i lista, i partiskjemaet og i tittelen, i rødt. De feilene står sist i lista.
 - **Grå piler** i læremodus er alt motstanderen kan svare. Øyet slår dem av og på, som vårt eget trekk.
 - **Alt vi øver på, har læremodus og treningsmodus.** Læremodus er til å snakke sammen over et brett, så den skal være rolig og oversiktlig og aldri rette på noen.
 

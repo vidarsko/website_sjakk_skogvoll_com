@@ -50,12 +50,25 @@ Lyspæra viser hva som truer og hva vi prøver på. Det skrives i kommentaren ti
 
 Alle åpningene er skrevet slik.
 
+### Vanlige feil av motstanderen
+
+Et dårlig trekk som mange spiller, hører hjemme i repertoaret. Merk det med `$2` etter trekket i PGN-fila, slik Lichess eksporterer `?`:
+
+```
+2... Bc5 $2 { Løperen er ute, men e5 er ikke dekket. Idé: Ta bonden | Ingen passer på den. [%cal Gf3e5] }
+```
+
+- I læremodus står trekket med `?` foran, etter de andre svarene i lista. I treningsmodus er det umerket, for der skal du se det selv.
+- Skriv hva trekket svekker, ikke bare at det er dårlig. Følg linja til vi har fått igjen for feilen.
+- Et trekk er merket når det koster minst en halv bonde mot det beste og vi står minst en halv bonde bedre etterpå, regnet av Stockfish.
+- Trekkene ble valgt 30. desember 2026 fra 1,35 millioner partier på Lichess (rating 1000–1800, blitz og hurtigsjakk) og 96 000 på chess.com (750–1600). Vi tok med feilene som er vanlige der åpningene våre går.
+
 ### Feiltrekk
 
 Når du spiller et annet trekk i treningsmodus, får du en forklaring og et hint om planen. Flere trekk kan være gode. Forklar i så fall hva vi får igjen for vårt valg. Hintet skal hjelpe spilleren å se det samme på brettet selv.
 
 - `verktoy/lag_feiltrekk.py` vurderer alle feiltrekk med Stockfish, lager en forklaring etter faste regler og skriver `repertoar/feiltrekk/<åpning>.json`. Kjør det på nytt når en åpning er endret. Det regner bare ut stillinger som er nye eller endret, `--alt` tar alt på nytt. Finner reglene ingen god grunn, sier teksten bare hvor godt trekket er.
-- `verktoy/sjekk_repertoar.py` sjekker at hver stilling har ett svar, prinsipp, hint og feiltrekktekster, at tegningene stemmer med brettet, og at eksemplene i artiklene om prinsippene og åpningene følger repertoaret. Med `--motor` sammenlignes trekkene våre også med Stockfish. `FEIL` må rettes, `SE PÅ` må vurderes.
+- `verktoy/sjekk_repertoar.py` sjekker at hver stilling har ett svar, prinsipp, hint og feiltrekktekster, at tegningene stemmer med brettet, at `?` bare står på motstanderens trekk, og at eksemplene i artiklene om prinsippene og åpningene følger repertoaret. Med `--motor` sammenlignes trekkene våre også med Stockfish. `FEIL` må rettes, `SE PÅ` må vurderes.
 - De vanligste skrives for hånd i `repertoar/feiltrekk/tekster.json`, og går foran. Hver stilling har `hint` og `trekk`, og hvert trekk er `[prinsipp, tekst]` eller `[prinsipp, tekst, pil, lapp]`. Prinsippet er `S` (hold sentrum), `U` (utfordre sentrum), `B` (få ut brikkene), `K` (kongen i sikkerhet) eller `G` (ikke gi bort noe).
 - Skriv to til fire korte setninger. Si hvorfor, ikke bare at trekket er dårlig, og kall det ikke dårligere enn det er. Verken tekst eller hint skal røpe det riktige trekket.
 

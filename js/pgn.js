@@ -5,7 +5,10 @@ import { Chess } from '../vendor/chess.js';
 // Samme stilling skal kjennes igjen uansett trekkrekkefølge: dropp trekktellerne i FEN.
 export const nøkkel = (fen) => fen.split(' ').slice(0, 4).join(' ');
 
-const TEGN = /\{([^}]*)\}|;[^\n]*|(\()|(\))|\$\d+|\[[^\]]*\]|(1-0|0-1|1\/2-1\/2|\*)|\d+\.(?:\.\.)?|([^\s(){};$]+)/g;
+const TEGN = /\{([^}]*)\}|;[^\n]*|(\()|(\))|\$(\d+)|\[[^\]]*\]|(1-0|0-1|1\/2-1\/2|\*)|\d+\.(?:\.\.)?|([^\s(){};$]+)/g;
+
+// Et feiltrekk av motstanderen er merket med ? i PGN-fila. Noen programmer skriver tegnet som $2 (?) eller $4 (??).
+const FEILTEGN = new Set(['2', '4']);
 
 // Lichess legger piler, felt og klokke i kommentarene, som [%cal Gg1f3] og [%csl Rf7].
 const rens = (t) => t.replace(/\[%[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
@@ -44,7 +47,7 @@ export function lesPgn(tekst) {
   let stabel = [];
 
   for (const m of tekst.matchAll(TEGN)) {
-    const [hele, kommentar, start, slutt, resultat, trekk] = m;
+    const [hele, kommentar, start, slutt, merke, resultat, trekk] = m;
     if (kommentar !== undefined) {
       if (node === rot) continue;
       const { forklaring, navn, prinsipp, hjelp } = lesHjelp(kommentar);
@@ -59,6 +62,8 @@ export function lesPgn(tekst) {
     } else if (slutt) {
       if (!stabel.length) throw new Error('Det er en ) for mye');
       node = stabel.pop();
+    } else if (merke) {
+      if (FEILTEGN.has(merke) && node !== rot) node.feil = true;
     } else if (resultat) {
       node = rot; // neste parti eller kapittel i samme fil
       stabel = [];
@@ -75,6 +80,7 @@ export function lesPgn(tekst) {
         barn = { san: t.san, fra: t.from, til: t.to, tur: t.color, fen: spill.fen(), barn: [], kommentar: '', forelder: node };
         node.barn.push(barn);
       }
+      if (/[^!]\?$/.test(trekk)) barn.feil = true;
       node = barn;
     }
   }

@@ -2,10 +2,10 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261230-110352';
-import { visIdeer, fjernLapper } from './lapper.js?v=20261230-110352';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-110352';
-import { kjent, merke } from './valg.js?v=20261230-110352';
+import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261230-111307';
+import { visIdeer, fjernLapper } from './lapper.js?v=20261230-111307';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-111307';
+import { kjent, merke } from './valg.js?v=20261230-111307';
 
 const MULIG = { class: 'arrow-mulig' };
 
@@ -20,6 +20,15 @@ const stien = (n) => { const ut = []; for (let x = n; x.forelder; x = x.forelder
 const nummer = (t) => `${t.forelder.fen.split(' ')[5]}${t.tur === 'w' ? '.' : '...'}`;
 // Fram følger linja du kom fra. Ellers er det det vanligste trekket.
 const neste = () => node.barn.find((t) => stien(ytterst).includes(t)) ?? node.barn[0];
+// Vanlige feil av motstanderen står med ? foran.
+const navnPå = (t) => {
+  if (!t.feil) return [t.san];
+  const tegn = document.createElement('i');
+  tegn.className = 'feiltegn';
+  tegn.textContent = '?';
+  tegn.title = 'Vanlig feil';
+  return [tegn, t.san];
+};
 const vårTur = () => node.fen.split(' ')[1] === rep.side;
 
 // sted er trekkene fram til en stilling, som «e4,e5». For alle åpninger er det fargen vi har.
@@ -98,14 +107,16 @@ function tegn() {
         li.append(nr);
         kolonner.push(li);
       }
-      const k = knapp([t.san], () => gå(t));
+      const k = knapp(navnPå(t), () => gå(t));
       if (t === node) k.setAttribute('aria-current', 'step');
       kolonner.at(-1).append(k);
     }
     $('sti').replaceChildren(...kolonner);
     ($('sti').querySelector('[aria-current]') ?? $('sti').firstElementChild)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, $('ettilbake'));
-  $('lærnavn').textContent = sti.findLast((t) => t.navn)?.navn ?? (sti.length ? `${nummer(node)} ${node.san}` : 'Startstillingen');
+  // Etter et feiltrekk er det trekket forklaringen handler om. Ellers står navnet på åpningen.
+  if (node.feil) $('lærnavn').replaceChildren(`${nummer(node)} `, ...navnPå(node));
+  else $('lærnavn').textContent = sti.findLast((t) => t.navn)?.navn ?? (sti.length ? `${nummer(node)} ${node.san}` : 'Startstillingen');
   // Har du valgt en åpning, står merket i tittelen. Med alle åpningene kommer det når linja er gitt.
   const valg = rep.id === 'alle' && kjent(rep.side, sti);
   if (valg) $('lærnavn').prepend(merke(valg, 36));
@@ -117,10 +128,10 @@ function tegn() {
   $('menytittel').textContent = !node.barn.length ? 'Lenger går vi ikke ennå' : skjult ? 'Hva spiller vi?' : vårTur() ? 'Vi spiller' : 'Motstanderen kan spille';
   $('ettilbake').disabled = $('forfra').disabled = !node.forelder;
   $('ettfram').disabled = !neste();
-  beholdFokus($('meny'), () => $('meny').replaceChildren(...(skjult ? [] : node.barn).map((t) => {
+  beholdFokus($('meny'), () => $('meny').replaceChildren(...(skjult ? [] : [...node.barn].sort((a, b) => Boolean(a.feil) - Boolean(b.feil))).map((t) => {
     const li = document.createElement('li');
     const trekk = document.createElement('b');
-    trekk.textContent = t.san;
+    trekk.append(...navnPå(t));
     const nytt = rep.id === 'alle' && !valg && kjent(rep.side, [...sti, t]);
     li.append(knapp([...(nytt ? [merke(nytt, 24)] : []), trekk, ...(t.navn ? [t.navn] : nytt ? [nytt.navn] : [])], () => gå(t)));
     return li;

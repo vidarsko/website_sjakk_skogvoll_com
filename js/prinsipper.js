@@ -2,9 +2,9 @@
 // Artiklene ligger i prinsipper/. En <figure> har trekkene fram til stillingen i data-trekk, eller en stilling
 // i data-fen. data-tegn er piler og ringer, og data-side="b" snur brettet.
 import { Chess } from '../vendor/chess.js';
-import { $ } from './brett.js?v=20261229-214326';
-import { tegnBrett } from './figurer.js?v=20261229-214326';
-import { figurbrett } from './minibrett.js?v=20261229-214326';
+import { $ } from './brett.js?v=20261230-075157';
+import { tegnBrett } from './figurer.js?v=20261230-075157';
+import { figurbrett } from './minibrett.js?v=20261230-075157';
 
 export const PRINSIPPER = { sentrum: 'Hold sentrum', brikkene: 'Få ut brikkene', kongen: 'Kongen i sikkerhet', gratis: 'Ikke gi bort noe', utfordre: 'Utfordre sentrum' };
 
@@ -32,11 +32,14 @@ function tegnFigur(figur) {
   const { fen, trekk, tegn, side = 'w' } = figur.dataset;
   const spill = new Chess(fen || undefined, { skipValidation: true });
   if (!trekk) { figur.prepend(figurbrett(spill.fen(), side, tegn)); return; }
+  const første = { fen: spill.fen(), siste: [] };
   const linje = trekk.split(' ').map((san) => { const t = spill.move(san); return { san, fen: spill.fen(), siste: [t.from, t.to] }; });
+  if (fen) linje.unshift(første);
   const slutt = linje.length - 1;
   const p = document.createElement('p');
   p.className = 'notasjon';
-  let låst = slutt;
+  const start = fen ? 0 : slutt;
+  let låst = start;
   const vis = (i) => {
     figur.querySelector('svg')?.remove();
     figur.prepend(figurbrett(linje[i].fen, side, i === slutt ? tegn : '', linje[i].siste));
@@ -44,39 +47,62 @@ function tegnFigur(figur) {
   };
   const knapper = linje.map(({ san }, i) => {
     const k = document.createElement('button');
-    k.textContent = san;
+    k.type = 'button';
+    k.textContent = san ?? 'Start';
     k.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') vis(i); });
     k.addEventListener('focus', () => { if (k.matches(':focus-visible')) vis(i); });
     k.addEventListener('blur', () => vis(låst));
-    k.addEventListener('click', () => { låst = låst === i ? slutt : i; vis(låst); });
+    k.addEventListener('click', () => { låst = låst === i ? start : i; vis(låst); });
     return k;
   });
   p.addEventListener('pointerleave', () => vis(låst));
-  for (let i = 0; i < linje.length; i += 2) {
+  const [, tur, , , , startnummer] = første.fen.split(' ');
+  let nummer = Number(startnummer);
+  let i = 0;
+  if (fen) p.append(knapper[i++]);
+  if (tur === 'b') {
+    const svart = document.createElement('span');
+    svart.append(`${nummer++}…`, knapper[i++]);
+    p.append(svart);
+  }
+  for (; i < linje.length; i += 2) {
     const par = document.createElement('span');
-    par.append(`${i / 2 + 1}.`, ...knapper.slice(i, i + 2));
+    par.append(`${nummer++}.`, ...knapper.slice(i, i + 2));
     p.append(par);
   }
   figur.querySelector('figcaption').prepend(p);
-  vis(slutt);
+  vis(start);
 }
 
-export async function åpnePrinsipp(id) {
-  const adresse = location.hash;
+export function åpnePrinsipp(id) {
   const nøkler = Object.keys(PRINSIPPER);
   const neste = nøkler[(nøkler.indexOf(id) + 1) % nøkler.length];
-  $('artikkeltittel').textContent = PRINSIPPER[id];
+  return åpneArtikkel({
+    fil: `prinsipper/${id}.html`,
+    navn: PRINSIPPER[id],
+    tilbake: { href: '#apning', navn: 'Åpningsspill' },
+    neste: { navn: PRINSIPPER[neste], href: `#prinsipp/${neste}` },
+  });
+}
+
+export async function åpneArtikkel({ fil, navn, tilbake, neste }) {
+  const adresse = location.hash;
+  $('artikkeltittel').textContent = navn;
+  $('oppartikkel').href = tilbake.href;
+  $('artikkeltilbake').textContent = tilbake.navn;
   $('artikkeltekst').replaceChildren();
   $('nesteartikkel').hidden = true;
   let tekst = '<p>Artikkelen kunne ikke lastes. Prøv igjen om litt.</p>';
   try {
-    const svar = await fetch(`prinsipper/${id}.html`, { cache: 'no-cache' });
+    const svar = await fetch(fil, { cache: 'no-cache' });
     if (svar.ok) tekst = await svar.text();
   } catch { /* uten nett */ }
   if (location.hash !== adresse) return;
   $('artikkeltekst').innerHTML = tekst;
   for (const figur of $('artikkeltekst').querySelectorAll('figure')) tegnFigur(figur);
-  $('nesteartikkel').textContent = `Neste: ${PRINSIPPER[neste]}`;
-  $('nesteartikkel').href = `#prinsipp/${neste}`;
-  $('nesteartikkel').hidden = false;
+  if (neste) {
+    $('nesteartikkel').textContent = `Neste: ${neste.navn}`;
+    $('nesteartikkel').href = neste.href;
+    $('nesteartikkel').hidden = false;
+  }
 }

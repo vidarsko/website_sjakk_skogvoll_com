@@ -80,4 +80,7 @@ export function tegnBrett(fen, { utsnitt = 'a1-h8', lys = '', pil = '', veltet =
   return svg;
 }
 
-for (const el of document.querySelectorAll('[data-figur]')) el.prepend(tegnBrett(el.dataset.figur));
+for (const el of document.querySelectorAll('[data-figur]')) {
+  const { figur, utsnitt } = el.dataset;
+  el.prepend(tegnBrett(figur, utsnitt ? { utsnitt, størrelse: .82 } : {}));
+}

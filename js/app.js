@@ -1,15 +1,15 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261229-214326';
-import * as framgang from './framgang.js?v=20261229-214326';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261229-214326';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261229-214326';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261229-214326';
-import { minibrett } from './minibrett.js?v=20261229-214326';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp } from './prinsipper.js?v=20261229-214326';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261229-214326';
-import { åpneLære, lukkLære } from './laer.js?v=20261229-214326';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-075157';
+import * as framgang from './framgang.js?v=20261230-075157';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-075157';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-075157';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-075157';
+import { minibrett } from './minibrett.js?v=20261230-075157';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-075157';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-075157';
+import { åpneLære, lukkLære } from './laer.js?v=20261230-075157';
 
 const PER_ØKT = 10;
 const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
@@ -444,7 +444,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261229-214326#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-075157#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
@@ -695,15 +695,33 @@ function rute() {
   if (brett) ryddBrettet();
   brett?.disableMoveInput();
 
-  if (id in FASER) {
+  if (id === 'sluttspill' && modus) {
+    const lenke = [...$('sluttspill-liste').querySelectorAll('a')].find((a) => a.hash === `#sluttspill/${modus}`);
+    if (!lenke) return erstatt('#sluttspill');
+    const navn = lenke.textContent.trim();
+    vis('artikkel', navn);
+    return åpneArtikkel({
+      fil: `sluttspill/${modus}.html`,
+      navn,
+      tilbake: { href: '#sluttspill', navn: FASER.sluttspill },
+    });
+  }
+  if (Object.hasOwn(FASER, id)) {
     vis('fase', FASER[id]);
     $('fasetittel').textContent = FASER[id];
     for (const f of document.querySelectorAll('[data-fase]')) f.hidden = f.dataset.fase !== id;
     pauset = null;
-    if (id === 'apning') { listedybde = dybde; tegnÅpningsfeil(repertoarer); tegnDybde($('dybdevalg'), alle); tegnListe(); }
+    if (id === 'apning') {
+      listedybde = dybde;
+      if (alle) {
+        tegnÅpningsfeil(repertoarer);
+        tegnDybde($('dybdevalg'), alle);
+        tegnListe();
+      }
+    }
     return;
   }
-  if (id === 'prinsipp' && modus in PRINSIPPER) {
+  if (id === 'prinsipp' && Object.hasOwn(PRINSIPPER, modus)) {
     vis('artikkel', PRINSIPPER[modus]);
     return åpnePrinsipp(modus);
   }
@@ -741,7 +759,11 @@ function rute() {
 
 $('neste').onclick = fortsett;
 const vanligKlikk = (h) => !(h.metaKey || h.ctrlKey || h.shiftKey || h.altKey);
-for (const id of ['opp', 'oppartikkel']) $(id).onclick = (h) => { if (vanligKlikk(h)) { h.preventDefault(); tilLista(); } };
+for (const id of ['opp', 'oppartikkel']) {
+  $(id).onclick = (h) => {
+    if (vanligKlikk(h) && h.currentTarget.hash === '#apning') { h.preventDefault(); tilLista(); }
+  };
+}
 // Å bytte treningsform er et valg på sida, ikke et nytt sted å gå tilbake til.
 for (const a of [$('frastart'), $('tilfeldig'), ...$('feilperiode').children]) {
   a.onclick = (h) => { if (vanligKlikk(h)) { h.preventDefault(); erstatt(a.href); } };
@@ -758,8 +780,8 @@ try {
   [repertoarer] = await Promise.all([Promise.all(oversikt.map(hent)), hentÅpningsfeil()]);
   alle = samle();
   fetch('repertoar/feiltrekk/tekster.json', { cache: 'no-cache' }).then((s) => s.json()).then((f) => { feiltekster = f; }).catch(() => { /* standardtekstene holder */ });
-  addEventListener('hashchange', rute);
-  rute();
 } catch {
   $('liste').textContent = 'Repertoarene kunne ikke lastes. Sjekk at repertoar/index.json er gyldig.';
 }
+addEventListener('hashchange', rute);
+rute();

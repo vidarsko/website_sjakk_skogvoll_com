@@ -47,7 +47,7 @@ Kapitler som starter i en egen stilling, støttes ikke. Er noe galt i fila, stå
 
 ## Prinsippene
 
-Øverst under Åpningsspill er det en knapp til hvert prinsipp, med en kort artikkel bak. Artiklene ligger i `prinsipper/` som enkel HTML, og navnene og figurene i `js/prinsipper.js`. De bygger på John Emms, *Discovering Chess Openings* (2006), men er skrevet av oss. Ikke kopier fra boka.
+Øverst under Åpningsspill er det en knapp til hvert prinsipp, med en kort artikkel bak. Artiklene ligger i `prinsipper/` som enkel HTML, og navnene og figurene i `js/prinsipper.js`. De er skrevet av oss. Ikke kopier tekst fra andre.
 
 Eksemplene skal stemme med repertoaret: Trekkene våre i dem er de vi øver på. Trenger en artikkel en linje vi ikke har, legges den inn i repertoaret først, hvis den er god.
 

@@ -1,5 +1,7 @@
 # Endringslogg
 
+- 2026-12-30: Sluttspill har en liste fra enklest til vanskeligst. Først kommer konge og bonde mot konge, med nærbilde av de tre brikkene, interaktive eksempler på opposisjon, forvandling og matt, og en vinststilling å spille mot maskinen på Lichess.
+
 - 2026-12-30: Sida ber søkemotorer om ikke å ta den med, og KI-roboter og andre innsamlere om å holde seg unna.
 - 2026-12-29: Øvinga bruker nå alle fem prinsippene. «Utfordre sentrum» viser når vi bør angripe motstanderens bønder. Nye hint og forklaringer viser også når det lønner seg å gjøre unntak, som å flytte samme springer to ganger.
 - 2026-12-29: Utvidet de fire åpningene fra 170 til 452 øvingsstillinger. Hovedlinjene går lenger, og alle de nye stillingene har piler, hint og forklaringer på vanlige feiltrekk.

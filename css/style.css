@@ -134,12 +134,17 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 #prinsipper { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 40px; }
 #prinsipper a { display: grid; align-content: start; gap: 10px; padding: 12px 8px; border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); color: var(--tekst); font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; transition: border-color var(--mykt); }
 #prinsipper a:hover { border-color: var(--tekst); } #prinsipper a:active { background: var(--tone); }
+#sluttspill-liste { display: grid; gap: 12px; max-width: 640px; padding: 0; list-style: none; }
+#sluttspill-liste a { display: grid; grid-template-columns: clamp(90px, 24vw, 128px) 1fr; align-items: center; gap: 16px; padding: 8px 16px; border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); color: var(--tekst); font-size: 18px; font-weight: 700; line-height: 1.25; text-decoration: none; }
+#sluttspill-liste a:hover { border-color: var(--tekst); }
+#sluttspill-liste a:active { background: var(--tone); }
+.artikkel a.primær { color: var(--på-fylt); text-decoration: none; }
 .artikkel { max-width: 640px; } .artikkel p { margin-bottom: 14px; font-size: 17px; line-height: 1.6; } .artikkel > p:first-child { font-size: 20px; line-height: 1.5; margin-bottom: 20px; }
 .artikkel h2 { margin: 36px 0 8px; } .artikkel ul { margin: 0 0 14px; padding-left: 20px; font-size: 17px; line-height: 1.6; } .artikkel li { margin-bottom: 6px; } .artikkel a { color: var(--lenke); text-underline-offset: 3px; }
 .artikkel figure { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 24px; margin: 20px 0 24px; } .artikkel figcaption { font-size: 16px; } .artikkel figcaption .notasjon { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0 0 8px; color: var(--dempet); font-size: 15px; } .notasjon span { white-space: nowrap; }
 .notasjon button { min-height: 32px; padding: 0 5px; border: 0; border-radius: var(--hjørne); background: none; color: var(--tekst); font-weight: 600; cursor: pointer; } .notasjon button[aria-pressed="true"] { background: var(--tone); box-shadow: inset 0 -2px 0 var(--lenke); }
 .figurbrett .siste { fill: var(--smør); opacity: .55; }
-.artikkel .spør { margin: 36px 0 16px; font-weight: 700; } .artikkel .kilde { color: var(--dempet); font-size: 15px; margin-bottom: 28px; }
+.artikkel .spør { margin: 36px 0 28px; font-weight: 700; }
 .figurbrett { display: block; width: 100%; } .figurbrett .lys { fill: var(--rute-lys); } .figurbrett .mørk { fill: var(--rute-mørk); } .figurbrett .ramme { fill: none; stroke: var(--ramme); stroke-width: 2; } .figurbrett text { fill: var(--dempet); font-size: 13px; font-weight: 600; text-anchor: middle; }
 .figurbrett .idé { stroke: var(--tegn-idé); } .figurbrett .trussel { stroke: var(--tegn-trussel); } .figurbrett path { fill: none; stroke-width: 7; opacity: .9; } .figurbrett path.trussel { stroke-dasharray: 11 6; } .figurbrett polygon { stroke: none; opacity: .9; } .figurbrett polygon.idé { fill: var(--tegn-idé); } .figurbrett polygon.trussel { fill: var(--tegn-trussel); } .figurbrett circle { fill: none; stroke-width: 4; }
 

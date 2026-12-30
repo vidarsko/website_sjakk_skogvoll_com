@@ -14,6 +14,9 @@ export function nivåmerke(lenke) {
   return merke;
 }
 
+// Tegner baren i hver gruppe på nytt. Baren teller bare guidene filteret viser.
+const tegnBarer = [];
+
 function filtrer() {
   const nivå = filter.value;
   let antall = 0;
@@ -30,6 +33,7 @@ function filtrer() {
     if (nivå && synlig) gruppe.open = true;
   }
   document.getElementById('sluttspill-ingen').hidden = antall > 0;
+  for (const tegn of tegnBarer) tegn();
 }
 
 let åpneFørFilter = null;
@@ -69,13 +73,15 @@ for (const gruppe of grupper) {
   const navn = overskrift.getAttribute('aria-label');
   const bar = document.createElement('progress');
   bar.className = 'sluttspill-mestring';
-  bar.max = lenker.length;
   bar.setAttribute('aria-label', navn);
   overskrift.querySelector('h2').append(bar);
 
   const knapper = [];
+  tegnBarer.push(tegnBar);
   function tegnBar() {
-    bar.value = knapper.filter((knapp) => knapp.getAttribute('aria-pressed') === 'true').length;
+    const synlige = knapper.filter((knapp) => !knapp.parentElement.hidden);
+    bar.max = synlige.length || 1;
+    bar.value = synlige.filter((knapp) => knapp.getAttribute('aria-pressed') === 'true').length;
     const status = `${bar.value} av ${bar.max} mestret`;
     bar.setAttribute('aria-valuetext', status);
     overskrift.setAttribute('aria-label', `${navn}. ${status}`);

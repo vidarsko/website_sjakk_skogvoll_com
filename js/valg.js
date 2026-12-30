@@ -1,7 +1,7 @@
 // Valgene i lista over åpninger: ett navn og ett merke for hver. repertoar/valg.json sier hvilke trekk som
 // fører til hvert valg. Den lengste begynnelsen som passer, vinner, og en tom begynnelse tar resten. Linjene
 // ligger fortsatt i PGN-filene, så framgangen er den samme uansett hvor du øver på et trekk.
-import { trekknapp } from './stillingsvindu.js?v=20261230-102253';
+import { trekknapp } from './stillingsvindu.js?v=20261230-103050';
 
 let valgene = [];
 const eneste = new Map(); // trekkene så langt → valget, eller null når flere valg er mulige

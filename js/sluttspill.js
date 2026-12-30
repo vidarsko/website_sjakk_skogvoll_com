@@ -3,6 +3,52 @@ const LAGER = 'sjakk-sluttspill-mestret-v1:';
 const HAKE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6 10.3l2.7 2.7 5.4-5.8"/></svg>';
 const oppdater = new Map();
 let tegnArtikkel = () => {};
+const filter = document.getElementById('sluttspill-filter');
+const grupper = [...document.querySelectorAll('#sluttspill-liste details')];
+const NIVÅ = { lett: 'Lett', middels: 'Middels', vanskelig: 'Vanskelig' };
+
+export function nivåmerke(lenke) {
+  const merke = document.createElement('span');
+  merke.className = 'sluttspill-nivå';
+  merke.textContent = NIVÅ[lenke.dataset.niva] ?? '';
+  return merke;
+}
+
+function filtrer() {
+  const nivå = filter.value;
+  let antall = 0;
+  for (const gruppe of grupper) {
+    for (const rad of gruppe.querySelectorAll('.sluttspill-guider li')) {
+      rad.hidden = Boolean(nivå) && rad.querySelector('a').dataset.niva !== nivå;
+    }
+    for (const del of gruppe.querySelectorAll('.sluttspill-guider section')) {
+      del.hidden = !del.querySelector('li:not([hidden])');
+    }
+    const synlig = Boolean(gruppe.querySelector('.sluttspill-guider section:not([hidden])'));
+    gruppe.parentElement.hidden = !synlig;
+    if (synlig) antall += 1;
+    if (nivå && synlig) gruppe.open = true;
+  }
+  document.getElementById('sluttspill-ingen').hidden = antall > 0;
+}
+
+let åpneFørFilter = null;
+filter.addEventListener('change', () => {
+  if (filter.value && !åpneFørFilter) åpneFørFilter = grupper.map((gruppe) => gruppe.open);
+  filtrer();
+  if (!filter.value && åpneFørFilter) {
+    grupper.forEach((gruppe, indeks) => { gruppe.open = åpneFørFilter[indeks]; });
+    åpneFørFilter = null;
+  }
+});
+
+export function visGuideIListe(lenke) {
+  if (lenke.parentElement.hidden) {
+    filter.value = '';
+    filter.dispatchEvent(new Event('change'));
+  }
+  lenke.closest('details').open = true;
+}
 
 // Den samme avhukingen inne i guiden. Den trykker på haken i lista, så de to alltid er like.
 export function mestretKnapp(lenke) {
@@ -17,7 +63,7 @@ export function mestretKnapp(lenke) {
   return knapp;
 }
 
-for (const gruppe of document.querySelectorAll('#sluttspill-liste details')) {
+for (const gruppe of grupper) {
   const lenker = [...gruppe.querySelectorAll('.sluttspill-guider a')];
   const overskrift = gruppe.querySelector('summary');
   const navn = overskrift.getAttribute('aria-label');
@@ -45,6 +91,7 @@ for (const gruppe of document.querySelectorAll('#sluttspill-liste details')) {
     knapp.innerHTML = HAKE;
     knapp.setAttribute('aria-pressed', 'false');
     lenke.before(knapp);
+    lenke.after(nivåmerke(lenke));
     knapper.push(knapp);
 
     function les() {

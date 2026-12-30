@@ -1,17 +1,17 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-094451';
-import * as framgang from './framgang.js?v=20261230-094451';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-094451';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-094451';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-094451';
-import { minibrett } from './minibrett.js?v=20261230-094451';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-094451';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-094451';
-import { åpneLære, lukkLære } from './laer.js?v=20261230-094451';
-import { mestretKnapp } from './sluttspill.js?v=20261230-094451';
-import { hentValg, lagValg, kjent, merke, notasjon } from './valg.js?v=20261230-094451';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-095459';
+import * as framgang from './framgang.js?v=20261230-095459';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-095459';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-095459';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-095459';
+import { minibrett } from './minibrett.js?v=20261230-095459';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-095459';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-095459';
+import { åpneLære, lukkLære } from './laer.js?v=20261230-095459';
+import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-095459';
+import { hentValg, lagValg, kjent, merke, notasjon } from './valg.js?v=20261230-095459';
 
 const PER_ØKT = 10;
 const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
@@ -419,7 +419,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-094451#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-095459#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
@@ -695,14 +695,14 @@ function rute() {
     const lenke = [...$('sluttspill-liste').querySelectorAll('a')].find((a) => a.hash === `#sluttspill/${modus}`);
     if (!lenke) return erstatt('#sluttspill');
     const gruppe = lenke.closest('details');
-    gruppe.open = true;
+    visGuideIListe(lenke);
     const navn = lenke.getAttribute('aria-label') ?? lenke.textContent.trim();
     vis('artikkel', navn);
     return åpneArtikkel({
       fil: `sluttspill/${modus}.html`,
       navn,
       brikker: gruppe.querySelector('.sluttspill-brikker'),
-      valg: [mestretKnapp(lenke)],
+      valg: [mestretKnapp(lenke), nivåmerke(lenke)],
       tilbake: { href: '#sluttspill', navn: FASER.sluttspill },
     });
   }

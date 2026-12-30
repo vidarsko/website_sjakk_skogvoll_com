@@ -13,19 +13,19 @@
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
-<link rel="stylesheet" href="css/style.css?v=20261230-094451">
-<script src="js/statistikk.js?v=20261230-094451"></script>
-<script type="module" src="js/app.js?v=20261230-094451"></script>
-<script type="module" src="js/figurer.js?v=20261230-094451"></script>
-<script type="module" src="js/rating.js?v=20261230-094451"></script>
-<script type="module" src="js/taktikkliste.js?v=20261230-094451"></script>
-<script type="module" src="js/sluttspill.js?v=20261230-094451"></script>
+<link rel="stylesheet" href="css/style.css?v=20261230-095459">
+<script src="js/statistikk.js?v=20261230-095459"></script>
+<script type="module" src="js/app.js?v=20261230-095459"></script>
+<script type="module" src="js/figurer.js?v=20261230-095459"></script>
+<script type="module" src="js/rating.js?v=20261230-095459"></script>
+<script type="module" src="js/taktikkliste.js?v=20261230-095459"></script>
+<script type="module" src="js/sluttspill.js?v=20261230-095459"></script>
 </head>
 <body>
 <header class="bånd plomme">
   <div class="inni topplinje">
     <a class="logo" href="#"><img src="logo.svg" alt="" width="40" height="40">3 svake bønder</a>
-    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#tema"/></svg></button>
+    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#tema"/></svg></button>
   </div>
 </header>
 
@@ -71,7 +71,7 @@
 
 <main id="fase" hidden>
   <div class="inni smal">
-    <a class="tilbake" href="#"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#tilbake"/></svg>Forsida</a>
+    <a class="tilbake" href="#"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#tilbake"/></svg>Forsida</a>
     <h1 id="fasetittel"></h1>
     <section data-fase="apning">
       <h2 id="åpningstittel">Åpningene</h2>
@@ -84,6 +84,15 @@
       <ul class="liste kommer"><li class="rad"><div><h3>Strategi</h3><p>Kommer</p></div></li></ul>
     </section>
     <section data-fase="sluttspill" hidden>
+      <div class="sluttspill-filter">
+        <label for="sluttspill-filter">Vanskelighetsgrad</label>
+        <select id="sluttspill-filter" class="knapp" aria-controls="sluttspill-liste">
+          <option value="">Alle</option>
+          <option value="lett">Lett</option>
+          <option value="middels">Middels</option>
+          <option value="vanskelig">Vanskelig</option>
+        </select>
+      </div>
       <ol id="sluttspill-liste" aria-label="Sluttspill fra enklest til vanskeligst">
         <li>
           <details open>
@@ -105,18 +114,18 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/konge-og-bonde" aria-label="A.1.1) Hvordan vinne med konge og sentrumsbonde mot konge?"><span class="sluttspill-kode">A.1.1)</span> Sentrumsbonde</a></li>
-                  <li><a href="#sluttspill/randbonde-vinst" aria-label="A.1.2) Få kongen inn foran randbonden"><span class="sluttspill-kode">A.1.2)</span> Randbonde</a></li>
+                  <li><a href="#sluttspill/konge-og-bonde" data-niva="lett" aria-label="A.1.1) Hvordan vinne med konge og sentrumsbonde mot konge?"><span class="sluttspill-kode">A.1.1)</span> Sentrumsbonde</a></li>
+                  <li><a href="#sluttspill/randbonde-vinst" data-niva="lett" aria-label="A.1.2) Få kongen inn foran randbonden"><span class="sluttspill-kode">A.1.2)</span> Randbonde</a></li>
                 </ul>
               </section>
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#remis"/></svg>Hvordan holde remis</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#remis"/></svg>Hvordan holde remis</h3>
                 <ul>
-                  <li><a href="#sluttspill/konge-og-bonde-remis" aria-label="A.2.1) Hvordan holde remis med konge mot konge og sentrumsbonde?"><span class="sluttspill-kode">A.2.1)</span> Sentrumsbonde</a></li>
-                  <li><a href="#sluttspill/randbonde-remis" aria-label="A.2.2) Hvordan holde remis med konge mot konge og randbonde?"><span class="sluttspill-kode">A.2.2)</span> Randbonde</a></li>
-                  <li><a href="#sluttspill/kvadratregelen" aria-label="A.2.3) Hvordan ta igjen en fribonde med kongen?"><span class="sluttspill-kode">A.2.3)</span> Ta igjen en fribonde</a></li>
+                  <li><a href="#sluttspill/konge-og-bonde-remis" data-niva="lett" aria-label="A.2.1) Hvordan holde remis med konge mot konge og sentrumsbonde?"><span class="sluttspill-kode">A.2.1)</span> Sentrumsbonde</a></li>
+                  <li><a href="#sluttspill/randbonde-remis" data-niva="lett" aria-label="A.2.2) Hvordan holde remis med konge mot konge og randbonde?"><span class="sluttspill-kode">A.2.2)</span> Randbonde</a></li>
+                  <li><a href="#sluttspill/kvadratregelen" data-niva="lett" aria-label="A.2.3) Hvordan ta igjen en fribonde med kongen?"><span class="sluttspill-kode">A.2.3)</span> Ta igjen en fribonde</a></li>
                 </ul>
               </section>
             </div>
@@ -142,9 +151,9 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/tarn-matt" aria-label="B.1.1) Hvordan sette matt med konge og tårn mot konge?"><span class="sluttspill-kode">B.1.1)</span> Sett matt med tårnet</a></li>
+                  <li><a href="#sluttspill/tarn-matt" data-niva="middels" aria-label="B.1.1) Hvordan sette matt med konge og tårn mot konge?"><span class="sluttspill-kode">B.1.1)</span> Sett matt med tårnet</a></li>
                 </ul>
               </section>
             </div>
@@ -157,6 +166,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">C)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wp"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wp"/></svg>
                   </span>
@@ -170,9 +180,9 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/sammenhengende-bonder" aria-label="C.1.1) Hvordan vinne med to sammenhengende bønder?"><span class="sluttspill-kode">C.1.1)</span> Sammenhengende bønder</a></li>
+                  <li><a href="#sluttspill/sammenhengende-bonder" data-niva="middels" aria-label="C.1.1) Hvordan vinne med to sammenhengende bønder?"><span class="sluttspill-kode">C.1.1)</span> Sammenhengende bønder</a></li>
                 </ul>
               </section>
             </div>
@@ -185,6 +195,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">D)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wp"/></svg>
                   </span>
                   <span>
@@ -198,9 +209,9 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/bondekapplop" aria-label="D.1.1) Hvordan vinne et bondekappløp med sjakk?"><span class="sluttspill-kode">D.1.1)</span> Forvandle med sjakk</a></li>
+                  <li><a href="#sluttspill/bondekapplop" data-niva="middels" aria-label="D.1.1) Hvordan vinne et bondekappløp med sjakk?"><span class="sluttspill-kode">D.1.1)</span> Forvandle med sjakk</a></li>
                 </ul>
               </section>
             </div>
@@ -213,6 +224,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">E)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wp"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wp"/></svg>
                   </span>
@@ -227,9 +239,9 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/ytre-fribonde" aria-label="E.1.1) Hvordan vinne med en ytre fribonde?"><span class="sluttspill-kode">E.1.1)</span> Ytre fribonde</a></li>
+                  <li><a href="#sluttspill/ytre-fribonde" data-niva="middels" aria-label="E.1.1) Hvordan vinne med en ytre fribonde?"><span class="sluttspill-kode">E.1.1)</span> Ytre fribonde</a></li>
                 </ul>
               </section>
             </div>
@@ -242,6 +254,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">F)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wq"/></svg>
                   </span>
                   <span>
@@ -254,9 +267,9 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/dronning-matt" aria-label="F.1.1) Hvordan sette matt med konge og dronning?"><span class="sluttspill-kode">F.1.1)</span> Matt med dronningen</a></li>
+                  <li><a href="#sluttspill/dronning-matt" data-niva="lett" aria-label="F.1.1) Hvordan sette matt med konge og dronning?"><span class="sluttspill-kode">F.1.1)</span> Matt med dronningen</a></li>
                 </ul>
               </section>
             </div>
@@ -269,6 +282,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">G)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wr"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wr"/></svg>
                   </span>
@@ -282,9 +296,9 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/to-tarn-matt" aria-label="G.1.1) Hvordan sette trappematt med to tårn?"><span class="sluttspill-kode">G.1.1)</span> Trappematt</a></li>
+                  <li><a href="#sluttspill/to-tarn-matt" data-niva="lett" aria-label="G.1.1) Hvordan sette trappematt med to tårn?"><span class="sluttspill-kode">G.1.1)</span> Trappematt</a></li>
                 </ul>
               </section>
             </div>
@@ -297,6 +311,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">H)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wb"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wb"/></svg>
                   </span>
@@ -310,9 +325,9 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/to-lopere-matt" aria-label="H.1.1) Hvordan sette matt med to løpere?"><span class="sluttspill-kode">H.1.1)</span> Matt med løperparet</a></li>
+                  <li><a href="#sluttspill/to-lopere-matt" data-niva="middels" aria-label="H.1.1) Hvordan sette matt med to løpere?"><span class="sluttspill-kode">H.1.1)</span> Matt med løperparet</a></li>
                 </ul>
               </section>
             </div>
@@ -325,6 +340,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">I)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wb"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wp"/></svg>
                   </span>
@@ -338,15 +354,15 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/riktig-loper" aria-label="I.1.1) Hvordan vinne med randbonde og riktig løper?"><span class="sluttspill-kode">I.1.1)</span> Riktig løper og randbonde</a></li>
+                  <li><a href="#sluttspill/riktig-loper" data-niva="middels" aria-label="I.1.1) Hvordan vinne med randbonde og riktig løper?"><span class="sluttspill-kode">I.1.1)</span> Riktig løper og randbonde</a></li>
                 </ul>
               </section>
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#remis"/></svg>Hvordan holde remis</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#remis"/></svg>Hvordan holde remis</h3>
                 <ul>
-                  <li><a href="#sluttspill/feil-loper" aria-label="I.2.1) Hvordan holde remis mot randbonde og feil løper?"><span class="sluttspill-kode">I.2.1)</span> Feil løper og randbonde</a></li>
+                  <li><a href="#sluttspill/feil-loper" data-niva="middels" aria-label="I.2.1) Hvordan holde remis mot randbonde og feil løper?"><span class="sluttspill-kode">I.2.1)</span> Feil løper og randbonde</a></li>
                 </ul>
               </section>
             </div>
@@ -359,6 +375,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">J)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wq"/></svg>
                   </span>
                   <span>
@@ -372,15 +389,15 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/dronning-mot-sentrumsbonde" aria-label="J.1.1) Hvordan vinne med dronning mot en sentrumsbonde?"><span class="sluttspill-kode">J.1.1)</span> Mot sentrumsbonde på sjuende</a></li>
+                  <li><a href="#sluttspill/dronning-mot-sentrumsbonde" data-niva="middels" aria-label="J.1.1) Hvordan vinne med dronning mot en sentrumsbonde?"><span class="sluttspill-kode">J.1.1)</span> Mot sentrumsbonde på sjuende</a></li>
                 </ul>
               </section>
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#remis"/></svg>Hvordan holde remis</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#remis"/></svg>Hvordan holde remis</h3>
                 <ul>
-                  <li><a href="#sluttspill/dronning-mot-loperbonde" aria-label="J.2.1) Hvordan holde remis med løperbonde mot dronning?"><span class="sluttspill-kode">J.2.1)</span> Mot løperbonde på sjuende</a></li>
+                  <li><a href="#sluttspill/dronning-mot-loperbonde" data-niva="middels" aria-label="J.2.1) Hvordan holde remis med løperbonde mot dronning?"><span class="sluttspill-kode">J.2.1)</span> Mot løperbonde på sjuende</a></li>
                 </ul>
               </section>
             </div>
@@ -393,6 +410,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">K)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wr"/></svg>
                   </span>
                   <span>
@@ -406,15 +424,15 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/tarn-mot-bonde" aria-label="K.1.1) Hvordan vinne med tårn mot en ubeskyttet fribonde?"><span class="sluttspill-kode">K.1.1)</span> Stans en ubeskyttet fribonde</a></li>
+                  <li><a href="#sluttspill/tarn-mot-bonde" data-niva="middels" aria-label="K.1.1) Hvordan vinne med tårn mot en ubeskyttet fribonde?"><span class="sluttspill-kode">K.1.1)</span> Stans en ubeskyttet fribonde</a></li>
                 </ul>
               </section>
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#remis"/></svg>Hvordan holde remis</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#remis"/></svg>Hvordan holde remis</h3>
                 <ul>
-                  <li><a href="#sluttspill/bonde-mot-tarn-remis" aria-label="K.2.1) Hvordan holde remis med en langt fremskutt bonde mot tårn?"><span class="sluttspill-kode">K.2.1)</span> Tving tårnet til å ofre seg</a></li>
+                  <li><a href="#sluttspill/bonde-mot-tarn-remis" data-niva="middels" aria-label="K.2.1) Hvordan holde remis med en langt fremskutt bonde mot tårn?"><span class="sluttspill-kode">K.2.1)</span> Tving tårnet til å ofre seg</a></li>
                 </ul>
               </section>
             </div>
@@ -427,6 +445,7 @@
                 <span class="sluttspill-brikker" aria-hidden="true">
                   <span class="sluttspill-gruppekode">L)</span>
                   <span>
+                      <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wk"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wr"/></svg>
                       <svg viewBox="0 0 40 40"><use href="vendor/cm-chessboard/assets/pieces/standard.svg#wp"/></svg>
                   </span>
@@ -441,28 +460,29 @@
             </summary>
             <div class="sluttspill-guider">
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#pokal"/></svg>Hvordan vinne</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#pokal"/></svg>Hvordan vinne</h3>
                 <ul>
-                  <li><a href="#sluttspill/lucena" aria-label="L.1.1) Hvordan vinne tårnsluttspillet med Lucena?"><span class="sluttspill-kode">L.1.1)</span> Lucena – bygg en bro</a></li>
+                  <li><a href="#sluttspill/lucena" data-niva="vanskelig" aria-label="L.1.1) Hvordan vinne tårnsluttspillet med Lucena?"><span class="sluttspill-kode">L.1.1)</span> Lucena – bygg en bro</a></li>
                 </ul>
               </section>
               <section>
-                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#remis"/></svg>Hvordan holde remis</h3>
+                <h3><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#remis"/></svg>Hvordan holde remis</h3>
                 <ul>
-                  <li><a href="#sluttspill/philidor" aria-label="L.2.1) Hvordan holde remis i tårnsluttspillet med Philidor?"><span class="sluttspill-kode">L.2.1)</span> Philidor – sperr sjette rad</a></li>
+                  <li><a href="#sluttspill/philidor" data-niva="vanskelig" aria-label="L.2.1) Hvordan holde remis i tårnsluttspillet med Philidor?"><span class="sluttspill-kode">L.2.1)</span> Philidor – sperr sjette rad</a></li>
                 </ul>
               </section>
             </div>
           </details>
         </li>
       </ol>
+      <p id="sluttspill-ingen" role="status" hidden>Ingen guider på denne vanskelighetsgraden.</p>
     </section>
   </div>
 </main>
 
 <main id="artikkel" hidden>
   <div class="inni smal">
-    <a id="oppartikkel" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#tilbake"/></svg><span id="artikkeltilbake">Åpningsspill</span></a>
+    <a id="oppartikkel" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#tilbake"/></svg><span id="artikkeltilbake">Åpningsspill</span></a>
     <div id="artikkelbrikker" aria-hidden="true" hidden></div>
     <h1 id="artikkeltittel"></h1>
     <span id="artikkelvalg" class="radvalg" hidden></span>
@@ -473,19 +493,19 @@
 
 <main id="øving" hidden>
   <div class="inni">
-    <a id="opp" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#tilbake"/></svg>Åpningsspill</a>
-    <div class="topp"><div class="overbrett"><h1 id="tittel"></h1><span id="knapperad" class="verktøy" role="group" aria-label="Visning"><button class="knapp" data-knapp="fasit"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#vis"/></svg></button><button class="knapp" data-knapp="ideer"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#ideer"/></svg></button><button class="knapp" data-knapp="auto"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#auto"/></svg></button><button class="knapp" data-knapp="lær"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#laer"/></svg></button><button class="knapp" data-knapp="lichess"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#ut"/></svg></button></span></div><div class="overside"><nav id="veier" class="veier" aria-label="Modus"><span id="øvevalg" class="valg"><a id="frastart" href="#">Fra start</a><a id="tilfeldig" href="#">Tilfeldig</a></span><a id="tilannen" class="knapp" href="#"></a></nav></div></div>
+    <a id="opp" class="tilbake" href="#apning"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#tilbake"/></svg>Åpningsspill</a>
+    <div class="topp"><div class="overbrett"><h1 id="tittel"></h1><span id="knapperad" class="verktøy" role="group" aria-label="Visning"><button class="knapp" data-knapp="fasit"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#vis"/></svg></button><button class="knapp" data-knapp="ideer"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#ideer"/></svg></button><button class="knapp" data-knapp="auto"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#auto"/></svg></button><button class="knapp" data-knapp="lær"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#laer"/></svg></button><button class="knapp" data-knapp="lichess"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#ut"/></svg></button></span></div><div class="overside"><nav id="veier" class="veier" aria-label="Modus"><span id="øvevalg" class="valg"><a id="frastart" href="#">Fra start</a><a id="tilfeldig" href="#">Tilfeldig</a></span><a id="tilannen" class="knapp" href="#"></a></nav></div></div>
     <div class="spill">
       <div class="brettside"><div id="brett"></div><div id="lapper"></div></div>
-      <div class="handling" id="spillknapper"><svg id="heia" class="heia" viewBox="0 0 300 170" aria-hidden="true"><g transform="translate(62 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(150 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(238 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g></svg><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#neste"/></svg></button></div>
-      <div class="handling" id="lærknapper" hidden><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#tilbake"/></svg></button><button id="ettfram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#neste"/></svg></button></span></div>
+      <div class="handling" id="spillknapper"><svg id="heia" class="heia" viewBox="0 0 300 170" aria-hidden="true"><g transform="translate(62 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(150 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(238 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g></svg><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#neste"/></svg></button></div>
+      <div class="handling" id="lærknapper" hidden><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#tilbake"/></svg></button><button id="ettfram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#neste"/></svg></button></span></div>
       <section id="spillside" class="side">
         <div class="framdrift"><progress id="framdrift" value="0" aria-label="Ferdig"></progress><div id="trinn" class="trinn" aria-hidden="true"></div></div>
         <div id="parti" class="parti" hidden><h2 id="partispilt"></h2><p><b id="partimot"></b><span id="partinår"></span><span id="partiom"></span><a id="partilenke" target="_blank" rel="noopener" hidden>Se partiet</a></p></div>
         <p id="linjenavn" class="linjenavn"></p>
         <div class="beskjed" aria-live="polite"><p id="melding"></p><p id="prinsipp" class="prinsipp"></p><p id="forklaring"></p><p id="hint" class="hint"></p><dl id="hjelp" class="hjelp"></dl></div>
         <div id="feilvalg" class="feilvalg" hidden><div id="feilperiode" class="valg"><a data-periode="nå" href="#">Siden sist</a><a data-periode="forrige" href="#">Forrige samling</a></div><ul id="feilmeny" class="meny" aria-label="Partiene"></ul></div>
-        <div class="skjema"><div class="skjemahode" aria-hidden="true"><span></span><span>Hvit</span><span>Svart</span></div><ol id="trekkliste" aria-label="Trekk"></ol><span class="verktøy"><button id="blaførst" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#forfra"/></svg></button><button id="blatilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#tilbake"/></svg></button><button id="blafram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-094451#neste"/></svg></button></span></div>
+        <div class="skjema"><div class="skjemahode" aria-hidden="true"><span></span><span>Hvit</span><span>Svart</span></div><ol id="trekkliste" aria-label="Trekk"></ol><span class="verktøy"><button id="blaførst" class="knapp" aria-label="Til startstillingen" data-tips="Til startstillingen"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#forfra"/></svg></button><button id="blatilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#tilbake"/></svg></button><button id="blafram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-095459#neste"/></svg></button></span></div>
       </section>
       <section id="lærside" class="side" hidden>
         <div class="skjema"><div class="skjemahode" aria-hidden="true"><span></span><span>Hvit</span><span>Svart</span></div><ol id="sti" aria-label="Trekkene så langt"></ol></div>

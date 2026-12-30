@@ -135,6 +135,10 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 #prinsipper a { display: grid; align-content: start; gap: 10px; padding: 12px 8px; border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); color: var(--tekst); font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; transition: border-color var(--mykt); }
 #prinsipper a:hover { border-color: var(--tekst); } #prinsipper a:active { background: var(--tone); }
 #sluttspill-liste { display: grid; gap: 12px; max-width: 640px; padding: 0; list-style: none; }
+.sluttspill-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-weight: 700; }
+.sluttspill-filter select { padding-inline: 12px; }
+.sluttspill-nivå { flex: none; margin-left: auto; padding-left: 12px; color: var(--dempet); font-size: 14px; font-weight: 600; }
+#artikkelvalg .sluttspill-nivå { align-self: center; margin-left: 0; padding-left: 0; }
 #sluttspill-liste details { border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); }
 #sluttspill-liste summary { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 6px 14px; list-style: none; cursor: pointer; }
 #sluttspill-liste summary::-webkit-details-marker { display: none; }
@@ -177,6 +181,11 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 .artikkel { max-width: 640px; } .artikkel p { margin-bottom: 14px; font-size: 17px; line-height: 1.6; } .artikkel > p:first-of-type { font-size: 20px; line-height: 1.5; margin-bottom: 20px; }
 .artikkel h2 { margin: 36px 0 8px; } .artikkel ul { margin: 0 0 14px; padding-left: 20px; font-size: 17px; line-height: 1.6; } .artikkel li { margin-bottom: 6px; } .artikkel a { color: var(--lenke); text-underline-offset: 3px; }
 .artikkel figure { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 24px; margin: 20px 0 24px; } .artikkel figcaption { font-size: 16px; } .artikkel figcaption .notasjon { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0 0 8px; color: var(--dempet); font-size: 15px; } .notasjon span { white-space: nowrap; }
+.sluttspill-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 20px 0 32px; }
+.artikkel .sluttspill-par h2 { margin: 0 0 8px; }
+.artikkel .sluttspill-par figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; }
+.sluttspill-par .figurbrett { max-width: 300px; }
+@media (max-width: 520px) { .sluttspill-par { grid-template-columns: 1fr; } }
 .notasjon button { min-height: 32px; padding: 0 5px; border: 0; border-radius: var(--hjørne); background: none; color: var(--tekst); font-weight: 600; cursor: pointer; } .notasjon button[aria-pressed="true"] { background: var(--tone); box-shadow: inset 0 -2px 0 var(--lenke); }
 .figurbrett .siste { fill: var(--smør); opacity: .55; }
 .figurbrett .løper-skygge { fill: var(--ramme); opacity: .35; }

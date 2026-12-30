@@ -1,5 +1,7 @@
 # Endringslogg
 
+- 2026-12-30: Alle sluttspillguider viser utgangspunkt og mål sammen. Sluttspill-lista kan filtreres på lett, middels og vanskelig.
+- 2026-12-30: Den hvite kongen er med i brikkesymbolene i alle sluttspillgruppene. Den manglet i C–L.
 - 2026-12-30: Du kan huke av et sluttspill som mestret inne i guiden også, ikke bare i lista.
 - 2026-12-30: Underoverskriftene i sluttspill-lista viser bare målet. Gruppebokstaver og guidekoder står som før.
 - 2026-12-30: Sluttspillgruppene har fått bokstaver og guidene faste koder. For eksempel er A.1.1 vinst med sentrumsbonde og A.2.1 remis mot sentrumsbonde.

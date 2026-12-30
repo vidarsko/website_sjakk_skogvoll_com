@@ -1,8 +1,8 @@
 // Åpningsfeil: hvor vi gikk ut av repertoaret i våre egne partier. verktoy/finn_apningsfeil.py finner dem hver
 // uke. Figurene under prinsippene er inngangen, og bak hver av dem ligger partiene til den spilleren. Selve
 // gjennomgangen er treningsmodus i app.js, med ett parti for hver linje.
-import { $ } from './brett.js?v=20261230-103050';
-import { kjent, merke } from './valg.js?v=20261230-103050';
+import { $ } from './brett.js?v=20261230-110352';
+import { kjent, merke } from './valg.js?v=20261230-110352';
 
 const FIL = 'data/apningsfeil.json';
 const RÅ = `https://raw.githubusercontent.com/vidarsko/website_sjakk_skogvoll_com/main/${FIL}`;

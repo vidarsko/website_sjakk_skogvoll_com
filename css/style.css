@@ -187,9 +187,13 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 .artikkel .sluttspill-par h2 { margin: 0 0 8px; }
 .artikkel .sluttspill-par figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; }
 .sluttspill-par .figurbrett { max-width: 300px; }
-@media (max-width: 520px) { .sluttspill-par { grid-template-columns: 1fr; } }
+/* Teksten står over brettet, og de to brettene begynner på samme høyde. */
+.sluttspill-par:has(p) { grid-template-rows: repeat(3, auto); row-gap: 0; } .sluttspill-par:has(p) section { display: grid; grid-row: span 3; grid-template-rows: subgrid; } .artikkel .sluttspill-par ~ p:first-of-type { margin-bottom: 14px; font-size: 17px; line-height: 1.6; }
+@media (max-width: 520px) { .sluttspill-par, .sluttspill-par:has(p) { grid-template-columns: 1fr; grid-template-rows: none; } .sluttspill-par:has(p) section + section { margin-top: 28px; } }
 .notasjon button { min-height: 32px; padding: 0 5px; border: 0; border-radius: var(--hjørne); background: none; color: var(--tekst); font-weight: 600; cursor: pointer; } .notasjon button[aria-pressed="true"] { background: var(--tone); box-shadow: inset 0 -2px 0 var(--lenke); }
 .figurbrett .siste { fill: var(--smør); opacity: .55; }
+.metaforbilde.nett { filter: none; }
+.metaforbilde:not(.nett) { filter: drop-shadow(0 0 .7px #FFFFFF) drop-shadow(0 0 .7px #FFFFFF); }
 .figurbrett .løper-skygge { fill: var(--ramme); opacity: .35; }
 .figurbrett .løper-stoff { fill: var(--tegn-trussel); }
 .figurbrett .løper-rull { fill: color-mix(in srgb, var(--tegn-trussel) 76%, var(--feil)); stroke: var(--ramme); stroke-width: 1; }

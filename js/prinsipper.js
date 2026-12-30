@@ -2,9 +2,9 @@
 // Artiklene ligger i prinsipper/. En <figure> har trekkene fram til stillingen i data-trekk, eller en stilling
 // i data-fen. data-tegn er piler og ringer, og data-side="b" snur brettet.
 import { Chess } from '../vendor/chess.js';
-import { $ } from './brett.js?v=20261230-103050';
-import { tegnBrett } from './figurer.js?v=20261230-103050';
-import { figurbrett } from './minibrett.js?v=20261230-103050';
+import { $ } from './brett.js?v=20261230-110352';
+import { tegnBrett } from './figurer.js?v=20261230-110352';
+import { figurbrett } from './minibrett.js?v=20261230-110352';
 
 export const PRINSIPPER = { sentrum: 'Hold sentrum', brikkene: 'Få ut brikkene', kongen: 'Kongen i sikkerhet', gratis: 'Ikke gi bort noe', utfordre: 'Utfordre sentrum' };
 
@@ -38,17 +38,43 @@ function tegnFigur(figur) {
   const p = document.createElement('p');
   p.className = 'notasjon';
   const start = fen ? 0 : slutt;
-  const metafor = figur.querySelector('[data-metafor]');
+  // I sluttspillguidene står teksten over brettet, og ordene der peker på brettet i samme del.
+  const metaforer = [...(figur.closest('.sluttspill-par section') ?? figur).querySelectorAll('[data-metafor]')];
   let låst = start;
-  let låstMetafor = false;
-  const vis = (i, metaforTegn) => {
+  let låstMetafor = null;
+  let spilles = null;
+  let klokke;
+  const tegnStilling = (i, merker, bilder) => {
     figur.querySelector(':scope > svg')?.remove();
-    const merker = metaforTegn ?? (i === slutt ? tegn : i === start ? starttegn : '');
-    figur.prepend(figurbrett(linje[i].fen, side, merker, linje[i].siste));
+    figur.prepend(figurbrett(linje[i].fen, side, merker, linje[i].siste, bilder));
     knapper.forEach((k, n) => k.setAttribute('aria-pressed', n === i));
   };
-  const visMetafor = () => vis(start, metafor.dataset.metafor);
-  const visLåst = () => { if (låstMetafor) visMetafor(); else vis(låst); };
+  const vis = (i) => {
+    clearTimeout(klokke);
+    spilles = null;
+    tegnStilling(i, i === slutt ? tegn : i === start ? starttegn : '');
+  };
+  // Metaforen er ett bilde eller flere etter hverandre, delt med «|». Et tall først er hvor mange trekk som er spilt.
+  const visMetafor = (metafor) => {
+    if (spilles === metafor) return;
+    clearTimeout(klokke);
+    spilles = metafor;
+    const ruter = metafor.dataset.metafor.split('|').map((rute) => {
+      const [, nr, resten] = rute.trim().match(/^(\d+ )?(.*)$/);
+      const deler = resten.split(' ');
+      return [Number(nr ?? start), deler.filter((d) => !d.includes(':')).join(','), deler.filter((d) => d.includes(':')).join(' ')];
+    });
+    const spillAv = (n) => {
+      tegnStilling(...ruter[n]);
+      if (ruter[n + 1]) klokke = setTimeout(() => { if (figur.isConnected) spillAv(n + 1); }, 1100);
+    };
+    spillAv(matchMedia('(prefers-reduced-motion: reduce)').matches ? ruter.length - 1 : 0);
+  };
+  const visLåst = () => { if (låstMetafor) visMetafor(låstMetafor); else vis(låst); };
+  const låsMetafor = (metafor) => {
+    låstMetafor = metafor;
+    metaforer.forEach((m) => m.setAttribute('aria-pressed', String(m === metafor)));
+  };
   const knapper = (trekk ? linje : []).map(({ san }, i) => {
     const k = document.createElement('button');
     k.type = 'button';
@@ -57,25 +83,19 @@ function tegnFigur(figur) {
     k.addEventListener('focus', () => { if (k.matches(':focus-visible')) vis(i); });
     k.addEventListener('blur', visLåst);
     k.addEventListener('click', () => {
-      låstMetafor = false;
-      metafor?.setAttribute('aria-pressed', 'false');
+      låsMetafor(null);
       låst = låst === i ? start : i;
       vis(låst);
     });
     return k;
   });
-  if (metafor) {
-    const låsMetafor = (på) => {
-      låstMetafor = på;
-      metafor.setAttribute('aria-pressed', String(på));
-      visLåst();
-    };
-    metafor.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') visMetafor(); });
+  for (const metafor of metaforer) {
+    metafor.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') visMetafor(metafor); });
     metafor.addEventListener('pointerleave', visLåst);
-    metafor.addEventListener('focus', () => { if (metafor.matches(':focus-visible')) visMetafor(); });
+    metafor.addEventListener('focus', () => { if (metafor.matches(':focus-visible')) visMetafor(metafor); });
     metafor.addEventListener('blur', visLåst);
-    metafor.addEventListener('click', () => låsMetafor(!låstMetafor));
-    metafor.addEventListener('keydown', (e) => { if (e.key === 'Escape') låsMetafor(false); });
+    metafor.addEventListener('click', () => { låsMetafor(låstMetafor === metafor ? null : metafor); visLåst(); });
+    metafor.addEventListener('keydown', (e) => { if (e.key === 'Escape') { låsMetafor(null); visLåst(); } });
   }
   if (!trekk) { vis(start); return; }
   p.addEventListener('pointerleave', visLåst);

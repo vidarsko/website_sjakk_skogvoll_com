@@ -1,5 +1,7 @@
 # Endringslogg
 
+- 2026-12-30: Alle sluttspillguidene begynner med utgangspunktet: en kort beskrivelse, så brettet, og så målet med sitt brett. Hold over ord som «en løper mer», eller trykk på dem, for å få ring rundt brikken på brettet.
+- 2026-12-30: Metaforene i 37 sluttspillguider er tegnet som bilder på brettet, for eksempel målebånd rundt kvadratet, miner, murer, lenker, gafler og grillspidd. Hold over uttrykket, eller trykk på det, for å se bildet.
 - 2026-12-30: Mestringsbarene følger vanskelighetsgraden som er valgt. Har du gjort alle de lette i en gruppe, er baren full når du viser lett.
 - 2026-12-30: Sluttspillrepertoaret har vokst fra 20 til 101 guider i 35 brikkegrupper. Stillingene og trekkene er kontrollert mot tabellbasen til Lichess. `verktoy/legg_til_sluttspill.py` legger nye guider inn i lista.
 - 2026-12-30: Alle sluttspillguider viser utgangspunkt og mål sammen. Sluttspill-lista kan filtreres på lett, middels og vanskelig.

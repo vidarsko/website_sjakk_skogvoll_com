@@ -54,6 +54,13 @@ def målfigur(posisjon, side, tekst, tegn=''):
     )
 
 
+def del_med_tekst(tittel, figur):
+    """Teksten står over brettet, ikke i en figcaption."""
+    tekst = re.search(r'<figcaption>(.*?)</figcaption>', figur, re.S)[1].strip()
+    figur = re.sub(r'\s*<figcaption>.*?</figcaption>\s*', '', figur, flags=re.S)
+    return f'  <section>\n    <h2>{tittel}</h2>\n    <p>{tekst}</p>\n{indent(figur, "    ")}\n  </section>\n'
+
+
 def sett_sammen_par(fil):
     tekst = fil.read_text(encoding='utf-8')
     if 'class="sluttspill-par"' in tekst:
@@ -90,8 +97,8 @@ def sett_sammen_par(fil):
         mål_html = målfigur(frem(start, ' '.join(linje)), side, måltekst, tegn)
     par = (
         '<div class="sluttspill-par">\n'
-        f'  <section>\n    <h2>Utgangspunkt</h2>\n{indent(start_html, "    ")}\n  </section>\n'
-        f'  <section>\n    <h2>Mål</h2>\n{indent(mål_html, "    ")}\n  </section>\n'
+        + del_med_tekst('Utgangspunkt', start_html)
+        + del_med_tekst('Mål', mål_html) +
         '</div>'
     )
     fil.write_text(tekst[:mål.start()] + par + tekst[mål.end():], encoding='utf-8', newline='')

@@ -1,4 +1,6 @@
 // Et lite, stille brett som viser en ekte stilling. Brukes i lister i stedet for ikoner.
+import { tegnBilder } from './metaforer.js?v=20261230-110352';
+
 const NS = 'http://www.w3.org/2000/svg';
 export function minibrett(fen, side = 'w') {
   const svg = document.createElementNS(NS, 'svg');
@@ -21,8 +23,9 @@ export function minibrett(fen, side = 'w') {
 }
 
 // Et større brett til artiklene, med koordinater, piler og ringer. Tegnene skrives som i PGN: «Ge2e4,Rd8h4»
-// og «Gd5». Grønt er vår idé, og rødt og stiplet er trusselen. siste er rutene i trekket som nettopp er spilt.
-export function figurbrett(fen, side, tegn = '', siste = []) {
+// og «Gd5». Grønt er vår idé, og rødt og stiplet er trusselen. siste er rutene i trekket som nettopp er spilt,
+// og bilder er metaforene i js/metaforer.js.
+export function figurbrett(fen, side, tegn = '', siste = [], bilder = '') {
   const svg = minibrett(fen, side);
   const S = 40;
   svg.setAttribute('class', 'figurbrett');
@@ -39,6 +42,7 @@ export function figurbrett(fen, side, tegn = '', siste = []) {
     for (const [navn, verdi] of Object.entries({ x: x - 20, y: y - 20, width: S, height: S, class: 'siste' })) rute.setAttribute(navn, verdi);
     svg.insertBefore(rute, svg.querySelector('use'));
   }
+  tegnBilder(svg, bilder, midt);
   for (const t of tegn.split(',').map((s) => s.trim()).filter(Boolean)) {
     const slag = t[0] === 'R' ? 'trussel' : 'idé';
     const [x1, y1] = midt(t.slice(1, 3));

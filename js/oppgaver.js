@@ -1,6 +1,6 @@
 // Taktikkoppgavene, og hvilke du skal ha. Brukes av forsida og av taktikksida.
 import { Chess } from '../vendor/chess.js';
-import * as framgang from './framgang.js?v=20261230-114531';
+import * as framgang from './framgang.js?v=20261230-115249';
 
 const PER_ØKT = 10;
 export const kortId = (o) => `taktikk|${o.id}`;

@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2026-12-30: Strategi under Midtspill, som prototyp: «Bondekjeden» i fransk, med en læreside og åtte stillinger der du skal finne planen. «Velg plan» gir alternativer, og sier hvorfor de andre er feil akkurat her. «Skjult plan» viser bare stillingen til du ber om svaret.
 - 2026-12-30: Merket til åpningen står i partiskjemaet ved trekket som avgjør den, som det skotske flagget ved d4. Det gjelder i læremodus, treningsmodus og åpningsfeilene.
 - 2026-12-30: Hold over merket til en åpning for å se hvorfor det er akkurat den tegningen, for eksempel hvorfor Caro-Kann er en kaffekanne.
 - 2026-12-30: Åpningsrepertoaret har fått med vanlige feil av motstanderen, valgt fra partier på Lichess og chess.com og kontrollert med Stockfish. Rundt 220 nye stillinger viser hvordan vi svarer, og hva feilen svekker. I læremodus står feilene med `?` foran, også de som var der fra før. `sjekk_repertoar.py` passer på at våre egne trekk aldri er merket.

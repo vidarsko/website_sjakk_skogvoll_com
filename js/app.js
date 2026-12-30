@@ -1,17 +1,17 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-114531';
-import * as framgang from './framgang.js?v=20261230-114531';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-114531';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-114531';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-114531';
-import { minibrett } from './minibrett.js?v=20261230-114531';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-114531';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-114531';
-import { åpneLære, lukkLære } from './laer.js?v=20261230-114531';
-import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-114531';
-import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-114531';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20261230-115249';
+import * as framgang from './framgang.js?v=20261230-115249';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20261230-115249';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20261230-115249';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-115249';
+import { minibrett } from './minibrett.js?v=20261230-115249';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20261230-115249';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny } from './feil.js?v=20261230-115249';
+import { åpneLære, lukkLære } from './laer.js?v=20261230-115249';
+import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20261230-115249';
+import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20261230-115249';
 
 const PER_ØKT = 10;
 const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
@@ -419,7 +419,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-114531#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20261230-115249#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
@@ -629,6 +629,8 @@ function noter(t) {
 // i partiene til Vidar, og #feil/vidar/forrige er de fra før forrige samling. #alle er alle åpningene, og der velger læremodus farge: #alle/laer/hvit.
 const FASER = { apning: 'Åpningsspill', midtspill: 'Midtspill', sluttspill: 'Sluttspill' };
 
+const STRATEGI = { bondekjeden: 'Bondekjeden' }; // #strategi/bondekjeden er læresida, og øvinga er strategi.html
+
 const DYBDE = { forside: 0, fase: 1, øving: 2, artikkel: 2 };
 let synlig = null; // { side, adresse } for det som vises nå
 
@@ -669,7 +671,7 @@ function rullTil(y) {
 function vis(side, tittel) {
   const adresse = location.hash.slice(1);
   const type = performance.getEntriesByType('navigation')[0]?.type;
-  const tilbake = synlig ? DYBDE[side] < DYBDE[synlig.side] : type !== 'navigate' || document.referrer.includes('taktikk.html');
+  const tilbake = synlig ? DYBDE[side] < DYBDE[synlig.side] : type !== 'navigate' || /(taktikk|strategi)\.html/.test(document.referrer);
   tellDybde();
   synlig = { side, adresse };
   for (const id of ['forside', 'fase', 'øving', 'artikkel']) $(id).hidden = id !== side;
@@ -705,6 +707,14 @@ function rute() {
       valg: [mestretKnapp(lenke), nivåmerke(lenke)],
       tilbake: { href: '#sluttspill', navn: FASER.sluttspill },
     });
+  }
+  if (id === 'strategi' && Object.hasOwn(STRATEGI, modus)) {
+    const øv = document.createElement('a');
+    øv.className = 'knapp';
+    øv.href = `strategi.html#${modus}/velg`;
+    øv.textContent = 'Øv';
+    vis('artikkel', STRATEGI[modus]);
+    return åpneArtikkel({ fil: `strategi/${modus}.html`, navn: STRATEGI[modus], valg: [øv], tilbake: { href: '#midtspill', navn: FASER.midtspill } });
   }
   if (Object.hasOwn(FASER, id)) {
     vis('fase', FASER[id]);

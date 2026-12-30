@@ -336,6 +336,12 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 .tabell th, .tabell td { padding: 9px 40px 9px 0; border-bottom: 1px solid var(--linje); text-align: right; font-weight: 400; } .tabell th:first-child { text-align: left; }
 .tabell tr:first-child th { position: sticky; top: 0; background: var(--papir); border-bottom: 0; box-shadow: inset 0 -1px 0 var(--tekst); font-weight: 700; }
 
+/* ---------- Strategi: planene du velger mellom, og forklaringen under ---------- */
+#strategitittel, #taktikktittel { padding-bottom: 10px; } #strategitittel { margin-top: 32px; } #strategiliste { border-top: 1px solid var(--tekst); }
+.strategi #spørsmål { padding-bottom: 10px; } .strategi .planer { flex: none; border-top: 1px solid var(--tekst); } .planer button { grid-template-columns: minmax(0, 1fr) auto; }
+.planer .riktig small { color: var(--riktig); font-weight: 700; } .planer .feil small { color: var(--feil); font-weight: 700; }
+.strategi .beskjed { flex: 1 1 0; height: auto; min-height: 120px; margin-top: 16px; } .strategi .heia { display: none; } .egenvurdering { display: flex; gap: 8px; margin-left: auto; }
+
 @media (max-width: 760px) {
   .artikkel figure { grid-template-columns: minmax(0, 1fr); gap: 10px; } .figurbrett { max-width: 340px; }
   :root { --brett: 100%; } .merkelapp { padding: 2px 5px; font-size: 12px; line-height: 16px; }
@@ -357,5 +363,6 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
   #feilspillere { gap: 12px; } #feilspillere img { width: min(100%, 104px); } #feilspillere span { font-size: 14px; line-height: 1.35; } .parti { order: 1; margin: 4px 0 0; } .feilvalg { order: 4; margin: 0 0 32px; } #feilmeny { max-height: 264px; }
   .side { height: auto; min-height: 0; overflow: visible; padding-bottom: 32px; } .beskjed { height: 132px; } .beskjed:has(#hjelp) { flex: none; height: auto; overflow: visible; } .handling .heia { order: 0; } .lærtekst { height: 164px; }
   #lærside > :last-child:not(.lærtekst) { flex: none; } #lærside > .skjema { order: 0; margin-top: 4px; } #lærside:has(.trekkvalg) .lærtekst { order: 1; flex: none; height: auto; margin-top: 20px; } .meny { flex: none; } .meny:has([data-id]) { max-height: 264px; }
+  .strategi #spørsmål, .strategi .planer { order: 1; } .strategi .beskjed { flex: none; min-height: 0; margin-top: 4px; } .strategi .sti { order: 1; } .strategi .handling { gap: 8px; } .strategi .verktøy .knapp { width: 42px; } .egenvurdering .knapp { padding: 0 11px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

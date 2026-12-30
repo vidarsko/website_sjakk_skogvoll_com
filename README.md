@@ -134,6 +134,15 @@ Et nytt tema trenger en oppføring i `temaer.json` og i `TEMAER` i skriptet, og 
 
 Bare spillere med `"taktikk": true` i `spillere.json` er med, for oppgavene viser hva spilleren overså. Første gang tas partiene fra de siste tolv månedene, 150 per natt. Motstandernavn og lenker til partiene lagres ikke.
 
+## Strategi
+
+Strategi øves som planer, ikke som trekk. Hvert tema har en læreside, `strategi/<tema>.html`, bygd som artiklene om prinsippene, og øvingsstillinger i `strategi/<tema>.json`. «Velg plan» gir planer å velge mellom. «Skjult plan» viser bare stillingen, og du vurderer selv om du hadde planen.
+
+- Stillingene kommer fra åpningene våre. `trekk` er veien fram til stillingen, og hver plan har sin egen `trekk`: noen få trekk som viser hva som skjer. `tegn` er pilene i sluttstillingen, skrevet som i artiklene.
+- En gal plan skal være fristende, helst fordi den er riktig i en stilling som ligner. Teksten sier hva som er godt med den, og hva på brettet som gjør at den ikke virker her.
+- Planen vår skal være minst 0,4 bønder bedre enn alternativene. Er noe annet omtrent like godt, står det i teksten og ikke som et galt valg. Kjør `python3 verktoy/sjekk_strategi.py --motor`.
+- Et nytt tema legges til i `TEMAER` i `js/strategiliste.js` og i `STRATEGI` i `js/app.js`.
+
 ## Rating
 
 Grafen viser rating per dag fra chess.com. En jobb på GitHub henter nye partier hver natt og lagrer resultatet i `data/ratinger.json`. Den kan også startes for hånd under Actions → Hent ratinger → Run workflow.

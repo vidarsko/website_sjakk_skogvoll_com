@@ -1,0 +1,93 @@
+{
+  "id": "bondekjeden",
+  "navn": "Bondekjeden",
+  "stillinger": [
+    {
+      "id": "stott",
+      "trekk": "e4 e6 d4 d5 e5 c5",
+      "side": "w",
+      "planer": [
+        { "navn": "Støtt d4 med en bonde", "trekk": "c3 Nc6 Nf3", "tegn": "Gc3d4,Gd4e5", "riktig": true, "tekst": "Svart angriper d4, og den holder e5 oppe. Med c3 kan en bonde ta tilbake på d4, så kjeden blir stående. Å spille springeren til f3 først er også brukbart, men c3 er det vi øver på." },
+        { "navn": "Bytt på c5", "trekk": "dxc5 Nc6 Nf3 Bxc5", "tegn": "Rc6e5", "tekst": "Et bytte fjerner angrepet på d4, men det fjerner også d4. Nå har e5 ingen bonde bak seg, og svart får løperen ut gratis. Det virker bare når svart må tape tid på å ta tilbake." },
+        { "navn": "Springeren til c3", "trekk": "Nc3 cxd4 Qxd4 Nc6", "tegn": "Rc6d4", "tekst": "Å få ut brikkene er vanligvis riktig. Men her står springeren foran c-bonden, som skulle ha støttet d4. Dronninga må ta tilbake, og da blir hun jaget." },
+        { "navn": "Støtt e5 med løperen", "trekk": "Bf4 Qb6", "tegn": "Rc5d4,Rb6b2", "tekst": "Løperen støtter e5, men det er ikke e5 svart angriper. Presset på d4 fortsetter, og nå har løperen forlatt b2. Dronninga på b6 angriper den også, så vi må passe på to bønder samtidig." }
+      ]
+    },
+    {
+      "id": "svart",
+      "trekk": "e4 e6 d4 d5 e5",
+      "side": "b",
+      "planer": [
+        { "navn": "Angrip d4 med c-bonden", "trekk": "c5 c3 Nc6", "tegn": "Gc5d4,Gc6d4", "riktig": true, "tekst": "d4 er basen: Den holder e5 oppe, og ingen bonde støtter den ennå. Derfor er det dette vi må være klare for når vi er hvite." },
+        { "navn": "Angrip e5 med f-bonden", "trekk": "f6 Bd3 fxe5 Qh5+", "tegn": "Rh5e8", "tekst": "f6 går løs på hodet av kjeden. Det kan komme senere, men nå åpner det veien inn til kongen før svart har fått ut en eneste brikke. Basen på d4 står dessuten like støtt." },
+        { "navn": "Press d4 med springeren først", "trekk": "Nc6 c3", "tegn": "Gc3d4", "tekst": "Springeren angriper riktig bonde, men står i veien for c-bonden. Uten c5 blir det aldri nok press, og hvit støtter d4 i ro." },
+        { "navn": "Bytt den dårlige løperen", "trekk": "b6 Nf3 Ba6 Bxa6 Nxa6", "tegn": "Ra6", "tekst": "Tanken er god, for løperen på c8 er stengt inne av e6. Men det tar tid, og springeren havner på kanten. Imens står hele kjeden i fred." }
+      ]
+    },
+    {
+      "id": "taigjen",
+      "trekk": "e4 e6 d4 d5 e5 c5 c3 cxd4",
+      "side": "w",
+      "planer": [
+        { "navn": "Hold kjeden hel med c-bonden", "trekk": "cxd4 Nc6 Nf3", "tegn": "Gd4e5", "riktig": true, "tekst": "Dette var grunnen til c3. En bonde på d4 holder e5 oppe, og den kan ikke jages som en brikke. Den er nå basen, så resten av åpningen handler om å passe på den." },
+        { "navn": "Sentraliser dronninga på d4", "trekk": "Qxd4 Nc6", "tegn": "Rc6d4,Rc6e5", "tekst": "Dronninga ser sterk ut midt på brettet. Men springeren jager henne med en gang, og e5 har mistet bonden som støttet den." },
+        { "navn": "Gi bonden for rask utvikling", "trekk": "Nf3 dxc3 Nxc3", "tegn": "Gc3d5", "tekst": "Et slikt offer lønner seg når midten er åpen og svarts konge står utsatt. Her er midten låst, så brikkene våre har få linjer å bruke. Vi er bare en bonde under." }
+      ]
+    },
+    {
+      "id": "qb6",
+      "trekk": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6",
+      "side": "w",
+      "planer": [
+        { "navn": "Hold spenningen og få kongen i ly", "trekk": "Be2 cxd4 cxd4", "tegn": "Gf3d4,Gd1d4", "riktig": true, "tekst": "d4 holder foreløpig, så vi trenger ikke avgjøre noe. Løperen til e2 gjør klar til rokade uten å stå mellom dronninga og d4. a3, med tanke på b4, er omtrent like godt." },
+        { "navn": "Løs presset ved å bytte på c5", "trekk": "dxc5 Bxc5", "tegn": "Rc5f2,Rb6f2", "tekst": "Da tar løperen tilbake og kommer rett ut. Sammen med dronninga sikter den mot f2, og e5 har mistet støtten. Vi har hjulpet svart med utviklingen." },
+        { "navn": "Utfordre d5 med c4", "trekk": "c4 cxd4", "tegn": "Rb6d4,Rc6d4", "tekst": "Svart har også en kjede, og den kan angripes. Men c-bonden er den som støtter d4. Flytter den, faller basen vår først, og kongen står fortsatt i midten." },
+        { "navn": "Dekk b2 med b3", "trekk": "b3 cxd4 cxd4 Bb4+", "tegn": "Rb4e1,Rc6d4,Rb6d4", "tekst": "Dronninga ser på b2, men det er d4 som er målet. b3 bruker et trekk på feil bonde. Svart får en sjakk og mer press på d4." }
+      ]
+    },
+    {
+      "id": "nge7",
+      "trekk": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7",
+      "side": "w",
+      "planer": [
+        { "navn": "Skaff d4 en forsvarer til", "trekk": "Na3 Nf5 Nc2", "tegn": "Gc2d4,Gf3d4,Gd1d4,Rb6d4,Rc6d4,Rf5d4", "riktig": true, "tekst": "Springeren på e7 er på vei til f5. Da angriper tre brikker d4, og vi har bare to forsvarere. Springeren rekker fram via a3 til c2. På c3 ville den ikke dekket d4." },
+        { "navn": "Rokér med en gang", "trekk": "O-O Nf5", "tegn": "Rb6d4,Rc6d4,Rf5d4", "tekst": "Rokade er riktig i de fleste åpninger, også her om et par trekk. Men svart angriper d4 med tre brikker etter neste trekk, og vi har to. Basen faller før kongen får nytte av å stå trygt." },
+        { "navn": "Ta plass på kongesida med h4", "trekk": "h4 Nf5", "tegn": "Rb6d4,Rc6d4,Rf5d4", "tekst": "Kjeden vår peker mot kongesida, så der skal vi spille etter hvert. Først må d4 holde. Et angrep på siden tåler ikke at midten ryker." },
+        { "navn": "Ta plass på dronningsida med a3 og b4", "trekk": "a3 Nf5", "tegn": "Rb6d4,Rc6d4,Rf5d4", "tekst": "Et trekk tidligere er a3 en god plan. Nå er springeren på vei til f5, og b4 gir ikke d4 en eneste ny forsvarer." }
+      ]
+    },
+    {
+      "id": "c4",
+      "trekk": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 c4",
+      "side": "w",
+      "planer": [
+        { "navn": "Bryt opp svarts kjede med b3", "trekk": "b3 cxb3 axb3", "tegn": "Ga1a7,Gc3d4", "riktig": true, "tekst": "Svart gikk forbi, så presset på d4 er borte. Nå er det svarts kjede som kan angripes. Basen på f7 er for langt unna, men hodet på c4 kan vi angripe. Etter byttet har vi også a-linja til tårnet." },
+        { "navn": "Steng dronningsida med b4", "trekk": "b4 a5", "tegn": "Ra5b4,Rb6b4", "tekst": "Å låse den sida der svart har plass, kan være godt. Her svarer svart a5, og da er det vår kjede fra c3 til b4 som blir angrepet." },
+        { "navn": "Stopp b5 med a4", "trekk": "a4 Na5", "tegn": "Ra5b3", "tekst": "a4 hindrer svart i å støtte c4 med en bonde. Men vi stopper noe i stedet for å angripe. Springeren til a5 tar b3 fra oss, og så er bruddet mye vanskeligere." },
+        { "navn": "Angrip på kongesida med springeren", "trekk": "Ng5 h6", "tegn": "Rh6g5", "tekst": "Når midten er låst, er kongesida riktig side for oss. Men én springer er ikke et angrep, og svart jager den bort og vinner tid. Først tar vi bruddet som ligger klart." }
+      ]
+    },
+    {
+      "id": "f6",
+      "trekk": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 f6",
+      "side": "w",
+      "planer": [
+        { "navn": "Bind springeren som angriper e5", "trekk": "Bb5 fxe5 dxe5", "tegn": "Gb5c6,Gc6e8,Gf3e5", "riktig": true, "tekst": "Nå angriper svart hodet av kjeden. Vi lar e5 stå og gjør angriperen svakere: Løperen binder springeren på c6 til kongen. Løperen til d3 følger samme tanke, å beholde e5 og få ut brikkene, og er nesten like god." },
+        { "navn": "Bytt på f6", "trekk": "exf6 Nxf6", "tegn": "Rf8d6", "tekst": "Det ser naturlig ut å ta bonden som angriper. Men da løser vi opp kjeden for svart. Springeren får f6, feltet e5 tok fra den, og løperen på f8 får et godt felt på d6." },
+        { "navn": "Bytt på c5", "trekk": "dxc5 fxe5", "tegn": "Rc6e5,Re5", "tekst": "Vi vinner en bonde på c5, men flytter den som holdt e5 oppe. Svart tar e5 og har to bønder i midten." },
+        { "navn": "Støtt e5 med løperen", "trekk": "Bf4 g5 Bg3", "tegn": "Rg5f4", "tekst": "Å støtte e5 er riktig tanke, men løperen kan jages. Svart vinner tid med g5. En bonde er en god forsvarer nettopp fordi den ikke må flytte seg." }
+      ]
+    },
+    {
+      "id": "gibasen",
+      "trekk": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 Nge7",
+      "side": "w",
+      "planer": [
+        { "navn": "Bytt på c5 og ta plass", "trekk": "dxc5 Qxc5 b4", "tegn": "Gb4c5", "riktig": true, "tekst": "Her er unntaket. Springeren på e7 stenger løperen på f8, så dronninga må ta tilbake. Da jager vi henne med b4 og får igjen for basen i tid og plass. Å skaffe d4 en forsvarer med springeren til a3 er omtrent like godt." },
+        { "navn": "Rokér med en gang", "trekk": "O-O cxd4 cxd4 Nf5", "tegn": "Rb6d4,Rc6d4,Rf5d4", "tekst": "Et trekk tidligere var det god tid. Nå er svart ett trekk fra å ha tre brikker mot d4, og vi har bare to forsvarere." },
+        { "navn": "Gjør klar b4 med a3", "trekk": "a3 cxd4 cxd4 Nf5", "tegn": "Rb6d4,Rc6d4,Rf5d4", "tekst": "b4 er en god tanke, men a3 er for sakte. Svart bytter og får tre angripere på d4. Bytter vi på c5 først, kommer b4 uten forberedelse." },
+        { "navn": "Utfordre d5 med c4", "trekk": "c4 cxd4", "tegn": "Rb6d4,Rc6d4", "tekst": "c-bonden støtter d4. Flytter vi den nå, faller basen, og svart har alt flere brikker som peker dit." }
+      ]
+    }
+  ]
+}

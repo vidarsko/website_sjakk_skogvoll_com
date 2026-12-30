@@ -10,6 +10,7 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 - **Ideer, trusler og feiltrekk** skrives slik README viser: korte lapper på brettet, utdyping til høyre. Er et repertoar endret, kjører du `verktoy/lag_feiltrekk.py` på nytt, skriver det som mangler i `tekster.json`, og kjører `verktoy/sjekk_repertoar.py --motor` til den er uten feil.
 - **Alt øvingsstoff skal ha en læremodus og en treningsmodus.** Læremodus brukes når klubben møtes og snakker sammen, treningsmodus er drill alene. Se [README.md](README.md).
 - **Taktikkoppgavene** skrives ikke for hånd. Kjør `verktoy/lag_oppgaver.py`, og sjekk nye eksempler i `taktikk/temaer.json` med Stockfish.
+- **Strategi** skrives slik README viser. Planene skal ha dekning i en fagkilde, og Stockfish skal kunne felle dem. Kildene står i Vidars notater, aldri i dette repoet: ikke i tekst, kode, kommentarer eller commit-meldinger.
 - **Spør spilleren før partiene brukes.** `"taktikk": true` i `spillere.json` gjør at det en spiller overså, vises åpent på nett. Sett det bare når spilleren selv har sagt ja. Navn på motstandere og lenker til partier skal aldri lagres. I åpningsfeilene slår nettleseren dem opp hos chess.com når sida vises.
 - **Åpningsfeil og figurer** vises bare for den som selv har sagt ja, med `"apninger": true` og `"figur"` i `spillere.json`. Vidar, Daniel og Olav har sagt ja. Figuren til en som ikke har sagt ja, skal ikke ligge i repoet.
 - **Ikke endre `taktikk/egne.json`, `data/apningsfeil.json` eller `data/ratinger.json` for hånd.** Nattlige jobber på GitHub skriver dem og committer til `main`, så hent ned før du pusher.
@@ -53,6 +54,7 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 | `js/taktikklaer.js` | Læremodus for taktikk |
 | `js/oppgaver.js`, `js/taktikkliste.js` | Henter og velger oppgaver, og viser taktikklista under Midtspill |
 | `taktikk/` | Veiledningen til temaene, oppgavene fra Lichess og oppgavene fra egne partier |
+| `strategi.html`, `js/strategi.js`, `js/strategiliste.js`, `strategi/` | Øving på planer, lista under Midtspill, og læresidene og stillingene |
 | `js/brett.js` | Brettet og det modusene deler |
 | `js/minibrett.js` | De små brettene i listene og eksemplene i artiklene |
 | `js/figurer.js` | Figurene på forsida og på knappene med prinsippene |

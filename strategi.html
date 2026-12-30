@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategi – 3 svake bønder</title>
+<meta name="description" content="Sjakklubben 3 svake bønder øver på strategi.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
+<link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
+<link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
+<link rel="stylesheet" href="css/style.css?v=20261230-115249">
+<script src="js/statistikk.js?v=20261230-115249"></script>
+<script type="module" src="js/strategi.js?v=20261230-115249"></script>
+</head>
+<body>
+<header class="bånd plomme">
+  <div class="inni topplinje">
+    <a class="logo" href="./"><img src="logo.svg" alt="" width="40" height="40">3 svake bønder</a>
+    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-115249#tema"/></svg></button>
+  </div>
+</header>
+
+<main id="øving" hidden>
+  <div class="inni">
+    <a class="tilbake" href="./#midtspill"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-115249#tilbake"/></svg>Midtspill</a>
+    <div class="topp"><h1 id="tittel"></h1><nav class="valg" id="øvevalg" aria-label="Øvingsform"><a id="velg">Velg plan</a><a id="skjult">Skjult plan</a></nav><nav id="veier" class="veier" aria-label="Modus"><a id="tilannen" class="knapp">Lær</a></nav></div>
+    <div class="spill strategi">
+      <div class="brettside"><div id="brett"></div></div>
+      <div class="handling" id="spillknapper"><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til stillingen" data-tips="Til stillingen" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-115249#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-115249#tilbake"/></svg></button><button id="ettfram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-115249#neste"/></svg></button></span><span class="egenvurdering" id="vurder" hidden><button id="bommet" class="knapp">Bommet</button><button id="hadde" class="knapp">Hadde den</button></span><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-115249#neste"/></svg></button></div>
+      <section id="spillside" class="side">
+        <div class="framdrift"><span id="teller"></span><progress id="framdrift" value="0" aria-label="Ferdig"></progress><div id="trinn" class="trinn" aria-hidden="true"></div></div>
+        <h2 id="spørsmål"></h2>
+        <ul id="planer" class="meny planer" aria-labelledby="spørsmål"></ul>
+        <div class="beskjed" aria-live="polite"><p id="melding"></p><p id="forklaring"></p></div>
+        <div id="sti" class="sti" role="group" aria-label="Slik kan det gå"></div>
+        <svg id="heia" class="heia" viewBox="0 0 300 170" aria-hidden="true"><g transform="translate(62 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(150 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g><g transform="translate(238 164)"><path class="b" d="M-19-84h38c4 0 4 7 0 7H11C13-45 19-24 31-12v12h-62v-12C-19-24-13-45-11-77h-8c-4 0-4-7 0-7zM-23-106a23 23 0 1 0 46 0a23 23 0 1 0-46 0z"/></g></svg>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

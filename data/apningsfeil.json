@@ -2,9 +2,81 @@
  "fra": "2026-12-01T00:00:00+01:00",
  "spillere": {
   "Vidar": {
-   "partier": 17,
-   "riktige": 25,
+   "partier": 26,
+   "riktige": 48,
    "feil": [
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c5 c3 d6 d4 cxd4 cxd4 Nc6",
+     "riktig": "d5",
+     "spilt": "Nf3",
+     "tid": 1798733462,
+     "kontroll": "rapid",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5",
+     "riktig": "c3",
+     "spilt": "O-O",
+     "tid": 1798732004,
+     "kontroll": "rapid",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-resten.pgn",
+     "linje": "b4 e5 Bb2",
+     "riktig": "Bxb4",
+     "spilt": "d5",
+     "tid": 1798730853,
+     "kontroll": "rapid",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 b6 d4 Bb7",
+     "riktig": "Bd3",
+     "spilt": "Nc3",
+     "tid": 1798730386,
+     "kontroll": "rapid",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-resten.pgn",
+     "linje": "b3 e5 Bb2 Nc6 e3",
+     "riktig": "Nf6",
+     "spilt": "d5",
+     "tid": 1798728458,
+     "kontroll": "rapid",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 d4",
+     "riktig": "exd4",
+     "spilt": "Nxd4",
+     "tid": 1798726396,
+     "kontroll": "bullet",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nc3 Nf6 f4",
+     "riktig": "d5",
+     "spilt": "Nc6",
+     "tid": 1798722766,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5",
+     "riktig": "Nf3",
+     "spilt": "Nc3",
+     "tid": 1798633014,
+     "kontroll": "bullet",
+     "resultat": "tapte"
+    },
     {
      "fil": "svart-mot-e4.pgn",
      "linje": "e4 e5 Nc3 Nf6 Bc4",
@@ -134,9 +206,90 @@
    ]
   },
   "Daniel": {
-   "partier": 153,
-   "riktige": 190,
+   "partier": 165,
+   "riktige": 225,
    "feil": [
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 e3 Nf6 Nf3",
+     "riktig": "c5",
+     "spilt": "Bf5",
+     "tid": 1798732469,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bb5",
+     "riktig": "a6",
+     "spilt": "Bc5",
+     "tid": 1798732310,
+     "kontroll": "blitz",
+     "resultat": "remis"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 d5 exd5 Qxd5",
+     "riktig": "Nc3",
+     "spilt": "c4",
+     "tid": 1798731883,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-d4.pgn",
+     "linje": "d4 d5 Bf4",
+     "riktig": "Nf6",
+     "spilt": "Bf5",
+     "tid": 1798731437,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "",
+     "riktig": "e4",
+     "spilt": "d4",
+     "tid": 1798719948,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2",
+     "riktig": "d5",
+     "spilt": "O-O",
+     "tid": 1798719444,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 c5",
+     "riktig": "c3",
+     "spilt": "Nf3",
+     "tid": 1798709953,
+     "kontroll": "blitz",
+     "resultat": "vant"
+    },
+    {
+     "fil": "italiensk.pgn",
+     "linje": "e4 e5 Nf3 d6",
+     "riktig": "d4",
+     "spilt": "Bc4",
+     "tid": 1798651926,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
+    {
+     "fil": "svart-mot-e4.pgn",
+     "linje": "e4 e5 d4 exd4 Nf3 Nc6 Nxd4 Bc5 Be3",
+     "riktig": "Qf6",
+     "spilt": "Bxd4",
+     "tid": 1798637030,
+     "kontroll": "blitz",
+     "resultat": "tapte"
+    },
     {
      "fil": "svart-mot-e4.pgn",
      "linje": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4",

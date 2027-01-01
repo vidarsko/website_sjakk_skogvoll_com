@@ -236,12 +236,12 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 /* Trekkene i lista viser stillingen i et lite brett når du holder over eller trykker. */
 .notasjon span { white-space: nowrap; } .rad .trekk { min-height: 0; margin: -5px -3px; padding: 5px 3px; font-weight: inherit; border: 0; border-radius: var(--hjørne); background: none; line-height: inherit; cursor: pointer; text-decoration: underline dotted var(--kant); text-underline-offset: 4px; transition: background-color var(--mykt); } .rad .trekk:hover, .rad .trekk[aria-expanded="true"] { background: var(--tone); text-decoration-color: currentColor; }
 .stillingsvindu { position: fixed; z-index: 20; width: 248px; padding: 10px 10px 6px; border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); box-shadow: 0 8px 24px rgb(0 0 0 / .28); pointer-events: none; }
-/* Merkene: ett for hver åpning i lista. Knappene står i samme rad, så hele repertoaret kan ses under ett. */
+/* Merkene: ett for hver åpning i lista. Knappene står under trekkene, så teksten får bredden. */
 .merke { position: relative; display: block; flex: none; } .merke img { display: block; }
 .merke[data-tips]::after { left: 0; width: max-content; max-width: 240px; translate: 0 4px; font-weight: 600; line-height: 1.35; text-align: left; white-space: normal; } .merke[data-tips]:hover::after { translate: 0 0; }
 /* I menyen står boblen rett under merket, men følger kanten av menyen, så den aldri stikker utenfor skjermen. */
 .trekkvalg { position: relative; } .trekkvalg .merke { position: static; } .trekkvalg .merke[data-tips]::after { bottom: auto; margin-top: 12px; }
-.rad:has(> a > .merke) { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 14px; padding: 10px 0; } .rad:has(> a > .merke) .radvalg { grid-column: auto; gap: 6px; } .rad:has(> a > .merke) .knapp { flex: none; min-width: 52px; padding: 0 12px; }
+.rad:has(> a > .merke) { grid-template-columns: 64px minmax(0, 1fr); gap: 8px 14px; padding: 12px 0; } .rad:has(> a > .merke) .radvalg { grid-column: 2; gap: 6px; } .rad:has(> a > .merke) .knapp { flex: none; min-width: 52px; padding: 0 12px; }
 .rad h3 a { color: inherit; text-decoration: underline var(--kant); text-decoration-thickness: 1px; text-underline-offset: 4px; } .rad h3 a:hover { text-decoration-color: currentColor; }
 #artikkeltittel:has(.merke) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; } #artikkeltittel small { color: var(--dempet); font-size: 17px; font-weight: 400; } #artikkelvalg:not([hidden]) { margin: 14px 0 24px; }
 .overbrett h1:has(.merke), #lærnavn:has(.merke), #partispilt { display: flex; align-items: center; gap: 10px; }
@@ -251,9 +251,17 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 .bar { position: relative; width: min(100%, 280px); height: 8px; margin: 10px 0 4px; border-radius: 2px; background: var(--linje); }
 .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--lenke); } .bar .lært { opacity: .45; }
 .bar::before { content: ""; position: absolute; inset: -12px 0; } .bar::after { left: 0; translate: 0 4px; } .bar:hover::after, .bar:focus::after { opacity: 1; translate: 0 0; }
-/* Lær og Øv er likeverdige, og skal se like ut. */
+/* Lær, Utforsk og Øv er likeverdige, og skal se like ut. */
 .radvalg { display: flex; gap: 8px; } .radvalg .knapp { min-width: 72px; }
 .kommer .rad { grid-template-columns: 1fr; } .kommer .rad h3 { color: var(--dempet); }
+
+/* ---------- Læremodus: stien av fliser ----------
+   Fylt er flisa som fører deg videre, smørgult er en test uten feil, og de låste er dempet. */
+.stihode { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 12px; } .smal .stihode h1 { display: flex; align-items: center; gap: 12px; margin: 0; } #stitekst { color: var(--dempet); }
+.fliser { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.flis { display: grid; grid-template-columns: minmax(0, 1fr) 20px; grid-template-rows: 24px 1fr; gap: 4px 8px; height: 100%; min-height: 92px; padding: 12px 14px; border: 1px solid var(--kant); border-radius: var(--hjørne); background: var(--flate); color: var(--tekst); text-decoration: none; transition: border-color var(--mykt), background-color var(--mykt); }
+.flis b { font-size: 18px; line-height: 24px; font-weight: 700; } .flis small { grid-column: 1 / -1; grid-row: 2; font-size: 14px; line-height: 1.35; } .flis .ikon { margin-top: 2px; } a.flis:hover { border-color: var(--tekst); } .flis:focus-visible { border-radius: var(--hjørne); }
+.flis.nå { border-color: var(--fylt); background: var(--fylt); color: var(--på-fylt); } a.flis.nå:hover { background: var(--fylt-over); } .flis.gull { border-color: var(--smør); background: var(--smør); color: #24101E; } .flis.låst { border-color: var(--linje); background: none; color: var(--dempet); }
 
 /* ---------- Øvinga ---------- */
 .topp { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; margin-bottom: 16px; }
@@ -344,6 +352,7 @@ a.fase:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; t
 .strategi .beskjed { flex: 1 1 0; height: auto; min-height: 120px; margin-top: 16px; } .strategi .heia { display: none; } .egenvurdering { display: flex; gap: 8px; margin-left: auto; }
 
 @media (max-width: 760px) {
+  .fliser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .artikkel figure { grid-template-columns: minmax(0, 1fr); gap: 10px; } .figurbrett { max-width: 340px; }
   :root { --brett: 100%; } .merkelapp { padding: 2px 5px; font-size: 12px; line-height: 16px; }
   .inni { padding: 0 16px; } h1 { font-size: 26px; } .topplinje { height: 56px; }   .helt { gap: 12px; } .helt h1 { font-size: 24px; padding: 8px 0 28px; } .bønder { width: 112px; }

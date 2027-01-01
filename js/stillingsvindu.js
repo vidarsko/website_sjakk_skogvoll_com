@@ -1,5 +1,5 @@
 // Et lite brett som kommer fram når du holder over et trekk i lista, eller trykker på det.
-import { figurbrett } from './minibrett.js?v=20261230-145536';
+import { figurbrett } from './minibrett.js?v=20270101-161536';
 
 const vindu = document.createElement('div');
 vindu.className = 'stillingsvindu';

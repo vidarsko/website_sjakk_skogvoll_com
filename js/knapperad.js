@@ -1,5 +1,5 @@
-// Knappene over brettet. Raden er den samme i læremodus og treningsmodus. Det som ikke gjelder nå, er låst.
-const NAVN = { fasit: 'Riktig trekk', ideer: 'Trusler og ideer', auto: 'Automatisk neste', lær: 'Åpne i læremodus', lichess: 'Åpne i Lichess' };
+// Knappene over brettet. Raden er den samme i læremodus, Utforsk og treningsmodus. Det som ikke gjelder nå, er låst.
+const NAVN = { fasit: 'Riktig trekk', ideer: 'Trusler og ideer', auto: 'Automatisk neste', lær: 'Åpne i Utforsk', lichess: 'Åpne i Lichess' };
 const knapp = (navn) => document.querySelector(`#knapperad [data-knapp="${navn}"]`);
 
 let handlinger = {};

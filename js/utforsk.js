@@ -1,11 +1,11 @@
-// Læremodus: repertoaret som et tre å bla i, på brettet eller i menyen. Laget for å snakkes over når vi møtes.
+// Utforsk: repertoaret som et tre å bla i, på brettet eller i menyen. Laget for å snakkes over når vi møtes.
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20261230-145536';
-import { visIdeer, fjernLapper } from './lapper.js?v=20261230-145536';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20261230-145536';
-import { kjent, avgjort, merke, skjemamerke } from './valg.js?v=20261230-145536';
+import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20270101-161536';
+import { visIdeer, fjernLapper } from './lapper.js?v=20270101-161536';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20270101-161536';
+import { kjent, avgjort, merke, skjemamerke } from './valg.js?v=20270101-161536';
 
 const MULIG = { class: 'arrow-mulig' };
 
@@ -32,7 +32,7 @@ const navnPå = (t) => {
 const vårTur = () => node.fen.split(' ')[1] === rep.side;
 
 // sted er trekkene fram til en stilling, som «e4,e5». For alle åpninger er det fargen vi har.
-export async function åpneLære(r, sted) {
+export async function åpneUtforsk(r, sted) {
   brett = hentBrett();
   if (r.id === 'alle') {
     if (sted !== 'hvit' && sted !== 'svart') return velgFarge();
@@ -46,7 +46,7 @@ export async function åpneLære(r, sted) {
   if (rep === r) gå(n, false);
 }
 
-export function lukkLære() { rep = null; }
+export function lukkUtforsk() { rep = null; }
 
 // Alle åpninger har to trær, ett for hver farge.
 async function velgFarge() {
@@ -56,7 +56,7 @@ async function velgFarge() {
     const li = document.createElement('li');
     const b = document.createElement('b');
     b.textContent = navn;
-    li.append(knapp([b], () => { location.hash = `alle/laer/${vei}`; }));
+    li.append(knapp([b], () => { location.hash = `alle/utforsk/${vei}`; }));
     return li;
   }));
   const låst = 'velg farge først';

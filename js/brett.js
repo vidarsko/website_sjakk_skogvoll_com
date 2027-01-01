@@ -1,4 +1,4 @@
-// Felles for læremodus og treningsmodus: brettet og det spillere venter av det.
+// Felles for læremodus, Utforsk og treningsmodus: brettet og det spillere venter av det.
 import { Chess } from '../vendor/chess.js';
 import { Chessboard } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { Markers, MARKER_TYPE } from '../vendor/cm-chessboard/src/extensions/markers/Markers.js';

@@ -8,13 +8,13 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 - **Les [DESIGN.md](DESIGN.md) før du endrer utseendet.** Særlig: aldri emoji, ikoner er bare til knapper, og svar på de fire spørsmålene øverst der før du legger til noe nytt.
 - **Nye åpninger** legges til slik [README.md](README.md) viser. Ikke finn på trekk eller forklaringer uten å si fra om at de må sjekkes.
 - **Ideer, trusler og feiltrekk** skrives slik README viser: korte lapper på brettet, utdyping til høyre. Er et repertoar endret, kjører du `verktoy/lag_feiltrekk.py` på nytt, skriver det som mangler i `tekster.json`, og kjører `verktoy/sjekk_repertoar.py --motor` til den er uten feil.
-- **Alt øvingsstoff skal ha en læremodus og en treningsmodus.** Læremodus brukes når klubben møtes og snakker sammen, treningsmodus er drill alene. Se [README.md](README.md).
+- **Alt øvingsstoff skal ha en modus til å snakke sammen over og en treningsmodus.** For åpningene heter den første Utforsk, for taktikk læremodus. Åpningene har i tillegg en læremodus med fliser, bortsett fra «Alle åpninger». Se [README.md](README.md).
 - **Taktikkoppgavene** skrives ikke for hånd. Kjør `verktoy/lag_oppgaver.py`, og sjekk nye eksempler i `taktikk/temaer.json` med Stockfish.
 - **Strategi** skrives slik README viser. Planene skal ha dekning i en fagkilde, og Stockfish skal kunne felle dem. Kildene står i Vidars notater, aldri i dette repoet: ikke i tekst, kode, kommentarer eller commit-meldinger.
 - **Spør spilleren før partiene brukes.** `"taktikk": true` i `spillere.json` gjør at det en spiller overså, vises åpent på nett. Sett det bare når spilleren selv har sagt ja. Navn på motstandere og lenker til partier skal aldri lagres. I åpningsfeilene slår nettleseren dem opp hos chess.com når sida vises.
 - **Åpningsfeil og figurer** vises bare for den som selv har sagt ja, med `"apninger": true` og `"figur"` i `spillere.json`. Vidar, Daniel og Olav har sagt ja. Figuren til en som ikke har sagt ja, skal ikke ligge i repoet.
 - **Ikke endre `taktikk/egne.json`, `data/apningsfeil.json` eller `data/ratinger.json` for hånd.** Nattlige jobber på GitHub skriver dem og committer til `main`, så hent ned før du pusher.
-- **Framgangen** ligger i `localStorage` hos den enkelte, under nøkkelen `sjakk-framgang-v1`. Åpningsfeil som er rettet, ligger under `sjakk-rettet-v1`. Endres formatet, må gammel framgang tas vare på.
+- **Framgangen** ligger i `localStorage` hos den enkelte, under nøkkelen `sjakk-framgang-v1`. Åpningsfeil som er rettet, ligger under `sjakk-rettet-v1`, og flisene i læremodus under `sjakk-sti-v1`. Endres formatet, må gammel framgang tas vare på.
 - **Kjør `python3 verktoy/ny_versjon.py` før du pusher endringer i `css/`, `js/` eller `ikoner.svg`.** Ellers kan nettleseren blande nye og gamle filer i ti minutter, og sida blir blank.
 - Endringer pushes rett til `main`, uten pull request.
 - Skriv en linje øverst i [CHANGELOG.md](CHANGELOG.md) når noe endres for dem som bruker sida.
@@ -40,9 +40,10 @@ Nettsida til sjakklubben 3 svake bønder, på sjakk.skogvoll.com. Klubben øver 
 | Fil | Hva den gjør |
 |---|---|
 | `index.html`, `js/app.js` | Forsida, listene for hver fase, og treningsmodus for åpningene |
-| `js/laer.js` | Læremodus for åpningene |
+| `js/sti.js` | Læremodus for åpningene: flisene, rekkefølgen og hva du har gjort. Øvinga i dem ligger i `js/app.js` |
+| `js/utforsk.js` | Utforsk for åpningene |
 | `js/pgn.js`, `repertoar/` | Leser åpningene, som er PGN-filer |
-| `js/valg.js`, `repertoar/valg.json`, `merker/` | Åpningene du velger mellom i lista, og merket til hver. Merket vises også i læremodus, treningsmodus og åpningsfeilene, men aldri før trekkene har avgjort linja |
+| `js/valg.js`, `repertoar/valg.json`, `merker/` | Åpningene du velger mellom i lista, og merket til hver. Merket vises også i læremodus, Utforsk, treningsmodus og åpningsfeilene, men aldri før trekkene har avgjort linja |
 | `js/stillingsvindu.js` | Minibrettet når du holder over et trekk i lista |
 | `js/lapper.js` | Lappene og pilene på brettet: ideer, trusler og feiltrekk |
 | `js/prinsipper.js`, `prinsipper/` | Knappene med prinsippene under Åpningsspill, og artiklene |

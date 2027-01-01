@@ -29,7 +29,7 @@ Lista på sida viser ikke filene, men åpningene slik vi kjenner dem igjen. De s
 - En åpning får sitt eget valg når vi møter den i minst omtrent 3 % av partiene. Færre valg er lettere å huske.
 - Framgangen følger stillingen, ikke valget. Den går ikke tapt om du flytter på dem. Felles trekk, som 1. e4, telles i flere valg.
 
-Navnet i lista åpner en artikkel om åpningen, `apninger/<id>.html`. Den er bygd som artiklene om prinsippene: hva vi vil, oppsettet vårt, planen på sikt, hva vi må passe på, og brett med linjer fra repertoaret. Et nytt valg må ha en artikkel. `sjekk_repertoar.py` sier fra om den mangler, om et brett viser trekk vi ikke spiller, og om en lenke til læremodus ikke virker.
+Navnet i lista åpner en artikkel om åpningen, `apninger/<id>.html`. Den er bygd som artiklene om prinsippene: hva vi vil, oppsettet vårt, planen på sikt, hva vi må passe på, og brett med linjer fra repertoaret. Et nytt valg må ha en artikkel. `sjekk_repertoar.py` sier fra om den mangler, om et brett viser trekk vi ikke spiller, og om en lenke til Utforsk ikke virker.
 
 «Oppsettet vårt» og «Planen på sikt» er hver sin `<section>` med tekst og ett brett. Ordene i teksten er knapper som viser stillingen på brettet: `data-metafor="4 Gc5d4"` er stillingen etter fire trekk, med en pil. Uten tall vises siste stilling. En knapp skal vise noe annet enn det brettet viser fra før.
 
@@ -65,7 +65,7 @@ Et dårlig trekk som mange spiller, hører hjemme i repertoaret. Merk det med `$
 2... Bc5 $2 { Løperen er ute, men e5 er ikke dekket. Idé: Ta bonden | Ingen passer på den. [%cal Gf3e5] }
 ```
 
-- I læremodus står trekket med `?` foran, etter de andre svarene i lista. I treningsmodus er det umerket, for der skal du se det selv.
+- I Utforsk står trekket med `?` foran, etter de andre svarene i lista. I treningsmodus er det umerket, for der skal du se det selv.
 - Skriv hva trekket svekker, ikke bare at det er dårlig. Følg linja til vi har fått igjen for feilen.
 - Et trekk er merket når det koster minst en halv bonde mot det beste og vi står minst en halv bonde bedre etterpå, regnet av Stockfish.
 - Trekkene ble valgt 30. desember 2026 fra 1,35 millioner partier på Lichess (rating 1000–1800, blitz og hurtigsjakk) og 96 000 på chess.com (750–1600). Vi tok med feilene som er vanlige der åpningene våre går.
@@ -101,18 +101,22 @@ Under prinsippene står det hvor mange av åpningstrekkene i partiene våre på 
 - **Bare den som har sagt ja, er med.** I `spillere.json` slår `"apninger": true` på feilene, og `"figur": "vidar"` på figuren, også i ratinggrafen. Motstandere og lenker til partier lagres ikke, bare når partiet sluttet, tidskontroll og resultat. Nettleseren slår opp motstanderen hos chess.com når du åpner partiene. Svarer ikke chess.com, vises alt annet.
 - **Figurene** ligger i `avatarer/` og tegnes av `verktoy/lag_avatarer.py`. De har åtte nivåer, etter hvor mange prosent som er riktig: under 40, og så fra 40, 50, 60, 70, 80, 90 og 98. Med færre enn ti trekk er figuren nøytral.
 
-## Læremodus og treningsmodus
+## Læremodus, Utforsk og treningsmodus
 
 Alt vi kan øve på, har to moduser:
 
-- **Læremodus** er til når vi møtes og snakker sammen. For åpningene er det et brett og en meny med trekkene videre. Vi blar ved å flytte brikkene, trykke i menyen eller bruke piltastene, og ingenting blir rettet eller telt.
+- **Læremodus** lærer bort åpningen fra bunnen, to linjer om gangen, på en sti av fliser. Annenhver flis er «Lær»: trekket, grunnen til det og det motstanderen truer med, står der, og du gjør trekket selv. Annenhver er «Test», med alle linjene så langt. En flis åpner den neste, også når du bommer. En test uten feil og uten hjelp blir gull, og den siste tar hele åpningen.
+  - Det en linje har felles med dem før i samme flis, spilles av. Hvert trekk kommer derfor én gang, og en linje med feil kommer igjen til slutt.
+  - Rekkefølgen er den i PGN-fila, med linjene som har en vanlig feil til slutt. Nye linjer legger seg bakerst for den som er i gang.
+  - Svarene i testene teller i «lært» og «mestret». Det du gjør i «Lær», teller ikke. Flisene ligger i nettleseren, under `sjakk-sti-v1`.
+- **Utforsk** er til når vi møtes og snakker sammen. Det er et brett og en meny med trekkene videre. Vi blar ved å flytte brikkene, trykke i menyen eller bruke piltastene, og ingenting blir rettet eller telt.
 - **Treningsmodus** er drill, alene. Du får en stilling og må finne trekket selv, også når det er nytt. «Tilfeldig» gir én stilling om gangen, og «Fra start» gir hele linjer. Starter stillingen midt i en linje, spilles trekkene fram til den av først. Et trykk på brettet eller pil høyre hopper over, og blar du tilbake, stopper avspillingen der. En økt er ti stillinger eller linjer.
 
-Knapperaden over brettet er den samme i begge: riktig trekk, trusler og ideer, automatisk neste, åpne i læremodus og åpne i Lichess. Det som ikke gjelder, er låst. Under brettet står trekkene så langt. Der, eller med piltastene, blar du fram og tilbake uten at det påvirker svaret. Lenken til Lichess tar med hele linja, og åpner den på stillingen du ser på. I treningsmodus er ideene låst til trekket er gjort. Øyet er da «gi opp»: det viser trekket, og svaret teller ikke som husket. Åpner du stillingen i læremodus eller Lichess før du har svart, teller ikke svaret, og økta venter til du kommer tilbake.
+Knapperaden over brettet er den samme i alle: riktig trekk, trusler og ideer, automatisk neste, åpne i Utforsk og åpne i Lichess. Det som ikke gjelder, er låst. Under brettet står trekkene så langt. Der, eller med piltastene, blar du fram og tilbake uten at det påvirker svaret. Lenken til Lichess tar med hele linja, og åpner den på stillingen du ser på. I treningsmodus er ideene låst til trekket er gjort. Øyet er da «gi opp»: det viser trekket, og svaret teller ikke som husket. Åpner du stillingen i Utforsk eller Lichess før du har svart, teller ikke svaret, og økta venter til du kommer tilbake.
 
-«Alle åpninger» samler alt. Læremodus begynner da med å velge farge.
+«Alle åpninger» samler alt, og har bare Utforsk og treningsmodus. Utforsk begynner da med å velge farge.
 
-Koden ligger i `js/laer.js` og `js/app.js`. Det de deler, ligger i `js/brett.js`, `js/lapper.js` og `js/knapperad.js`.
+Koden ligger i `js/sti.js`, `js/utforsk.js` og `js/app.js`. Det de deler, ligger i `js/brett.js`, `js/lapper.js` og `js/knapperad.js`.
 
 ## Slik virker øvingen
 
@@ -157,7 +161,7 @@ Spillerne står i `spillere.json`. Skriv inn brukernavnet på chess.com i `bruke
 
 ## Besøkstall
 
-Sida teller besøk med [GoatCounter](https://www.goatcounter.com), uten informasjonskapsler. I tillegg telles det når noen starter (`ov/italiensk`) og fullfører (`fullfort/italiensk`) en økt. Trekk og framgang sendes aldri. Oppsettet ligger i `js/statistikk.js`.
+Sida teller besøk med [GoatCounter](https://www.goatcounter.com), uten informasjonskapsler. I tillegg telles det når noen starter (`ov/italiensk`, eller `laer/italiensk` for en flis) og fullfører (`fullfort/italiensk`) en økt. Trekk og framgang sendes aldri. Oppsettet ligger i `js/statistikk.js`.
 
 ## Kjøre sida lokalt
 

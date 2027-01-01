@@ -125,7 +125,7 @@ def sjekk_feiltekster(navn, stillinger, tekster):
 
 
 def valgenes_stillinger():
-    """Trekkene læremodus kan åpne for hvert valg i lista: {id: {"e4 e5", ...}}. Samme regel som i js/valg.js."""
+    """Trekkene Utforsk kan åpne for hvert valg i lista: {id: {"e4 e5", ...}}. Samme regel som i js/valg.js."""
     valgene = json.loads((ROT / "repertoar" / "valg.json").read_text(encoding="utf-8"))
     for v in valgene:
         if not v.get("hvorfor"):
@@ -195,9 +195,9 @@ def sjekk_artikler(bøker):
             meld("FEIL", f"apninger/{id_}.html mangler")
     for fil in [f for mappe in ("prinsipper", "apninger") for f in sorted((ROT / mappe).glob("*.html"))]:
         tekst, sted = fil.read_text(encoding="utf-8"), f"{fil.parent.name}/{fil.name}:"
-        for id_, trekk in re.findall(r'href="#([^"/]+)/laer/([^"]*)"', tekst):
+        for id_, trekk in re.findall(r'href="#([^"/]+)/utforsk/([^"]*)"', tekst):
             if trekk.replace(",", " ") not in valg.get(id_, ()):
-                meld("FEIL", sted, f"lenka #{id_}/laer/{trekk} finnes ikke i læremodus")
+                meld("FEIL", sted, f"lenka #{id_}/utforsk/{trekk} finnes ikke i Utforsk")
         planer += sjekk_deler(sted, tekst)
         for figur in re.findall(r"<figure([^>]*)>", tekst):
             # En plan går videre enn repertoaret, så der er det bare veien fram som må være med.

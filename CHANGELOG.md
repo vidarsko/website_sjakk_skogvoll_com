@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2027-01-01: Hver åpning har fått en ny læremodus, «Lær»: en sti av fliser. Annenhver flis lærer deg to nye linjer, med forklaring til hvert trekk, og annenhver tester alle linjene så langt. En test uten feil blir gull. Den gamle læremodusen heter nå «Utforsk», og gamle lenker virker fortsatt. «Alle åpninger» har bare Utforsk og Øv.
 - 2026-12-31: Flankeåpninger har fått svaret på 1. b4: 1... e5 2. Bb2 Bxb4 3. Bxe5 Nf6. Artikkelen viser det også.
 - 2026-12-30: Åpningsfeil du har rettet, blir husket i nettleseren. «Rett opp» på figuren viser hvor mange som er igjen, og gjennomgangen begynner på den første du ikke har rettet. Du kan fortsatt velge et rettet parti i menyen.
 - 2026-12-30: I treningsmodus for åpningene kan du bla tilbake også mens trekkene fram til stillingen spilles av. På mobil står knappene som blar, rett under brettet, så du slipper å rulle ned til dem.

@@ -13,25 +13,25 @@
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
-<link rel="stylesheet" href="css/style.css?v=20261230-145536">
-<script src="js/statistikk.js?v=20261230-145536"></script>
-<script type="module" src="js/strategi.js?v=20261230-145536"></script>
+<link rel="stylesheet" href="css/style.css?v=20270101-161536">
+<script src="js/statistikk.js?v=20270101-161536"></script>
+<script type="module" src="js/strategi.js?v=20270101-161536"></script>
 </head>
 <body>
 <header class="bånd plomme">
   <div class="inni topplinje">
     <a class="logo" href="./"><img src="logo.svg" alt="" width="40" height="40">3 svake bønder</a>
-    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-145536#tema"/></svg></button>
+    <button id="tema" class="ikonknapp" aria-label="Bytt mellom lyst og mørkt" data-tips="Lyst eller mørkt"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20270101-161536#tema"/></svg></button>
   </div>
 </header>
 
 <main id="øving" hidden>
   <div class="inni">
-    <a class="tilbake" href="./#midtspill"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-145536#tilbake"/></svg>Midtspill</a>
+    <a class="tilbake" href="./#midtspill"><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20270101-161536#tilbake"/></svg>Midtspill</a>
     <div class="topp"><h1 id="tittel"></h1><nav class="valg" id="øvevalg" aria-label="Øvingsform"><a id="velg">Velg plan</a><a id="skjult">Skjult plan</a></nav><nav id="veier" class="veier" aria-label="Modus"><a id="tilannen" class="knapp">Lær</a></nav></div>
     <div class="spill strategi">
       <div class="brettside"><div id="brett"></div></div>
-      <div class="handling" id="spillknapper"><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til stillingen" data-tips="Til stillingen" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-145536#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-145536#tilbake"/></svg></button><button id="ettfram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-145536#neste"/></svg></button></span><span class="egenvurdering" id="vurder" hidden><button id="bommet" class="knapp">Bommet</button><button id="hadde" class="knapp">Hadde den</button></span><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20261230-145536#neste"/></svg></button></div>
+      <div class="handling" id="spillknapper"><span class="verktøy"><button id="forfra" class="knapp" aria-label="Til stillingen" data-tips="Til stillingen" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20270101-161536#forfra"/></svg></button><button id="ettilbake" class="knapp" aria-label="Ett trekk tilbake" data-tips="Ett trekk tilbake" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20270101-161536#tilbake"/></svg></button><button id="ettfram" class="knapp" aria-label="Ett trekk fram" data-tips="Ett trekk fram" disabled><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20270101-161536#neste"/></svg></button></span><span class="egenvurdering" id="vurder" hidden><button id="bommet" class="knapp">Bommet</button><button id="hadde" class="knapp">Hadde den</button></span><button id="neste" class="knapp primær" hidden><span></span><svg class="ikon" aria-hidden="true"><use href="ikoner.svg?v=20270101-161536#neste"/></svg></button></div>
       <section id="spillside" class="side">
         <div class="framdrift"><span id="teller"></span><progress id="framdrift" value="0" aria-label="Ferdig"></progress><div id="trinn" class="trinn" aria-hidden="true"></div></div>
         <h2 id="spørsmål"></h2>

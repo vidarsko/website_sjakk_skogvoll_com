@@ -1,4 +1,5 @@
-{"siste":{"vidarsko": 1798633014},"oppgaver":[
+{"siste":{"vidarsko": 1798769000},"oppgaver":[
+{"id":"894e8146e9","fen":"4k2r/pp2pp2/3p1npp/2q5/4P3/5P1P/P1r1B1P1/R3QR1K b k - 4 19","trekk":"c5e3 e2b5 e8f8 e1e3","spiller":"Vidar","dato":"2026-12-31","kontroll":"rapid","spilt":"Bb5+","funnet":true,"tema":null},
 {"id":"3e5c769f6e","fen":"r2qkbnr/pp2pppp/2n5/3pP3/2PQ4/5P2/PP3P1P/RNB1KB1R w KQkq - 1 8","trekk":"c4d5 c6d4","spiller":"Vidar","dato":"2026-12-29","kontroll":"blitz","spilt":"Nxd4","funnet":true,"tema":"ubeskyttet"},
 {"id":"99d0514eb9","fen":"rn3qk1/2p1bp2/p5b1/1p2p2n/1P2P3/1BPP2Q1/P2N4/R3K1NR w KQ - 2 24","trekk":"g1f3 h5g3","spiller":"Vidar","dato":"2026-12-29","kontroll":"bullet","spilt":"Nxg3","funnet":true,"tema":"ubeskyttet"},
 {"id":"a72df1692e","fen":"r2qr2k/b4p2/p1p4p/1p1ppP2/1P1p4/PB1P2QP/2P3P1/4RRK1 b - - 1 21","trekk":"f7f6 g3g6","spiller":"Vidar","dato":"2026-12-28","kontroll":"blitz","spilt":"Qg6","funnet":true,"tema":null},

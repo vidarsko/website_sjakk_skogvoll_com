@@ -114,13 +114,13 @@ Alt vi kan øve på, har to moduser:
 
 Knapperaden over brettet er den samme i alle: riktig trekk, trusler og ideer, automatisk neste, åpne i Utforsk og åpne i Lichess. Det som ikke gjelder, er låst. Under brettet står trekkene så langt. Der, eller med piltastene, blar du fram og tilbake uten at det påvirker svaret. Lenken til Lichess tar med hele linja, og åpner den på stillingen du ser på. I læremodus og treningsmodus er trusler og ideer låst til linja er ferdig. Da vises de, og blir stående til du går videre. Under «Tilfeldig» er hver stilling for seg, og der vises de bare når du ber om dem. Øyet er da «gi opp»: det viser trekket, og svaret teller ikke som husket. Åpner du stillingen i Utforsk eller Lichess før du har svart, teller ikke svaret, og økta venter til du kommer tilbake.
 
-«Alle åpninger» samler alt, og har bare Utforsk og treningsmodus. Utforsk begynner da med å velge farge.
+«Alle åpninger» samler alt, og har bare Utforsk og treningsmodus. Bøndene over brettet i Utforsk bytter mellom hvit og svart, og hvit er valgt først.
 
 Koden ligger i `js/sti.js`, `js/utforsk.js` og `js/app.js`. Det de deler, ligger i `js/brett.js`, `js/lapper.js` og `js/knapperad.js`.
 
 ## Slik virker øvingen
 
-Hvert trekk er for seg selv. Husker du det, kommer det tilbake etter 1, 3, 7, 16, 35 og 90 dager. Bommer du, prøver du til du finner trekket, og så går du videre. Linja regnes som gjort og kommer ikke igjen i samme økt, men trekket kan komme igjen i neste økt, og pausen blir to trinn kortere.
+Hvert trekk er for seg selv. Husker du det, kommer det tilbake etter 1, 3, 7, 16, 35 og 90 dager. Bommer du, prøver du til du finner trekket, og så går du videre. Linja regnes som gjort, men feltet i framdriften blir bare gull når du klarer den uten feil og uten hjelp. Den kommer ikke igjen i samme økt, men trekket kan komme igjen i neste økt, og pausen blir to trinn kortere.
 
 - **Lært** er et trekk du har husket minst én gang.
 - **Mestret** er fire riktige på rad, over minst elleve dager. Blir repetisjonen liggende like lenge som pausen var, regnes trekket bare som lært til du har frisket det opp.

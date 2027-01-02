@@ -1,5 +1,6 @@
 # Endringslogg
 
+- 2027-01-02: Framdriften over brettet blir gull for linjene du klarer uten feil, i Øv og i testene. I Utforsk for «Alle åpninger» bytter du mellom hvit og svart med de to bøndene over brettet, og hvit er valgt først.
 - 2027-01-02: Bommer du på en linje i åpningene, slipper du å ta den på nytt i samme økt. Du finner trekket og går videre. Motstanderen svarer raskere. Trusler og ideer vises først når hele linja er ferdig, og blir stående til du går videre.
 - 2027-01-01: Hver åpning har fått en ny læremodus, «Lær»: en sti av fliser. Annenhver flis lærer deg to nye linjer, med forklaring til hvert trekk, og annenhver tester alle linjene så langt. En test uten feil blir gull. Den gamle læremodusen heter nå «Utforsk», og gamle lenker virker fortsatt. «Alle åpninger» har bare Utforsk og Øv.
 - 2026-12-31: Flankeåpninger har fått svaret på 1. b4: 1... e5 2. Bb2 Bxb4 3. Bxe5 Nf6. Artikkelen viser det også.

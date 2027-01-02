@@ -81,10 +81,11 @@ export function heia(slag) {
 
 // Ett felt for hver linje eller oppgave i økta. Tallene hentes fra <progress>, som skjermlesere bruker.
 const tegnTrinn = () => {
-  const { max, value } = $('framdrift');
+  const { max, value, dataset } = $('framdrift');
+  const gull = (dataset.gull ?? '').split(' '); // numrene på dem som ble gjort uten feil
   $('trinn').replaceChildren(...Array.from({ length: max }, (_, i) => {
     const felt = document.createElement('i');
-    felt.className = i < value ? 'gjort' : i === value ? 'nå' : '';
+    felt.className = i < value ? (gull.includes(String(i)) ? 'gull' : 'gjort') : i === value ? 'nå' : '';
     return felt;
   }));
 };

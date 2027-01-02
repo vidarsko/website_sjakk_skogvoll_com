@@ -1,5 +1,5 @@
 // Et lite, stille brett som viser en ekte stilling. Brukes i lister i stedet for ikoner.
-import { tegnBilder } from './metaforer.js?v=20270102-095242';
+import { tegnBilder } from './metaforer.js?v=20270102-113610';
 
 const NS = 'http://www.w3.org/2000/svg';
 export function minibrett(fen, side = 'w') {

@@ -2,10 +2,10 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, START, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20270102-095242';
-import { visIdeer, fjernLapper } from './lapper.js?v=20270102-095242';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20270102-095242';
-import { kjent, avgjort, merke, skjemamerke } from './valg.js?v=20270102-095242';
+import { $, vent, hentBrett, snu, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20270102-113610';
+import { visIdeer, fjernLapper } from './lapper.js?v=20270102-113610';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20270102-113610';
+import { kjent, avgjort, merke, skjemamerke } from './valg.js?v=20270102-113610';
 
 const MULIG = { class: 'arrow-mulig' };
 
@@ -31,13 +31,10 @@ const navnPå = (t) => {
 };
 const vårTur = () => node.fen.split(' ')[1] === rep.side;
 
-// sted er trekkene fram til en stilling, som «e4,e5». For alle åpninger er det fargen vi har.
+// sted er trekkene fram til en stilling, som «e4,e5». For alle åpninger er det fargen vi har, og hvit når ingenting er valgt.
 export async function åpneUtforsk(r, sted) {
   brett = hentBrett();
-  if (r.id === 'alle') {
-    if (sted !== 'hvit' && sted !== 'svart') return velgFarge();
-    r = r[sted];
-  }
+  if (r.id === 'alle') r = r[sted === 'svart' ? 'svart' : 'hvit'];
   rep = r;
   ytterst = null;
   let n = rep.rot;
@@ -47,35 +44,6 @@ export async function åpneUtforsk(r, sted) {
 }
 
 export function lukkUtforsk() { rep = null; }
-
-// Alle åpninger har to trær, ett for hver farge.
-async function velgFarge() {
-  rep = null;
-  tomt('Velg farge', '');
-  $('meny').replaceChildren(...[['Hvit', 'hvit'], ['Svart', 'svart']].map(([navn, vei]) => {
-    const li = document.createElement('li');
-    const b = document.createElement('b');
-    b.textContent = navn;
-    li.append(knapp([b], () => { location.hash = `alle/utforsk/${vei}`; }));
-    return li;
-  }));
-  const låst = 'velg farge først';
-  settKnapper({ fasit: { på: false, låst }, ideer: { på: false, låst }, auto: { på: false, låst }, lær: { låst }, lichess: { låst } }, {});
-  await snu(COLOR.white);
-  if (!rep) { brett.removeMarkers(); brett.setPosition(START, false); }
-}
-
-function tomt(meny, tekst) {
-  fjernLapper($('lærhjelp'));
-  brett.removeArrows();
-  brett.disableMoveInput();
-  $('lærnavn').textContent = 'Startstillingen';
-  $('lærprinsipp').textContent = '';
-  $('lærforklaring').textContent = tekst;
-  $('sti').replaceChildren();
-  $('menytittel').textContent = meny;
-  $('ettilbake').disabled = $('forfra').disabled = $('ettfram').disabled = true;
-}
 
 function knapp(tekst, klikk) {
   const k = document.createElement('button');

@@ -3,8 +3,8 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { $, vent, hentBrett, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20270102-095242';
-import { dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20270102-095242';
+import { $, vent, hentBrett, prikker, piltaster, beholdFokus, merkTrekk } from './brett.js?v=20270102-113610';
+import { dato, omOppgaven, lichessLenke } from './oppgaver.js?v=20270102-113610';
 
 let brett = null;
 let valg = null;

@@ -1,18 +1,18 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20270102-095242';
-import * as framgang from './framgang.js?v=20270102-095242';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20270102-095242';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20270102-095242';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20270102-095242';
-import { minibrett } from './minibrett.js?v=20270102-095242';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20270102-095242';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny, erRettet, lagreRettet } from './feil.js?v=20270102-095242';
-import { åpneUtforsk, lukkUtforsk } from './utforsk.js?v=20270102-095242';
-import { fliser, flislinjer, lagreFlis, tegnFliser } from './sti.js?v=20270102-095242';
-import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20270102-095242';
-import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20270102-095242';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20270102-113610';
+import * as framgang from './framgang.js?v=20270102-113610';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20270102-113610';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20270102-113610';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20270102-113610';
+import { minibrett } from './minibrett.js?v=20270102-113610';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20270102-113610';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny, erRettet, lagreRettet } from './feil.js?v=20270102-113610';
+import { åpneUtforsk, lukkUtforsk } from './utforsk.js?v=20270102-113610';
+import { fliser, flislinjer, lagreFlis, tegnFliser } from './sti.js?v=20270102-113610';
+import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20270102-113610';
+import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20270102-113610';
 
 const PER_ØKT = 10;
 const PAUSE = { underveis: 600, ferdig: 2000, motstander: 200 }; // så lenge svaret står når «Automatisk neste» er på
@@ -247,7 +247,7 @@ const nyttTrekk = () => { økt.bommet = økt.hjulpet = økt.gittOpp = false; };
 function nyLinje() {
   const linje = økt.kø.shift();
   if (!linje) return ferdig();
-  Object.assign(økt, { linje, i: linje.fra ?? 0, gjort: null, talt: false });
+  Object.assign(økt, { linje, i: linje.fra ?? 0, gjort: null, talt: false, rent: true });
   nyttTrekk();
   hentFeil(linje.rep);
   tegnStilling(true);
@@ -347,6 +347,9 @@ function stopp(til) {
 function visFramdrift() {
   $('framdrift').max = økt.antall;
   $('framdrift').value = økt.ferdige;
+  const gull = økt.gull ?? [];
+  $('framdrift').dataset.gull = gull.join(' ');
+  $('framdrift').setAttribute('aria-label', gull.length ? `Ferdig, ${gull.length} uten feil` : 'Ferdig');
 }
 
 const nøyaktig = (antall = økt.i) => økt.linje.slice(0, antall).findLast((t) => t.navn)?.navn ?? '';
@@ -441,7 +444,7 @@ function inndata(h) {
   if (trekk.san === t.san) {
     // Bare det du husker selv, teller. En bom stopper deg ikke: linja er gjort når du har funnet trekkene.
     if (økt.lærer) return riktig(t), true;
-    if (økt.bommet || økt.hjulpet) økt.feil += 1;
+    if (økt.bommet || økt.hjulpet) { økt.feil += 1; økt.rent = false; }
     else framgang.svar(kortId(rep, t), true);
     riktig(t);
     return true;
@@ -483,7 +486,11 @@ function etterTrekket(tilbake = false) {
   si(`${gjort.san} er riktig.`, gjort.kommentar, 'riktig', gjort.prinsipp);
   if (slutt && !økt.talt) {
     økt.talt = true;
-    if (linje.parti) { lagreRettet(linje); økt.ferdige = antallRettet(økt.rep); tegnMeny(); } else økt.ferdige += 1;
+    if (linje.parti) { lagreRettet(linje); økt.ferdige = antallRettet(økt.rep); tegnMeny(); } else {
+      // Det du lærer, er ikke en prøve, så gull får du bare når du har husket hele linja selv.
+      if (økt.rent && !økt.lærer) (økt.gull ??= []).push(økt.ferdige);
+      økt.ferdige += 1;
+    }
     visFramdrift();
   }
   if (!tilbake) {
@@ -504,7 +511,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20270102-095242#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20270102-113610#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
@@ -747,7 +754,7 @@ function noter(t) {
 // Adressene: #apning, #midtspill og #sluttspill er fasene. #italiensk er artikkelen om åpningen, #italiensk/laer er stien i læremodus,
 // og #italiensk/laer/3 er den tredje flisa. #italiensk/utforsk er Utforsk, og #italiensk/utforsk/e4,e5 åpner den i en bestemt stilling. #italiensk/ov/tilfeldig og #italiensk/ov/start
 // er treningsmodus. #prinsipp/sentrum er en artikkel. #feil/vidar er åpningsfeilene
-// i partiene til Vidar, og #feil/vidar/forrige er de fra før forrige samling. #alle er alle åpningene, og der velger Utforsk farge: #alle/utforsk/hvit.
+// i partiene til Vidar, og #feil/vidar/forrige er de fra før forrige samling. #alle er alle åpningene, og der har Utforsk hvit eller svart: #alle/utforsk/svart.
 // Utforsk het læremodus før, så gamle adresser som #italiensk/laer/e4,e5 sendes dit.
 const FASER = { apning: 'Åpningsspill', midtspill: 'Midtspill', sluttspill: 'Sluttspill' };
 
@@ -901,6 +908,8 @@ function rute() {
   $('opp').href = flis ? `#${rep.id}/laer` : '#apning';
   $('oppnavn').textContent = flis ? 'Alle flisene' : FASER.apning;
   $('parti').hidden = $('feilvalg').hidden = !feil;
+  $('fargevalg').hidden = !lære || rep.id !== 'alle';
+  for (const k of $('fargevalg').children) k.setAttribute('aria-pressed', String(k.dataset.farge === (slag === 'svart' ? 'svart' : 'hvit')));
   $('øvevalg').hidden = lære || feil || Boolean(flis);
   $('lærside').hidden = !lære;
   $('spillside').hidden = $('spillknapper').hidden = lære;
@@ -929,6 +938,7 @@ for (const id of ['opp', 'oppartikkel', 'oppsti']) {
   };
 }
 // Å bytte treningsform er et valg på sida, ikke et nytt sted å gå tilbake til.
+for (const k of $('fargevalg').children) k.onclick = () => { if (k.getAttribute('aria-pressed') !== 'true') erstatt(`#alle/utforsk/${k.dataset.farge}`); };
 for (const a of [$('frastart'), $('tilfeldig'), ...$('feilperiode').children]) {
   a.onclick = (h) => { if (vanligKlikk(h)) { h.preventDefault(); erstatt(a.href); } };
 }

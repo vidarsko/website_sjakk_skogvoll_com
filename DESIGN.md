@@ -26,7 +26,7 @@ Fire spørsmål, i denne rekkefølgen:
 
 ## Farger og skrift
 
-- **Fargene** ligger som variabler øverst i `css/style.css`, i lys og mørk utgave. Bruk dem, og legg ikke til fargekoder andre steder. Hver farge har én betydning: plomme er klubben og den fylte knappen, smørgult er bøndene, det siste trekket og gull for en test uten feil, grønt er riktig og rødt er feil.
+- **Fargene** ligger som variabler øverst i `css/style.css`, i lys og mørk utgave. Bruk dem, og legg ikke til fargekoder andre steder. Hver farge har én betydning: plomme er klubben og den fylte knappen, smørgult er bøndene, det siste trekket og gull for det som er gjort uten feil (`--gull` i framdriften, der streken er tynn), grønt er riktig og rødt er feil.
 - **På brettet** er rødt en trussel og grønt vår egen idé (`--tegn-trussel` og `--tegn-idé`), og trusler er alltid stiplet, så de kan skilles uten farge. Pilene er gjennomsiktige og uten kant, så brikkene under synes.
 - **Riktig og feil** sies alltid med tegn, ord og farge samtidig.
 - **Hver spiller har sin faste farge** i grafer (`--spiller-1` til `--spiller-3`), etter rekkefølgen i `spillere.json`. De er valgt så fargeblinde kan skille dem. Skriv alltid navnet ved siden av fargen.

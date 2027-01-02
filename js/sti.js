@@ -72,7 +72,7 @@ const ikon = (navn) => {
   svg.setAttribute('class', 'ikon');
   svg.setAttribute('aria-hidden', 'true');
   const bruk = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  bruk.setAttribute('href', `ikoner.svg?v=20270101-161536#${navn}`);
+  bruk.setAttribute('href', `ikoner.svg?v=20270102-095242#${navn}`);
   svg.append(bruk);
   return svg;
 };

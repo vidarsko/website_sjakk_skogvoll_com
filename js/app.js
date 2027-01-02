@@ -1,21 +1,21 @@
 import { Chess } from '../vendor/chess.js';
 import { INPUT_EVENT_TYPE, COLOR } from '../vendor/cm-chessboard/src/Chessboard.js';
 import { ARROW_TYPE } from '../vendor/cm-chessboard/src/extensions/arrows/Arrows.js';
-import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20270101-161536';
-import * as framgang from './framgang.js?v=20270101-161536';
-import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20270101-161536';
-import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20270101-161536';
-import { settKnapper, åpneLichess } from './knapperad.js?v=20270101-161536';
-import { minibrett } from './minibrett.js?v=20270101-161536';
-import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20270101-161536';
-import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny, erRettet, lagreRettet } from './feil.js?v=20270101-161536';
-import { åpneUtforsk, lukkUtforsk } from './utforsk.js?v=20270101-161536';
-import { fliser, flislinjer, lagreFlis, tegnFliser } from './sti.js?v=20270101-161536';
-import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20270101-161536';
-import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20270101-161536';
+import { lesPgn, linjer, nøkkel, feilnøkkel } from './pgn.js?v=20270102-095242';
+import * as framgang from './framgang.js?v=20270102-095242';
+import { $, vent, START, hentBrett, snu, heia, prikker, merkTrekk, piltaster } from './brett.js?v=20270102-095242';
+import { visIdeer, visFeil, fjernLapper } from './lapper.js?v=20270102-095242';
+import { settKnapper, åpneLichess } from './knapperad.js?v=20270102-095242';
+import { minibrett } from './minibrett.js?v=20270102-095242';
+import { PRINSIPPER, tegnPrinsipper, åpnePrinsipp, åpneArtikkel } from './prinsipper.js?v=20270102-095242';
+import { hentÅpningsfeil, tegnÅpningsfeil, finnFeil, tegnParti, tegnFeilmeny, erRettet, lagreRettet } from './feil.js?v=20270102-095242';
+import { åpneUtforsk, lukkUtforsk } from './utforsk.js?v=20270102-095242';
+import { fliser, flislinjer, lagreFlis, tegnFliser } from './sti.js?v=20270102-095242';
+import { mestretKnapp, nivåmerke, visGuideIListe } from './sluttspill.js?v=20270102-095242';
+import { hentValg, lagValg, kjent, merke, skjemamerke, notasjon } from './valg.js?v=20270102-095242';
 
 const PER_ØKT = 10;
-const PAUSE = { underveis: 1300, ferdig: 2000 }; // så lenge svaret står når «Automatisk neste» er på
+const PAUSE = { underveis: 600, ferdig: 2000, motstander: 200 }; // så lenge svaret står når «Automatisk neste» er på
 const AVSPILLING = { start: 300, mellom: 70 }; // pausene når trekkene fram til stillingen spilles av
 const roligBrett = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -27,9 +27,8 @@ let økt = null; // { rep, modus, adresse, flis, lærer, feil, kø, linje, i, bo
 let pauset = null; // økta du forlot for å se på stillingen i Utforsk
 let auto = true;
 let autoFeil = false; // i partiene våre blir forklaringen stående til du går videre
-let autoLær = false; // når du lærer, blir forklaringen også stående
-let ideerPå = false;
-let ideerLær = true;
+let ideerLinje = true; // vises når hele linja er ferdig
+let ideerEnkelt = false; // øver du på en enkelt stilling, må du be om dem
 let resultat = null; // { id, tekst } om flisa du nettopp gjorde
 let feiltekster = {};
 
@@ -248,7 +247,7 @@ const nyttTrekk = () => { økt.bommet = økt.hjulpet = økt.gittOpp = false; };
 function nyLinje() {
   const linje = økt.kø.shift();
   if (!linje) return ferdig();
-  Object.assign(økt, { linje, i: linje.fra ?? 0, gjort: null, talt: false, bomILinja: false });
+  Object.assign(økt, { linje, i: linje.fra ?? 0, gjort: null, talt: false });
   nyttTrekk();
   hentFeil(linje.rep);
   tegnStilling(true);
@@ -402,7 +401,7 @@ async function videre() {
     økt.klar = false;
     økt.venter = true; // motstanderen skal trekke, men du kan bla så lenge
     tegnBla();
-    await vent(400);
+    await vent(PAUSE.motstander);
     if (!gyldig()) return;
     økt.venter = false;
     await spill(linje[i]);
@@ -440,9 +439,9 @@ function inndata(h) {
   try { trekk = spillet.move({ from: h.squareFrom, to: h.squareTo, promotion }); } catch { return false; }
 
   if (trekk.san === t.san) {
-    // Bare det du husker selv, teller. Ellers kommer trekket igjen senere i økta.
+    // Bare det du husker selv, teller. En bom stopper deg ikke: linja er gjort når du har funnet trekkene.
     if (økt.lærer) return riktig(t), true;
-    if (økt.bommet || økt.hjulpet) { økt.bomILinja = true; økt.feil += 1; }
+    if (økt.bommet || økt.hjulpet) økt.feil += 1;
     else framgang.svar(kortId(rep, t), true);
     riktig(t);
     return true;
@@ -484,20 +483,17 @@ function etterTrekket(tilbake = false) {
   si(`${gjort.san} er riktig.`, gjort.kommentar, 'riktig', gjort.prinsipp);
   if (slutt && !økt.talt) {
     økt.talt = true;
-    if (linje.parti) { lagreRettet(linje); økt.ferdige = antallRettet(økt.rep); tegnMeny(); } else {
-      if (økt.bomILinja) { økt.kø.push(linje); økt.antall += 1; }
-      økt.ferdige += 1;
-    }
+    if (linje.parti) { lagreRettet(linje); økt.ferdige = antallRettet(økt.rep); tegnMeny(); } else økt.ferdige += 1;
     visFramdrift();
   }
   if (!tilbake) {
     økt.visFasit = false;
-    økt.visIdeer = !autoPå() && ideerStår() && Boolean(gjort.hjelp);
+    økt.visIdeer = slutt && (helLinje() || !autoPå()) && ideerStår() && Boolean(gjort.hjelp);
   }
   tegnSvar();
   const siste = slutt && !økt.kø.length;
   if (siste) heia('ferdig');
-  if (siste || !autoPå() || tilbake) return visNeste();
+  if (siste || !autoPå() || tilbake || (helLinje() && økt.visIdeer)) return visNeste(); // ideene står til du går videre
   const denne = økt;
   const nr = økt.klokke = (økt.klokke ?? 0) + 1;
   setTimeout(() => { if (økt === denne && økt.klokke === nr) fortsett(); }, slutt ? PAUSE.ferdig : PAUSE.underveis);
@@ -508,7 +504,7 @@ function visNeste() {
   const siste = !økt.linje[økt.i] && !økt.kø.length;
   const knapp = $('neste');
   knapp.querySelector('span').textContent = siste ? 'Fullfør' : 'Neste';
-  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20270101-161536#${siste ? 'fullfor' : 'neste'}`);
+  knapp.querySelector('use').setAttribute('href', `ikoner.svg?v=20270102-095242#${siste ? 'fullfor' : 'neste'}`);
   if (!knapp.hidden) return;
   knapp.hidden = false;
   knapp.focus({ preventScroll: true });
@@ -537,32 +533,33 @@ function ferdig() {
 
 const vårTur = () => økt.linje[økt.i]?.tur === økt.linje.rep.side;
 
-const autoPå = () => (økt.rep.id === 'feil' ? autoFeil : økt.lærer ? autoLær : auto);
-const ideerStår = () => (økt.lærer ? ideerLær : ideerPå);
-const settIdeer = (på) => { if (økt.lærer) ideerLær = på; else ideerPå = på; };
+const autoPå = () => (økt.rep.id === 'feil' ? autoFeil : auto);
+// Trusler og ideer hører til slutten av linja, så de ikke er i veien mens du spiller den.
+const helLinje = () => !økt.linje.id && !økt.linje.parti;
+const linjaFerdig = () => Boolean(økt.gjort) && !økt.linje[økt.i];
+const ideerStår = () => (helLinje() ? ideerLinje : ideerEnkelt);
+const settIdeer = (på) => { if (helLinje()) ideerLinje = på; else ideerEnkelt = på; };
 
 function tegnKnapper() {
   const { gjort } = økt;
-  const låst = gjort ? '' : 'gjør trekket først';
   const blar = økt.ser !== null && økt.ser !== undefined;
   tegnBla();
   // Knappene gjelder stillingen du er i, så brettet går dit først om du har bladd tilbake.
   const herfra = (handling) => () => { tilNå(); handling(); };
   settKnapper({
     fasit: økt.lærer && !gjort ? { på: !blar && vårTur(), låst: 'trekket står på brettet' } : gjort ? { på: Boolean(økt.visFasit) } : { på: Boolean(økt.gittOpp), navn: 'Gi opp og vis trekket', låst: økt.avspilling ? 'vent på stillingen' : vårTur() ? '' : 'vent på motstanderen' },
-    ideer: blar || (økt.lærer && !gjort) ? { på: ideerStår() } : { på: Boolean(økt.visIdeer), låst: låst || (gjort.hjelp ? '' : 'ikke skrevet ennå') },
+    ideer: !linjaFerdig() ? { på: false, låst: 'når linja er ferdig' } : blar ? { på: ideerStår() } : { på: Boolean(økt.visIdeer), låst: gjort.hjelp ? '' : 'ikke skrevet ennå' },
     auto: { på: autoPå() },
   }, {
     fasit: herfra(() => (gjort ? bytt('visFasit') : giOpp())),
     ideer: () => {
-      if (!blar && økt.lærer && !gjort) { settIdeer(!ideerLær); if (økt.klar) visLærtrekk(); else tegnKnapper(); return; }
       if (!blar) { bytt('visIdeer'); settIdeer(økt.visIdeer); return; }
       settIdeer(!ideerStår());
-      if (gjort) økt.visIdeer = ideerStår() && Boolean(gjort.hjelp);
+      økt.visIdeer = ideerStår() && Boolean(gjort.hjelp);
       tegnKnapper();
       visIdeerHer();
     },
-    auto: () => { if (økt.rep.id === 'feil') autoFeil = !autoFeil; else if (økt.lærer) autoLær = !autoLær; else auto = !auto; tegnKnapper(); if (økt.gjort) { if (autoPå() && !$('neste').hidden && (økt.linje[økt.i] || økt.kø.length)) fortsett(); else visNeste(); } },
+    auto: () => { if (økt.rep.id === 'feil') autoFeil = !autoFeil; else auto = !auto; tegnKnapper(); if (økt.gjort) { if (autoPå() && !$('neste').hidden && (økt.linje[økt.i] || økt.kø.length)) fortsett(); else visNeste(); } },
     lær: () => {
       forlat();
       pauset = økt;
@@ -576,18 +573,16 @@ function tegnKnapper() {
   });
 }
 
-// Når du lærer, vises trekket, grunnen til det og det motstanderen truer med, og så gjør du trekket selv.
+// Når du lærer, vises trekket og grunnen til det, og så gjør du trekket selv.
 function visLærtrekk() {
   const t = økt.linje[økt.i];
-  const før = økt.linje[økt.i - 1];
   ryddBrettet();
   si(`Spill ${t.san}.`, t.kommentar, '', t.prinsipp);
-  if (ideerLær && før?.hjelp) visIdeer(før.hjelp, før.fen, $('hjelp'), t);
   brett.addArrow(ARROW_TYPE.default, t.fra, t.til);
   tegnKnapper();
 }
 
-// Gir du opp, viser pila trekket, og du spiller det selv. Det teller ikke som husket, og kommer igjen i økta.
+// Gir du opp, viser pila trekket, og du spiller det selv. Det teller ikke som husket.
 function giOpp() {
   const t = økt.linje[økt.i];
   økt.hjulpet = økt.gittOpp = true;
@@ -600,7 +595,7 @@ function giOpp() {
 // ---------- Bla i trekkene så langt ----------
 
 // økt.ser er hvor mange trekk som vises når du har bladd tilbake, og null når brettet står der du er. Å bla
-// er ikke hjelp, for det viser bare trekk som er spilt. Det er det når trusler og ideer er på. økt.klar er sann når ingen brikker er på vei.
+// er ikke hjelp, for det viser bare trekk som er spilt. økt.klar er sann når ingen brikker er på vei.
 function bla(til) {
   if (!økt) return;
   if (økt.avspilling && til >= økt.avspilling.n) return hoppOver();
@@ -621,11 +616,10 @@ function bla(til) {
   visIdeerHer();
 }
 
-// Trusler og ideer følger med når du blar, så lenge knappen står på.
+// Trusler og ideer følger med når du blar i en ferdig linje, så lenge knappen står på.
 function visIdeerHer() {
   const t = økt.linje[økt.ser - 1];
-  if (!ideerStår() || !t?.hjelp) return ryddBrettet();
-  if (!økt.gjort) økt.hjulpet = true; // planen kan peke på svaret
+  if (!linjaFerdig() || !ideerStår() || !t?.hjelp) return ryddBrettet();
   visIdeer(t.hjelp, t.fen, $('hjelp'));
 }
 

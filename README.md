@@ -105,14 +105,14 @@ Under prinsippene står det hvor mange av åpningstrekkene i partiene våre på 
 
 Alt vi kan øve på, har to moduser:
 
-- **Læremodus** lærer bort åpningen fra bunnen, to linjer om gangen, på en sti av fliser. Annenhver flis er «Lær»: trekket, grunnen til det og det motstanderen truer med, står der, og du gjør trekket selv. Annenhver er «Test», med alle linjene så langt. En flis åpner den neste, også når du bommer. En test uten feil og uten hjelp blir gull, og den siste tar hele åpningen.
-  - Det en linje har felles med dem før i samme flis, spilles av. Hvert trekk kommer derfor én gang, og en linje med feil kommer igjen til slutt.
+- **Læremodus** lærer bort åpningen fra bunnen, to linjer om gangen, på en sti av fliser. Annenhver flis er «Lær»: trekket og grunnen til det står der, og du gjør trekket selv. Trusler og ideer kommer når linja er ferdig. Annenhver er «Test», med alle linjene så langt. En flis åpner den neste, også når du bommer. En test uten feil og uten hjelp blir gull, og den siste tar hele åpningen.
+  - Det en linje har felles med dem før i samme flis, spilles av. Hvert trekk kommer derfor én gang, også når du bommer.
   - Rekkefølgen er den i PGN-fila, med linjene som har en vanlig feil til slutt. Nye linjer legger seg bakerst for den som er i gang.
   - Svarene i testene teller i «lært» og «mestret». Det du gjør i «Lær», teller ikke. Flisene ligger i nettleseren, under `sjakk-sti-v1`.
 - **Utforsk** er til når vi møtes og snakker sammen. Det er et brett og en meny med trekkene videre. Vi blar ved å flytte brikkene, trykke i menyen eller bruke piltastene, og ingenting blir rettet eller telt.
 - **Treningsmodus** er drill, alene. Du får en stilling og må finne trekket selv, også når det er nytt. «Tilfeldig» gir én stilling om gangen, og «Fra start» gir hele linjer. Starter stillingen midt i en linje, spilles trekkene fram til den av først. Et trykk på brettet eller pil høyre hopper over, og blar du tilbake, stopper avspillingen der. En økt er ti stillinger eller linjer.
 
-Knapperaden over brettet er den samme i alle: riktig trekk, trusler og ideer, automatisk neste, åpne i Utforsk og åpne i Lichess. Det som ikke gjelder, er låst. Under brettet står trekkene så langt. Der, eller med piltastene, blar du fram og tilbake uten at det påvirker svaret. Lenken til Lichess tar med hele linja, og åpner den på stillingen du ser på. I treningsmodus er ideene låst til trekket er gjort. Øyet er da «gi opp»: det viser trekket, og svaret teller ikke som husket. Åpner du stillingen i Utforsk eller Lichess før du har svart, teller ikke svaret, og økta venter til du kommer tilbake.
+Knapperaden over brettet er den samme i alle: riktig trekk, trusler og ideer, automatisk neste, åpne i Utforsk og åpne i Lichess. Det som ikke gjelder, er låst. Under brettet står trekkene så langt. Der, eller med piltastene, blar du fram og tilbake uten at det påvirker svaret. Lenken til Lichess tar med hele linja, og åpner den på stillingen du ser på. I læremodus og treningsmodus er trusler og ideer låst til linja er ferdig. Da vises de, og blir stående til du går videre. Under «Tilfeldig» er hver stilling for seg, og der vises de bare når du ber om dem. Øyet er da «gi opp»: det viser trekket, og svaret teller ikke som husket. Åpner du stillingen i Utforsk eller Lichess før du har svart, teller ikke svaret, og økta venter til du kommer tilbake.
 
 «Alle åpninger» samler alt, og har bare Utforsk og treningsmodus. Utforsk begynner da med å velge farge.
 
@@ -120,7 +120,7 @@ Koden ligger i `js/sti.js`, `js/utforsk.js` og `js/app.js`. Det de deler, ligger
 
 ## Slik virker øvingen
 
-Hvert trekk er for seg selv. Husker du det, kommer det tilbake etter 1, 3, 7, 16, 35 og 90 dager. Bommer du, kommer det igjen i samme økt, og pausen blir to trinn kortere.
+Hvert trekk er for seg selv. Husker du det, kommer det tilbake etter 1, 3, 7, 16, 35 og 90 dager. Bommer du, prøver du til du finner trekket, og så går du videre. Linja regnes som gjort og kommer ikke igjen i samme økt, men trekket kan komme igjen i neste økt, og pausen blir to trinn kortere.
 
 - **Lært** er et trekk du har husket minst én gang.
 - **Mestret** er fire riktige på rad, over minst elleve dager. Blir repetisjonen liggende like lenge som pausen var, regnes trekket bare som lært til du har frisket det opp.
